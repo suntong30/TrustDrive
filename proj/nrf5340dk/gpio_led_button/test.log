@@ -1,0 +1,168 @@
+DEBUG   | 2025-01-13 06:32:33,625 | app | [-] Next breakpoints: 0x46a
+DEBUG   | 2025-01-13 06:32:33,626 | avatar.targets.qemu.GDBProtocol | Sending request: 2606-break-insert *0x46a
+DEBUG   | 2025-01-13 06:32:33,628 | avatar.targets.qemu.GDBProtocol | Attempted to set breakpoint. Received response: {'type': 'result', 'message': 'done', 'payload': {'bkpt': {'number': '1', 'type': 'breakpoint', 'disp': 'keep', 'enabled': 'y', 'addr': '0x0000046a', 'thread-groups': ['i1'], 'times': '0', 'original-location': '*0x46a'}}, 'token': 2606, 'stream': 'stdout'}
+DEBUG   | 2025-01-13 06:32:33,631 | avatar.targets.qemu.GDBProtocol | Sending request: 2607-exec-continue
+DEBUG   | 2025-01-13 06:32:33,632 | avatar.targets.qemu.GDBResponseListener | Received Message: running
+DEBUG   | 2025-01-13 06:32:33,632 | avatar.targets.qemu.GDBResponseListener | Parsed an avatar_msg UpdateStateMessage from qemu
+DEBUG   | 2025-01-13 06:32:33,633 | avatar.targets.qemu.GDBProtocol | Attempted to continue execution on the target. Received response: {'type': 'result', 'message': 'running', 'payload': None, 'token': 2607, 'stream': 'stdout'}
+INFO    | 2025-01-13 06:32:33,637 | avatar.targets.qemu | State changed to to TargetStates.RUNNING
+DEBUG   | 2025-01-13 06:32:33,644 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Read from 0x5084275c at 0x48d6
+DEBUG   | 2025-01-13 06:32:33,726 | concolic.peripheral | [-] Read from jlink, ADDR:0x5084275c, VALUE:0x02
+DEBUG   | 2025-01-13 06:32:33,727 | concolic.peripheral | [+] Read: GPIO, at: 0x5084275c(0x4275c), size: 0x04, value: 0x02, pc: 0x48d6
+DEBUG   | 2025-01-13 06:32:33,727 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 0, 2
+DEBUG   | 2025-01-13 06:32:33,729 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Write to 0x5084275c at 0x4908
+DEBUG   | 2025-01-13 06:32:33,729 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 06:32:33,729 | concolic.peripheral | [+] QEMU reached peripheral: write
+DEBUG   | 2025-01-13 06:32:33,730 | concolic.peripheral | [+] Write: GPIO at: 0x5084275c(0x4275c), size: 0x04, value: 0x0c, pc: 0x4908
+DEBUG   | 2025-01-13 06:32:33,736 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 06:32:33,769 | concolic.peripheral | [-] writing to jlink!
+DEBUG   | 2025-01-13 06:32:33,770 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 1, 0
+DEBUG   | 2025-01-13 06:32:33,837 | avatar.targets.qemu.GDBResponseListener | Received Message: breakpoint-modified
+DEBUG   | 2025-01-13 06:32:33,848 | avatar.targets.qemu.GDBResponseListener | Received Message: stopped
+DEBUG   | 2025-01-13 06:32:33,849 | avatar.targets.qemu.GDBResponseListener | Parsed an avatar_msg BreakpointHitMessage from qemu
+INFO    | 2025-01-13 06:32:33,851 | avatar.targets.qemu | State changed to to TargetStates.STOPPED
+DEBUG   | 2025-01-13 06:32:33,851 | app | [-] Next breakpoints: 0x47e
+DEBUG   | 2025-01-13 06:32:33,852 | avatar.targets.qemu.GDBProtocol | Sending request: 2608-break-insert *0x47e
+DEBUG   | 2025-01-13 06:32:33,859 | avatar.targets.qemu.GDBProtocol | Attempted to set breakpoint. Received response: {'type': 'result', 'message': 'done', 'payload': {'bkpt': {'number': '2', 'type': 'breakpoint', 'disp': 'keep', 'enabled': 'y', 'addr': '0x0000047e', 'thread-groups': ['i1'], 'times': '0', 'original-location': '*0x47e'}}, 'token': 2608, 'stream': 'stdout'}
+DEBUG   | 2025-01-13 06:32:33,862 | avatar.targets.qemu.GDBProtocol | Sending request: 2609-exec-continue
+DEBUG   | 2025-01-13 06:32:33,864 | avatar.targets.qemu.GDBResponseListener | Received Message: running
+DEBUG   | 2025-01-13 06:32:33,864 | avatar.targets.qemu.GDBProtocol | Attempted to continue execution on the target. Received response: {'type': 'result', 'message': 'running', 'payload': None, 'token': 2609, 'stream': 'stdout'}
+DEBUG   | 2025-01-13 06:32:33,865 | avatar.targets.qemu.GDBResponseListener | Parsed an avatar_msg UpdateStateMessage from qemu
+INFO    | 2025-01-13 06:32:33,871 | avatar.targets.qemu | State changed to to TargetStates.RUNNING
+DEBUG   | 2025-01-13 06:32:33,880 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Read from 0x50842770 at 0x48d6
+DEBUG   | 2025-01-13 06:32:33,889 | concolic.peripheral | [-] Read from jlink, ADDR:0x50842770, VALUE:0x02
+DEBUG   | 2025-01-13 06:32:33,889 | concolic.peripheral | [+] Read: GPIO, at: 0x50842770(0x42770), size: 0x04, value: 0x02, pc: 0x48d6
+DEBUG   | 2025-01-13 06:32:33,895 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 2, 2
+DEBUG   | 2025-01-13 06:32:33,898 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Write to 0x50842770 at 0x4908
+DEBUG   | 2025-01-13 06:32:33,905 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 06:32:33,906 | concolic.peripheral | [+] QEMU reached peripheral: write
+DEBUG   | 2025-01-13 06:32:33,906 | concolic.peripheral | [+] Write: GPIO at: 0x50842770(0x42770), size: 0x04, value: 0x03, pc: 0x4908
+DEBUG   | 2025-01-13 06:32:33,907 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 06:32:33,915 | concolic.peripheral | [-] writing to jlink!
+DEBUG   | 2025-01-13 06:32:33,915 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 3, 0
+DEBUG   | 2025-01-13 06:32:33,919 | avatar.targets.qemu.GDBResponseListener | Received Message: breakpoint-modified
+DEBUG   | 2025-01-13 06:32:33,932 | avatar.targets.qemu.GDBResponseListener | Received Message: stopped
+DEBUG   | 2025-01-13 06:32:33,938 | avatar.targets.qemu.GDBResponseListener | Parsed an avatar_msg BreakpointHitMessage from qemu
+INFO    | 2025-01-13 06:32:33,951 | avatar.targets.qemu | State changed to to TargetStates.STOPPED
+DEBUG   | 2025-01-13 06:32:33,964 | app | [-] Next breakpoints: 0x4aa
+DEBUG   | 2025-01-13 06:32:33,964 | avatar.targets.qemu.GDBProtocol | Sending request: 2610-break-insert *0x4aa
+DEBUG   | 2025-01-13 06:32:33,966 | avatar.targets.qemu.GDBProtocol | Attempted to set breakpoint. Received response: {'type': 'result', 'message': 'done', 'payload': {'bkpt': {'number': '3', 'type': 'breakpoint', 'disp': 'keep', 'enabled': 'y', 'addr': '0x000004aa', 'thread-groups': ['i1'], 'times': '0', 'original-location': '*0x4aa'}}, 'token': 2610, 'stream': 'stdout'}
+DEBUG   | 2025-01-13 06:32:33,966 | avatar.targets.qemu.GDBProtocol | Sending request: 2611-exec-continue
+DEBUG   | 2025-01-13 06:32:33,968 | avatar.targets.qemu.GDBResponseListener | Received Message: running
+DEBUG   | 2025-01-13 06:32:33,970 | avatar.targets.qemu.GDBProtocol | Attempted to continue execution on the target. Received response: {'type': 'result', 'message': 'running', 'payload': None, 'token': 2611, 'stream': 'stdout'}
+DEBUG   | 2025-01-13 06:32:33,971 | avatar.targets.qemu.GDBResponseListener | Parsed an avatar_msg UpdateStateMessage from qemu
+INFO    | 2025-01-13 06:32:33,972 | avatar.targets.qemu | State changed to to TargetStates.RUNNING
+DEBUG   | 2025-01-13 06:32:33,972 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Read from 0x50842510 at 0x457c
+DEBUG   | 2025-01-13 06:32:33,995 | concolic.peripheral | [-] Read from jlink, ADDR:0x50842510, VALUE:0xf00000
+DEBUG   | 2025-01-13 06:32:33,995 | concolic.peripheral | [+] Read: GPIO, at: 0x50842510(0x42510), size: 0x04, value: 0xf00000, pc: 0x457c
+DEBUG   | 2025-01-13 06:32:34,020 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Write to 0x50842508 at 0x459c
+DEBUG   | 2025-01-13 06:32:34,027 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 4, f00000
+DEBUG   | 2025-01-13 06:32:34,028 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 06:32:34,033 | concolic.peripheral | [+] QEMU reached peripheral: write
+DEBUG   | 2025-01-13 06:32:34,040 | concolic.peripheral | [+] Write: GPIO at: 0x50842508(0x42508), size: 0x04, value: 0x10000000, pc: 0x459c
+DEBUG   | 2025-01-13 06:32:34,046 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 06:32:34,155 | concolic.peripheral | [-] writing to jlink!
+DEBUG   | 2025-01-13 06:32:34,156 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 5, 0
+DEBUG   | 2025-01-13 06:32:34,157 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Read from 0x50842510 at 0x457c
+DEBUG   | 2025-01-13 06:32:34,215 | concolic.peripheral | [-] Read from jlink, ADDR:0x50842510, VALUE:0xf00000
+DEBUG   | 2025-01-13 06:32:34,226 | concolic.peripheral | [+] Read: GPIO, at: 0x50842510(0x42510), size: 0x04, value: 0xf00000, pc: 0x457c
+DEBUG   | 2025-01-13 06:32:34,227 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 6, f00000
+DEBUG   | 2025-01-13 06:32:34,232 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Write to 0x50842508 at 0x459c
+DEBUG   | 2025-01-13 06:32:34,262 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 06:32:34,262 | concolic.peripheral | [+] QEMU reached peripheral: write
+DEBUG   | 2025-01-13 06:32:34,276 | concolic.peripheral | [+] Write: GPIO at: 0x50842508(0x42508), size: 0x04, value: 0x10000000, pc: 0x459c
+DEBUG   | 2025-01-13 06:32:34,283 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 06:32:34,329 | concolic.peripheral | [-] writing to jlink!
+DEBUG   | 2025-01-13 06:32:34,341 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 7, 0
+DEBUG   | 2025-01-13 06:32:34,342 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Read from 0x50842510 at 0x457c
+DEBUG   | 2025-01-13 06:32:34,425 | concolic.peripheral | [-] Read from jlink, ADDR:0x50842510, VALUE:0xf00000
+DEBUG   | 2025-01-13 06:32:34,431 | concolic.peripheral | [+] Read: GPIO, at: 0x50842510(0x42510), size: 0x04, value: 0xf00000, pc: 0x457c
+DEBUG   | 2025-01-13 06:32:34,433 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 8, f00000
+DEBUG   | 2025-01-13 06:32:34,439 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Write to 0x50842508 at 0x459c
+DEBUG   | 2025-01-13 06:32:34,440 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 06:32:34,440 | concolic.peripheral | [+] QEMU reached peripheral: write
+DEBUG   | 2025-01-13 06:32:34,441 | concolic.peripheral | [+] Write: GPIO at: 0x50842508(0x42508), size: 0x04, value: 0x10000000, pc: 0x459c
+DEBUG   | 2025-01-13 06:32:34,466 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 06:32:34,547 | concolic.peripheral | [-] writing to jlink!
+DEBUG   | 2025-01-13 06:32:34,554 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 9, 0
+DEBUG   | 2025-01-13 06:32:34,554 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Read from 0x50842510 at 0x457c
+DEBUG   | 2025-01-13 06:32:34,650 | concolic.peripheral | [-] Read from jlink, ADDR:0x50842510, VALUE:0xf00000
+DEBUG   | 2025-01-13 06:32:34,663 | concolic.peripheral | [+] Read: GPIO, at: 0x50842510(0x42510), size: 0x04, value: 0xf00000, pc: 0x457c
+DEBUG   | 2025-01-13 06:32:34,676 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 10, f00000
+DEBUG   | 2025-01-13 06:32:34,681 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Write to 0x50842508 at 0x459c
+DEBUG   | 2025-01-13 06:32:34,688 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 06:32:34,689 | concolic.peripheral | [+] QEMU reached peripheral: write
+DEBUG   | 2025-01-13 06:32:34,695 | concolic.peripheral | [+] Write: GPIO at: 0x50842508(0x42508), size: 0x04, value: 0x10000000, pc: 0x459c
+DEBUG   | 2025-01-13 06:32:34,708 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 06:32:34,844 | concolic.peripheral | [-] writing to jlink!
+DEBUG   | 2025-01-13 06:32:34,845 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 11, 0
+DEBUG   | 2025-01-13 06:32:34,857 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Read from 0x50842510 at 0x457c
+DEBUG   | 2025-01-13 06:32:34,893 | concolic.peripheral | [-] Read from jlink, ADDR:0x50842510, VALUE:0xf00000
+DEBUG   | 2025-01-13 06:32:34,899 | concolic.peripheral | [+] Read: GPIO, at: 0x50842510(0x42510), size: 0x04, value: 0xf00000, pc: 0x457c
+DEBUG   | 2025-01-13 06:32:34,905 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 12, f00000
+DEBUG   | 2025-01-13 06:32:34,911 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Write to 0x50842508 at 0x459c
+DEBUG   | 2025-01-13 06:32:34,935 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 06:32:34,942 | concolic.peripheral | [+] QEMU reached peripheral: write
+DEBUG   | 2025-01-13 06:32:34,942 | concolic.peripheral | [+] Write: GPIO at: 0x50842508(0x42508), size: 0x04, value: 0x10000000, pc: 0x459c
+DEBUG   | 2025-01-13 06:32:34,954 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 06:32:35,034 | concolic.peripheral | [-] writing to jlink!
+DEBUG   | 2025-01-13 06:32:35,040 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Read from 0x50842510 at 0x457c
+DEBUG   | 2025-01-13 06:32:35,047 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 13, 0
+DEBUG   | 2025-01-13 06:32:35,146 | concolic.peripheral | [-] Read from jlink, ADDR:0x50842510, VALUE:0xf00000
+DEBUG   | 2025-01-13 06:32:35,147 | concolic.peripheral | [+] Read: GPIO, at: 0x50842510(0x42510), size: 0x04, value: 0xf00000, pc: 0x457c
+DEBUG   | 2025-01-13 06:32:35,148 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Write to 0x50842508 at 0x459c
+DEBUG   | 2025-01-13 06:32:35,153 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 14, f00000
+DEBUG   | 2025-01-13 06:32:35,154 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 06:32:35,154 | concolic.peripheral | [+] QEMU reached peripheral: write
+DEBUG   | 2025-01-13 06:32:35,162 | concolic.peripheral | [+] Write: GPIO at: 0x50842508(0x42508), size: 0x04, value: 0x10000000, pc: 0x459c
+DEBUG   | 2025-01-13 06:32:35,162 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 06:32:35,216 | concolic.peripheral | [-] writing to jlink!
+DEBUG   | 2025-01-13 06:32:35,222 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 15, 0
+DEBUG   | 2025-01-13 06:32:35,222 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Read from 0x50842510 at 0x457c
+DEBUG   | 2025-01-13 06:32:35,375 | concolic.peripheral | [-] Read from jlink, ADDR:0x50842510, VALUE:0xf00000
+DEBUG   | 2025-01-13 06:32:35,376 | concolic.peripheral | [+] Read: GPIO, at: 0x50842510(0x42510), size: 0x04, value: 0xf00000, pc: 0x457c
+DEBUG   | 2025-01-13 06:32:35,376 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 16, f00000
+DEBUG   | 2025-01-13 06:32:35,382 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Write to 0x50842508 at 0x459c
+DEBUG   | 2025-01-13 06:32:35,388 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 06:32:35,388 | concolic.peripheral | [+] QEMU reached peripheral: write
+DEBUG   | 2025-01-13 06:32:35,401 | concolic.peripheral | [+] Write: GPIO at: 0x50842508(0x42508), size: 0x04, value: 0x10000000, pc: 0x459c
+DEBUG   | 2025-01-13 06:32:35,426 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 06:32:35,469 | concolic.peripheral | [-] writing to jlink!
+DEBUG   | 2025-01-13 06:32:35,470 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Read from 0x50842510 at 0x457c
+DEBUG   | 2025-01-13 06:32:35,483 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 17, 0
+DEBUG   | 2025-01-13 06:32:35,578 | concolic.peripheral | [-] Read from jlink, ADDR:0x50842510, VALUE:0xf00000
+DEBUG   | 2025-01-13 06:32:35,578 | concolic.peripheral | [+] Read: GPIO, at: 0x50842510(0x42510), size: 0x04, value: 0xf00000, pc: 0x457c
+DEBUG   | 2025-01-13 06:32:35,579 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 18, f00000
+DEBUG   | 2025-01-13 06:32:35,591 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Write to 0x50842508 at 0x459c
+DEBUG   | 2025-01-13 06:32:35,639 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 06:32:35,645 | concolic.peripheral | [+] QEMU reached peripheral: write
+DEBUG   | 2025-01-13 06:32:35,657 | concolic.peripheral | [+] Write: GPIO at: 0x50842508(0x42508), size: 0x04, value: 0x10000000, pc: 0x459c
+DEBUG   | 2025-01-13 06:32:35,668 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 06:32:35,687 | concolic.peripheral | [-] writing to jlink!
+DEBUG   | 2025-01-13 06:32:35,699 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 19, 0
+DEBUG   | 2025-01-13 06:32:35,699 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Read from 0x50842510 at 0x457c
+DEBUG   | 2025-01-13 06:32:35,902 | concolic.peripheral | [-] Read from jlink, ADDR:0x50842510, VALUE:0xf00000
+DEBUG   | 2025-01-13 06:32:35,903 | concolic.peripheral | [+] Read: GPIO, at: 0x50842510(0x42510), size: 0x04, value: 0xf00000, pc: 0x457c
+DEBUG   | 2025-01-13 06:32:35,903 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 20, f00000
+DEBUG   | 2025-01-13 06:32:35,904 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Write to 0x50842508 at 0x459c
+DEBUG   | 2025-01-13 06:32:35,923 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 06:32:35,923 | concolic.peripheral | [+] QEMU reached peripheral: write
+DEBUG   | 2025-01-13 06:32:35,924 | concolic.peripheral | [+] Write: GPIO at: 0x50842508(0x42508), size: 0x04, value: 0x10000000, pc: 0x459c
+DEBUG   | 2025-01-13 06:32:35,924 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 06:32:36,016 | concolic.peripheral | [-] writing to jlink!
+DEBUG   | 2025-01-13 06:32:36,017 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 21, 0
+DEBUG   | 2025-01-13 06:32:36,017 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Read from 0x50842510 at 0x457c
+DEBUG   | 2025-01-13 06:32:36,105 | concolic.peripheral | [-] Read from jlink, ADDR:0x50842510, VALUE:0xf00000
+DEBUG   | 2025-01-13 06:32:36,105 | concolic.peripheral | [+] Read: GPIO, at: 0x50842510(0x42510), size: 0x04, value: 0xf00000, pc: 0x457c
+DEBUG   | 2025-01-13 06:32:36,112 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Write to 0x50842508 at 0x459c
+DEBUG   | 2025-01-13 06:32:36,113 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 22, f00000
+DEBUG   | 2025-01-13 06:32:36,114 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 06:32:36,120 | concolic.peripheral | [+] QEMU reached peripheral: write
+DEBUG   | 2025-01-13 06:32:36,121 | concolic.peripheral | [+] Write: GPIO at: 0x50842508(0x42508), size: 0x04, value: 0x10000000, pc: 0x459c
+DEBUG   | 2025-01-13 06:32:36,127 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 06:32:36,238 | concolic.peripheral | [-] writing to jlink!
+DEBUG   | 2025-01-13 06:32:36,291 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 23, 0
+DEBUG   | 2025-01-13 06:32:36,310 | avatar.targets.qemu.GDBResponseListener | Received Message: breakpoint-modified
+DEBUG   | 2025-01-13 06:32:36,322 | avatar.targets.qemu.GDBResponseListener | Received Message: stopped
+DEBUG   | 2025-01-13 06:32:36,323 | avatar.targets.qemu.GDBResponseListener | Parsed an avatar_msg BreakpointHitMessage from qemu
+INFO    | 2025-01-13 06:32:36,323 | avatar.targets.qemu | State changed to to TargetStates.STOPPED

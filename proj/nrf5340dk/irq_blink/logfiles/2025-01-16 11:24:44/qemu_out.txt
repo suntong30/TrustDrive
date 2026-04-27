@@ -1,0 +1,7 @@
+Configurable: Adding peripheral[avatar-rmemory] region GPIO at address 0x50842500
+Configurable: Adding peripheral[avatar-rmemory] region peripheral at address 0x50000000
+Configurable: Adding peripheral[avatar-rmemory] region nvic at address 0xe000e100
+Configurable: Adding memory region ram (size: 0x80000) at address 0x20000000
+Configurable: Adding memory region rom (size: 0x100000) at address 0x0
+Configurable: Inserting 54a8 bytes of data in memory region rom
+Configurable: Copying 0x54a8 byte of data from file /home/user/avatar2/Laelaps/proj/nrf5340dk/irq_blink/zephyr.bin to address 0x0

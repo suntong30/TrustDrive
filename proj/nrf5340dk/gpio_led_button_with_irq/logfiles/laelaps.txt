@@ -1,0 +1,7 @@
+2025-01-14 06:40:44,773 | concolic.peripheral | DEBUG - [-] Read from jlink, ADDR:0x50842770, VALUE:0x02
+2025-01-14 06:40:44,774 | concolic.peripheral | DEBUG - [+] Read: GPIO, at: 0x50842770(0x42770), size: 0x04, value: 0x02, pc: 0x4912
+2025-01-14 06:40:44,792 | concolic.peripheral | DEBUG - +++++++++++++++++++++++++++++++++
+2025-01-14 06:40:44,793 | concolic.peripheral | DEBUG - [+] QEMU reached peripheral: write
+2025-01-14 06:40:44,810 | concolic.peripheral | DEBUG - [+] Write: GPIO at: 0x50842770(0x42770), size: 0x04, value: 0x03, pc: 0x4944
+2025-01-14 06:40:44,811 | concolic.peripheral | DEBUG - ---------------------------------
+2025-01-14 06:40:44,932 | concolic.peripheral | DEBUG - [-] writing to jlink!

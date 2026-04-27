@@ -1,0 +1,337 @@
+DEBUG   | 2025-01-13 08:52:14,709 | avatar.targets.qemu.GDBProtocol | Attempted to write memory. Received response: {'type': 'result', 'message': 'done', 'payload': None, 'token': 2605, 'stream': 'stdout'}
+DEBUG   | 2025-01-13 08:52:14,709 | app | [+] Running in QEMU until a peripherial is accessed
+DEBUG   | 2025-01-13 08:52:14,709 | app | [-] Next breakpoints: 0x492
+DEBUG   | 2025-01-13 08:52:14,709 | avatar.targets.qemu.GDBProtocol | Sending request: 2606-break-insert *0x492
+DEBUG   | 2025-01-13 08:52:14,711 | avatar.targets.qemu.GDBProtocol | Attempted to set breakpoint. Received response: {'type': 'result', 'message': 'done', 'payload': {'bkpt': {'number': '1', 'type': 'breakpoint', 'disp': 'keep', 'enabled': 'y', 'addr': '0x00000492', 'thread-groups': ['i1'], 'times': '0', 'original-location': '*0x492'}}, 'token': 2606, 'stream': 'stdout'}
+DEBUG   | 2025-01-13 08:52:14,712 | avatar.targets.qemu.GDBProtocol | Sending request: 2607-exec-continue
+DEBUG   | 2025-01-13 08:52:14,713 | avatar.targets.qemu.GDBResponseListener | Received Message: running
+DEBUG   | 2025-01-13 08:52:14,715 | avatar.targets.qemu.GDBResponseListener | Parsed an avatar_msg UpdateStateMessage from qemu
+INFO    | 2025-01-13 08:52:14,716 | avatar.targets.qemu | State changed to to TargetStates.RUNNING
+DEBUG   | 2025-01-13 08:52:14,718 | avatar.targets.qemu.GDBProtocol | Attempted to continue execution on the target. Received response: {'type': 'result', 'message': 'running', 'payload': None, 'token': 2607, 'stream': 'stdout'}
+DEBUG   | 2025-01-13 08:52:14,724 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Read from 0x5084275c at 0x48da
+DEBUG   | 2025-01-13 08:52:14,782 | concolic.peripheral | [-] Read from jlink, ADDR:0x5084275c, VALUE:0x02
+DEBUG   | 2025-01-13 08:52:14,783 | concolic.peripheral | [+] Read: GPIO, at: 0x5084275c(0x4275c), size: 0x04, value: 0x02, pc: 0x48da
+DEBUG   | 2025-01-13 08:52:14,783 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 08:52:14,783 | concolic.peripheral | [+] QEMU reached peripheral: read
+DEBUG   | 2025-01-13 08:52:14,784 | concolic.peripheral | [+] Read: GPIO, at: 0x5084275c(0x4275c), size: 0x04, pc: 0x48da
+DEBUG   | 2025-01-13 08:52:14,785 | concolic.peripheral | [+] Switching the execution to angr
+WARNING | 2025-01-13 08:52:14,850 | angr.factory | Register 'cpsr' was not set.
+DEBUG   | 2025-01-13 08:52:14,914 | concolic.peripheral | [+] ANGR stepping
+DEBUG   | 2025-01-13 08:52:14,915 | concolic.peripheral | [+] Depth =================> 200
+DEBUG   | 2025-01-13 08:52:14,916 | concolic.utils | Record history Path: addr: 0x48db
+DEBUG   | 2025-01-13 08:52:14,933 | concolic.peripheral | [+] Insert one sym at pc 0x48db for addr 0x5084275c
+DEBUG   | 2025-01-13 08:52:14,934 | concolic.peripheral | [+] There are 1 symbols now.
+DEBUG   | 2025-01-13 08:52:15,006 | concolic.utils | Record history Path: addr: 0x48e9
+DEBUG   | 2025-01-13 08:52:15,278 | concolic.utils | Record history Path: addr: 0x48ed
+DEBUG   | 2025-01-13 08:52:15,398 | concolic.utils | Record history Path: addr: 0x48f5
+DEBUG   | 2025-01-13 08:52:15,517 | concolic.utils | Record history Path: addr: 0x4901
+DEBUG   | 2025-01-13 08:52:15,584 | concolic.utils | Record history Path: addr: 0x4909
+DEBUG   | 2025-01-13 08:52:15,740 | concolic.utils | Record history Path: addr: 0x2853
+DEBUG   | 2025-01-13 08:52:16,065 | concolic.utils | Record history Path: addr: 0x28cd
+DEBUG   | 2025-01-13 08:52:16,136 | concolic.utils | Record history Path: addr: 0x28d1
+DEBUG   | 2025-01-13 08:52:16,211 | concolic.utils | Record history Path: addr: 0x19e9
+DEBUG   | 2025-01-13 08:52:16,238 | concolic.utils | Record history Path: addr: 0x19cd
+DEBUG   | 2025-01-13 08:52:16,312 | concolic.utils | Record history Path: addr: 0x196f
+DEBUG   | 2025-01-13 08:52:16,400 | concolic.utils | Record history Path: addr: 0x192b
+DEBUG   | 2025-01-13 08:52:16,473 | concolic.utils | Record history Path: addr: 0x18b9
+DEBUG   | 2025-01-13 08:52:16,524 | concolic.utils | Record history Path: addr: 0x48f
+DEBUG   | 2025-01-13 08:52:16,592 | concolic.utils | Record history Path: addr: 0x493
+DEBUG   | 2025-01-13 08:52:16,639 | concolic.utils | Record history Path: addr: 0x451
+DEBUG   | 2025-01-13 08:52:16,762 | concolic.utils | Record history Path: addr: 0x497
+DEBUG   | 2025-01-13 08:52:16,822 | concolic.utils | Record history Path: addr: 0x3fab
+DEBUG   | 2025-01-13 08:52:17,225 | concolic.utils | Record history Path: addr: 0x1875
+DEBUG   | 2025-01-13 08:52:17,551 | concolic.utils | Record history Path: addr: 0x18a7
+DEBUG   | 2025-01-13 08:52:17,593 | concolic.utils | Record history Path: addr: 0x18a9
+DEBUG   | 2025-01-13 08:52:17,638 | concolic.utils | Record history Path: addr: 0x18ad
+DEBUG   | 2025-01-13 08:52:17,687 | concolic.utils | Record history Path: addr: 0x18af
+DEBUG   | 2025-01-13 08:52:17,736 | concolic.utils | Record history Path: addr: 0x18df
+DEBUG   | 2025-01-13 08:52:17,814 | concolic.utils | Record history Path: addr: 0x193f
+DEBUG   | 2025-01-13 08:52:17,977 | concolic.utils | Record history Path: addr: 0x18eb
+DEBUG   | 2025-01-13 08:52:18,068 | concolic.utils | Record history Path: addr: 0x1951
+DEBUG   | 2025-01-13 08:52:18,201 | concolic.utils | Record history Path: addr: 0x2a95
+DEBUG   | 2025-01-13 08:52:18,283 | concolic.utils | Record history Path: addr: 0x2681
+DEBUG   | 2025-01-13 08:52:18,351 | concolic.utils | Record history Path: addr: 0x25fd
+DEBUG   | 2025-01-13 08:52:18,492 | concolic.utils | Record history Path: addr: 0x2687
+DEBUG   | 2025-01-13 08:52:18,628 | concolic.utils | Record history Path: addr: 0x2a9f
+DEBUG   | 2025-01-13 08:52:18,668 | concolic.utils | Record history Path: addr: 0x2ab7
+DEBUG   | 2025-01-13 08:52:18,736 | concolic.utils | Record history Path: addr: 0x2ab5
+DEBUG   | 2025-01-13 08:52:18,772 | concolic.utils | Record history Path: addr: 0x195f
+DEBUG   | 2025-01-13 08:52:18,964 | concolic.utils | Record history Path: addr: 0x1981
+DEBUG   | 2025-01-13 08:52:19,126 | concolic.utils | Record history Path: addr: 0x280d
+DEBUG   | 2025-01-13 08:52:19,249 | concolic.utils | Record history Path: addr: 0x25fd
+DEBUG   | 2025-01-13 08:52:19,376 | concolic.utils | Record history Path: addr: 0x281d
+DEBUG   | 2025-01-13 08:52:19,450 | concolic.utils | Record history Path: addr: 0x2869
+DEBUG   | 2025-01-13 08:52:19,522 | concolic.utils | Record history Path: addr: 0x286d
+DEBUG   | 2025-01-13 08:52:19,595 | concolic.utils | Record history Path: addr: 0x2669
+DEBUG   | 2025-01-13 08:52:19,665 | concolic.utils | Record history Path: addr: 0x25fd
+DEBUG   | 2025-01-13 08:52:19,785 | concolic.utils | Record history Path: addr: 0x266f
+DEBUG   | 2025-01-13 08:52:19,914 | concolic.utils | Record history Path: addr: 0x2877
+DEBUG   | 2025-01-13 08:52:19,968 | concolic.utils | Record history Path: addr: 0x287f
+DEBUG   | 2025-01-13 08:52:20,115 | concolic.utils | Record history Path: addr: 0x28b7
+DEBUG   | 2025-01-13 08:52:20,227 | concolic.utils | Record history Path: addr: 0x28d1
+DEBUG   | 2025-01-13 08:52:20,289 | concolic.utils | Record history Path: addr: 0x199d
+DEBUG   | 2025-01-13 08:52:20,350 | concolic.utils | Record history Path: addr: 0x19a3
+DEBUG   | 2025-01-13 08:52:20,413 | concolic.utils | Record history Path: addr: 0x19a9
+DEBUG   | 2025-01-13 08:52:20,619 | concolic.utils | Record history Path: addr: 0x2985
+DEBUG   | 2025-01-13 08:52:20,825 | concolic.utils | Record history Path: addr: 0x25fd
+DEBUG   | 2025-01-13 08:52:20,994 | concolic.utils | Record history Path: addr: 0x2999
+DEBUG   | 2025-01-13 08:52:21,069 | concolic.utils | Record history Path: addr: 0x299d
+DEBUG   | 2025-01-13 08:52:21,123 | concolic.utils | Record history Path: addr: 0x2669
+DEBUG   | 2025-01-13 08:52:21,213 | concolic.utils | Record history Path: addr: 0x25fd
+DEBUG   | 2025-01-13 08:52:21,301 | concolic.utils | Record history Path: addr: 0x266f
+DEBUG   | 2025-01-13 08:52:21,408 | concolic.utils | Record history Path: addr: 0x29a3
+DEBUG   | 2025-01-13 08:52:21,531 | concolic.utils | Record history Path: addr: 0x29a5
+DEBUG   | 2025-01-13 08:52:21,592 | concolic.utils | Record history Path: addr: 0x2681
+DEBUG   | 2025-01-13 08:52:21,661 | concolic.utils | Record history Path: addr: 0x25fd
+DEBUG   | 2025-01-13 08:52:21,796 | concolic.utils | Record history Path: addr: 0x2687
+DEBUG   | 2025-01-13 08:52:21,895 | concolic.utils | Record history Path: addr: 0x29ab
+DEBUG   | 2025-01-13 08:52:21,941 | concolic.utils | Record history Path: addr: 0x29ad
+DEBUG   | 2025-01-13 08:52:22,060 | concolic.utils | Record history Path: addr: 0x29c3
+DEBUG   | 2025-01-13 08:52:22,379 | concolic.utils | Record history Path: addr: 0x4883
+DEBUG   | 2025-01-13 08:52:22,516 | concolic.utils | Record history Path: addr: 0x25d9
+DEBUG   | 2025-01-13 08:52:22,623 | concolic.utils | Record history Path: addr: 0x25ef
+DEBUG   | 2025-01-13 08:52:22,713 | concolic.utils | Record history Path: addr: 0x4895
+DEBUG   | 2025-01-13 08:52:23,123 | concolic.peripheral | [+] Insert one sym at pc 0x48db for addr 0x50842770
+DEBUG   | 2025-01-13 08:52:23,124 | concolic.peripheral | [+] There are 2 symbols now.
+DEBUG   | 2025-01-13 08:52:23,176 | concolic.utils | Record history Path: addr: 0x48e9
+DEBUG   | 2025-01-13 08:52:23,229 | concolic.utils | Record history Path: addr: 0x48ed
+DEBUG   | 2025-01-13 08:52:23,335 | concolic.utils | Record history Path: addr: 0x48f5
+DEBUG   | 2025-01-13 08:52:23,414 | concolic.utils | Record history Path: addr: 0x48fd
+DEBUG   | 2025-01-13 08:52:23,506 | concolic.utils | Record history Path: addr: 0x4909
+DEBUG   | 2025-01-13 08:52:23,664 | concolic.utils | Record history Path: addr: 0x29dd
+DEBUG   | 2025-01-13 08:52:23,781 | concolic.utils | Record history Path: addr: 0x2a77
+DEBUG   | 2025-01-13 08:52:23,842 | concolic.utils | Record history Path: addr: 0x29f7
+DEBUG   | 2025-01-13 08:52:23,892 | concolic.utils | Record history Path: addr: 0x19cd
+DEBUG   | 2025-01-13 08:52:23,986 | concolic.utils | Record history Path: addr: 0x196f
+DEBUG   | 2025-01-13 08:52:24,050 | concolic.utils | Record history Path: addr: 0x192b
+DEBUG   | 2025-01-13 08:52:24,113 | concolic.utils | Record history Path: addr: 0x18b9
+DEBUG   | 2025-01-13 08:52:24,197 | concolic.utils | Record history Path: addr: 0x4a1
+DEBUG   | 2025-01-13 08:52:24,275 | concolic.utils | Record history Path: addr: 0x4a5
+DEBUG   | 2025-01-13 08:52:24,308 | concolic.utils | Record history Path: addr: 0x451
+DEBUG   | 2025-01-13 08:52:24,434 | concolic.utils | Record history Path: addr: 0x4a9
+DEBUG   | 2025-01-13 08:52:24,532 | concolic.utils | Record history Path: addr: 0x457b
+DEBUG   | 2025-01-13 08:52:24,591 | concolic.peripheral | [+] Insert one sym at pc 0x4581 for addr 0x50842510
+DEBUG   | 2025-01-13 08:52:24,598 | concolic.peripheral | [+] There are 3 symbols now.
+DEBUG   | 2025-01-13 08:52:24,661 | concolic.utils | Record history Path: addr: 0x4b5
+DEBUG   | 2025-01-13 08:52:24,767 | concolic.utils | Record history Path: addr: 0x4b7
+DEBUG   | 2025-01-13 08:52:25,204 | concolic.utils | Record history Path: addr: 0x155
+DEBUG   | 2025-01-13 08:52:25,523 | concolic.peripheral | [+] 2 branches in depth: 200
+DEBUG   | 2025-01-13 08:52:25,524 | concolic.peripheral | [+] branch addr: 0x171
+DEBUG   | 2025-01-13 08:52:25,524 | concolic.peripheral | [+] branch addr: 0x165
+DEBUG   | 2025-01-13 08:52:25,573 | concolic.algs | [+] Exploring 0x155
+WARNING | 2025-01-13 08:52:26,247 | angr.state_plugins.symbolic_memory | The program is accessing memory or registers with an unspecified value. This could indicate unwanted behavior.
+WARNING | 2025-01-13 08:52:26,247 | angr.state_plugins.symbolic_memory | angr will cope with this by generating an unconstrained symbolic variable and continuing. You can resolve this by:
+WARNING | 2025-01-13 08:52:26,248 | angr.state_plugins.symbolic_memory | 1) setting a value to the initial state
+WARNING | 2025-01-13 08:52:26,248 | angr.state_plugins.symbolic_memory | 2) adding the state option ZERO_FILL_UNCONSTRAINED_{MEMORY,REGISTERS}, to make unknown regions hold null
+WARNING | 2025-01-13 08:52:26,248 | angr.state_plugins.symbolic_memory | 3) adding the state option SYMBOL_FILL_UNCONSTRAINED_{MEMORY_REGISTERS}, to suppress these messages.
+WARNING | 2025-01-13 08:52:26,248 | angr.state_plugins.symbolic_memory | Filling memory at 0x50842508 with 4 unconstrained bytes
+WARNING | 2025-01-13 08:52:26,390 | angr.state_plugins.symbolic_memory | Filling memory at 0x5084250c with 4 unconstrained bytes
+DEBUG   | 2025-01-13 08:52:27,507 | concolic.utils | skipped ins: 0xac8:        mrs     r3, ipsr -- Exploring
+DEBUG   | 2025-01-13 08:52:27,592 | concolic.utils | [+] skipped instruction
+DEBUG   | 2025-01-13 08:52:27,593 | concolic.utils | [+] state.addr: 0xac9
+DEBUG   | 2025-01-13 08:52:27,608 | concolic.utils | skipped ins: 0xac8:        mrs     r3, ipsr -- Exploring
+DEBUG   | 2025-01-13 08:52:27,645 | concolic.utils | [+] skipped instruction
+DEBUG   | 2025-01-13 08:52:27,646 | concolic.utils | [+] state.addr: 0xac9
+WARNING | 2025-01-13 08:52:27,774 | angr.state_plugins.symbolic_memory | Filling memory at 0xe000ed04 with 4 unconstrained bytes
+WARNING | 2025-01-13 08:52:27,864 | angr.state_plugins.symbolic_memory | Filling memory at 0xe000ed24 with 4 unconstrained bytes
+DEBUG   | 2025-01-13 08:52:27,971 | concolic.utils | skipped ins: 0x4b28:       mrs     r1, basepri -- Exploring
+DEBUG   | 2025-01-13 08:52:27,973 | concolic.utils | skipped ins: 0x4b2e:       msr     basepri_max, r2
+DEBUG   | 2025-01-13 08:52:27,973 | concolic.utils | skipped ins: 0x4b32:       isb     sy
+WARNING | 2025-01-13 08:52:28,024 | angr.state_plugins.symbolic_memory | Filling memory at 0xe000ed04 with 4 unconstrained bytes
+WARNING | 2025-01-13 08:52:28,124 | angr.state_plugins.symbolic_memory | Filling memory at 0xe000ed24 with 4 unconstrained bytes
+DEBUG   | 2025-01-13 08:52:28,281 | concolic.utils | [+] skipped instruction
+DEBUG   | 2025-01-13 08:52:28,281 | concolic.utils | [+] state.addr: 0x4b29
+DEBUG   | 2025-01-13 08:52:28,303 | concolic.utils | skipped ins: 0x4b28:       mrs     r1, basepri -- Exploring
+DEBUG   | 2025-01-13 08:52:28,304 | concolic.utils | skipped ins: 0x4b2e:       msr     basepri_max, r2
+DEBUG   | 2025-01-13 08:52:28,316 | concolic.utils | skipped ins: 0x4b32:       isb     sy
+DEBUG   | 2025-01-13 08:52:28,475 | concolic.utils | skipped ins: 0x4b2e:       msr     basepri_max, r2
+DEBUG   | 2025-01-13 08:52:28,538 | concolic.utils | [+] skipped instruction
+DEBUG   | 2025-01-13 08:52:28,539 | concolic.utils | [+] state.addr: 0x4b29
+DEBUG   | 2025-01-13 08:52:28,641 | concolic.utils | skipped ins: 0x4b2e:       msr     basepri_max, r2
+DEBUG   | 2025-01-13 08:52:28,654 | concolic.utils | skipped ins: 0x4b32:       isb     sy
+DEBUG   | 2025-01-13 08:52:28,755 | concolic.utils | [+] skipped instruction
+DEBUG   | 2025-01-13 08:52:28,761 | concolic.utils | [+] state.addr: 0x4b2f
+DEBUG   | 2025-01-13 08:52:28,789 | concolic.utils | skipped ins: 0x4b2e:       msr     basepri_max, r2
+DEBUG   | 2025-01-13 08:52:28,801 | concolic.utils | skipped ins: 0x4b32:       isb     sy
+DEBUG   | 2025-01-13 08:52:28,890 | concolic.utils | [+] skipped instruction
+DEBUG   | 2025-01-13 08:52:28,890 | concolic.utils | [+] state.addr: 0x4b2f
+DEBUG   | 2025-01-13 08:52:31,124 | concolic.utils | skipped ins: 0x4b6e:       mrs     r4, basepri -- Exploring
+DEBUG   | 2025-01-13 08:52:31,281 | concolic.utils | skipped ins: 0x4b6e:       mrs     r4, basepri -- Exploring
+DEBUG   | 2025-01-13 08:52:31,301 | concolic.utils | skipped ins: 0x4b74:       msr     basepri_max, r2
+DEBUG   | 2025-01-13 08:52:31,301 | concolic.utils | skipped ins: 0x4b78:       isb     sy
+DEBUG   | 2025-01-13 08:52:31,410 | concolic.utils | [+] skipped instruction
+DEBUG   | 2025-01-13 08:52:31,410 | concolic.utils | [+] state.addr: 0x4b6f
+DEBUG   | 2025-01-13 08:52:31,420 | concolic.utils | skipped ins: 0x4b6e:       mrs     r4, basepri -- Exploring
+DEBUG   | 2025-01-13 08:52:31,421 | concolic.utils | skipped ins: 0x4b74:       msr     basepri_max, r2
+DEBUG   | 2025-01-13 08:52:31,422 | concolic.utils | skipped ins: 0x4b78:       isb     sy
+DEBUG   | 2025-01-13 08:52:31,448 | concolic.utils | skipped ins: 0x4b74:       msr     basepri_max, r2
+DEBUG   | 2025-01-13 08:52:31,528 | concolic.utils | [+] skipped instruction
+DEBUG   | 2025-01-13 08:52:31,528 | concolic.utils | [+] state.addr: 0x4b6f
+DEBUG   | 2025-01-13 08:52:31,655 | concolic.utils | skipped ins: 0x4b74:       msr     basepri_max, r2
+DEBUG   | 2025-01-13 08:52:31,667 | concolic.utils | skipped ins: 0x4b78:       isb     sy
+DEBUG   | 2025-01-13 08:52:31,771 | concolic.utils | [+] skipped instruction
+DEBUG   | 2025-01-13 08:52:31,772 | concolic.utils | [+] state.addr: 0x4b75
+DEBUG   | 2025-01-13 08:52:31,783 | concolic.utils | skipped ins: 0x4b74:       msr     basepri_max, r2
+DEBUG   | 2025-01-13 08:52:31,784 | concolic.utils | skipped ins: 0x4b78:       isb     sy
+DEBUG   | 2025-01-13 08:52:31,839 | concolic.utils | [+] skipped instruction
+DEBUG   | 2025-01-13 08:52:31,854 | concolic.utils | [+] state.addr: 0x4b75
+DEBUG   | 2025-01-13 08:52:32,023 | concolic.utils | skipped ins: 0x4b86:       msr     basepri, r4
+DEBUG   | 2025-01-13 08:52:32,024 | concolic.utils | skipped ins: 0x4b8a:       isb     sy
+DEBUG   | 2025-01-13 08:52:32,119 | concolic.utils | [+] skipped instruction
+DEBUG   | 2025-01-13 08:52:32,120 | concolic.utils | [+] state.addr: 0x4b87
+DEBUG   | 2025-01-13 08:52:32,137 | concolic.utils | skipped ins: 0x4b86:       msr     basepri, r4
+DEBUG   | 2025-01-13 08:52:32,144 | concolic.utils | skipped ins: 0x4b8a:       isb     sy
+DEBUG   | 2025-01-13 08:52:32,263 | concolic.utils | [+] skipped instruction
+DEBUG   | 2025-01-13 08:52:32,264 | concolic.utils | [+] state.addr: 0x4b87
+DEBUG   | 2025-01-13 08:52:33,455 | concolic.utils | skipped ins: 0x3316:       mrs     r8, ipsr -- Exploring
+DEBUG   | 2025-01-13 08:52:33,593 | concolic.utils | [+] skipped instruction
+DEBUG   | 2025-01-13 08:52:33,593 | concolic.utils | [+] state.addr: 0x3317
+DEBUG   | 2025-01-13 08:52:33,624 | concolic.utils | skipped ins: 0x3316:       mrs     r8, ipsr -- Exploring
+DEBUG   | 2025-01-13 08:52:33,689 | concolic.utils | [+] skipped instruction
+DEBUG   | 2025-01-13 08:52:33,689 | concolic.utils | [+] state.addr: 0x3317
+DEBUG   | 2025-01-13 08:52:34,874 | concolic.utils | s0r0 :536871280  s1r0: 536871512
+DEBUG   | 2025-01-13 08:52:35,090 | concolic.utils | skipped ins: 0x4b6e:       mrs     r4, basepri -- Exploring
+DEBUG   | 2025-01-13 08:52:35,097 | concolic.utils | skipped ins: 0x4b74:       msr     basepri_max, r2
+DEBUG   | 2025-01-13 08:52:35,098 | concolic.utils | skipped ins: 0x4b78:       isb     sy
+DEBUG   | 2025-01-13 08:52:35,153 | concolic.utils | s0r0 :536871280  s1r0: 536871512
+DEBUG   | 2025-01-13 08:52:35,197 | concolic.utils | s0r0 :536871280  s1r0: 536871512
+DEBUG   | 2025-01-13 08:52:35,244 | concolic.utils | [+] skipped instruction
+DEBUG   | 2025-01-13 08:52:35,245 | concolic.utils | [+] state.addr: 0x4b6f
+DEBUG   | 2025-01-13 08:52:35,248 | concolic.utils | skipped ins: 0x4b6e:       mrs     r4, basepri -- Exploring
+DEBUG   | 2025-01-13 08:52:35,249 | concolic.utils | skipped ins: 0x4b74:       msr     basepri_max, r2
+DEBUG   | 2025-01-13 08:52:35,250 | concolic.utils | skipped ins: 0x4b78:       isb     sy
+DEBUG   | 2025-01-13 08:52:35,270 | concolic.utils | s0r0 :536871280  s1r0: 536871512
+DEBUG   | 2025-01-13 08:52:35,288 | concolic.utils | s0r0 :536871280  s1r0: 536871512
+DEBUG   | 2025-01-13 08:52:35,304 | concolic.utils | [+] skipped instruction
+DEBUG   | 2025-01-13 08:52:35,304 | concolic.utils | [+] state.addr: 0x4b6f
+DEBUG   | 2025-01-13 08:52:35,333 | concolic.utils | skipped ins: 0x4b74:       msr     basepri_max, r2
+DEBUG   | 2025-01-13 08:52:35,334 | concolic.utils | skipped ins: 0x4b78:       isb     sy
+DEBUG   | 2025-01-13 08:52:35,348 | concolic.utils | s0r0 :536871280  s1r0: 536871512
+DEBUG   | 2025-01-13 08:52:35,387 | concolic.utils | s0r0 :536871280  s1r0: 536871512
+DEBUG   | 2025-01-13 08:52:35,442 | concolic.utils | [+] skipped instruction
+DEBUG   | 2025-01-13 08:52:35,443 | concolic.utils | [+] state.addr: 0x4b75
+DEBUG   | 2025-01-13 08:52:35,453 | concolic.utils | skipped ins: 0x4b74:       msr     basepri_max, r2
+DEBUG   | 2025-01-13 08:52:35,454 | concolic.utils | skipped ins: 0x4b78:       isb     sy
+DEBUG   | 2025-01-13 08:52:35,527 | concolic.utils | s0r0 :536871280  s1r0: 536871512
+DEBUG   | 2025-01-13 08:52:35,563 | concolic.utils | s0r0 :536871280  s1r0: 536871512
+DEBUG   | 2025-01-13 08:52:35,572 | concolic.utils | [+] skipped instruction
+DEBUG   | 2025-01-13 08:52:35,573 | concolic.utils | [+] state.addr: 0x4b75
+DEBUG   | 2025-01-13 08:52:35,674 | concolic.utils | s0r0 :536871280  s1r0: 536871512
+DEBUG   | 2025-01-13 08:52:35,705 | concolic.utils | s0r0 :536871280  s1r0: 536871512
+DEBUG   | 2025-01-13 08:52:35,809 | concolic.utils | skipped ins: 0x4b86:       msr     basepri, r4
+DEBUG   | 2025-01-13 08:52:35,810 | concolic.utils | skipped ins: 0x4b8a:       isb     sy
+DEBUG   | 2025-01-13 08:52:35,845 | concolic.utils | s0r0 :536871280  s1r0: 536871512
+DEBUG   | 2025-01-13 08:52:35,889 | concolic.utils | s0r4 :536871256  s1r4: 536871512
+DEBUG   | 2025-01-13 08:52:35,939 | concolic.utils | [+] skipped instruction
+DEBUG   | 2025-01-13 08:52:35,939 | concolic.utils | [+] state.addr: 0x4b87
+DEBUG   | 2025-01-13 08:52:35,949 | concolic.utils | skipped ins: 0x4b86:       msr     basepri, r4
+DEBUG   | 2025-01-13 08:52:35,950 | concolic.utils | skipped ins: 0x4b8a:       isb     sy
+DEBUG   | 2025-01-13 08:52:35,981 | concolic.utils | s0r4 :536871256  s1r4: 536871512
+DEBUG   | 2025-01-13 08:52:36,018 | concolic.utils | s0r4 :536871256  s1r4: 536871512
+DEBUG   | 2025-01-13 08:52:36,051 | concolic.utils | [+] skipped instruction
+DEBUG   | 2025-01-13 08:52:36,051 | concolic.utils | [+] state.addr: 0x4b87
+DEBUG   | 2025-01-13 08:52:36,140 | concolic.utils | s0r4 :536871256  s1r4: 536871512
+DEBUG   | 2025-01-13 08:52:39,323 | concolic.utils | skipped ins: 0x329c:       dmb     sy
+DEBUG   | 2025-01-13 08:52:39,608 | concolic.utils | [+] skipped instruction
+DEBUG   | 2025-01-13 08:52:39,609 | concolic.utils | [+] state.addr: 0x329d
+DEBUG   | 2025-01-13 08:52:39,667 | concolic.utils | skipped ins: 0x329c:       dmb     sy
+DEBUG   | 2025-01-13 08:52:39,876 | concolic.utils | [+] skipped instruction
+DEBUG   | 2025-01-13 08:52:39,903 | concolic.utils | [+] state.addr: 0x329d
+DEBUG   | 2025-01-13 08:52:40,238 | concolic.utils | skipped ins: 0x32b0:       mrs     r3, ipsr -- Exploring
+DEBUG   | 2025-01-13 08:52:40,537 | concolic.utils | [+] skipped instruction
+DEBUG   | 2025-01-13 08:52:40,538 | concolic.utils | [+] state.addr: 0x32b1
+DEBUG   | 2025-01-13 08:52:40,635 | concolic.utils | skipped ins: 0x32b0:       mrs     r3, ipsr -- Exploring
+DEBUG   | 2025-01-13 08:52:40,704 | concolic.utils | [+] skipped instruction
+DEBUG   | 2025-01-13 08:52:40,705 | concolic.utils | [+] state.addr: 0x32b1
+DEBUG   | 2025-01-13 08:52:40,835 | concolic.utils | skipped ins: 0x3340:       msr     basepri, r7
+DEBUG   | 2025-01-13 08:52:40,847 | concolic.utils | skipped ins: 0x3344:       isb     sy
+DEBUG   | 2025-01-13 08:52:41,029 | concolic.utils | [+] skipped instruction
+DEBUG   | 2025-01-13 08:52:41,030 | concolic.utils | [+] state.addr: 0x3341
+DEBUG   | 2025-01-13 08:52:41,076 | concolic.utils | skipped ins: 0x3340:       msr     basepri, r7
+DEBUG   | 2025-01-13 08:52:41,077 | concolic.utils | skipped ins: 0x3344:       isb     sy
+DEBUG   | 2025-01-13 08:52:41,222 | concolic.utils | [+] skipped instruction
+DEBUG   | 2025-01-13 08:52:41,228 | concolic.utils | [+] state.addr: 0x3341
+DEBUG   | 2025-01-13 08:52:41,385 | concolic.utils | skipped ins: 0x55a:        nop
+DEBUG   | 2025-01-13 08:52:41,796 | concolic.utils | [+] skipped instruction
+DEBUG   | 2025-01-13 08:52:41,796 | concolic.utils | [+] state.addr: 0x55b
+DEBUG   | 2025-01-13 08:52:41,812 | concolic.utils | skipped ins: 0x55a:        nop
+DEBUG   | 2025-01-13 08:52:42,039 | concolic.utils | [+] skipped instruction
+DEBUG   | 2025-01-13 08:52:42,039 | concolic.utils | [+] state.addr: 0x55b
+DEBUG   | 2025-01-13 08:52:42,419 | concolic.utils | skipped ins: 0x5a0:        msr     basepri, r8
+DEBUG   | 2025-01-13 08:52:42,425 | concolic.utils | skipped ins: 0x5a4:        isb     sy
+DEBUG   | 2025-01-13 08:52:43,114 | concolic.utils | skipped ins: 0x5a0:        msr     basepri, r8
+DEBUG   | 2025-01-13 08:52:43,126 | concolic.utils | skipped ins: 0x5a4:        isb     sy
+DEBUG   | 2025-01-13 08:52:43,453 | concolic.utils | [+] skipped instruction
+DEBUG   | 2025-01-13 08:52:43,465 | concolic.utils | [+] state.addr: 0x5a1
+DEBUG   | 2025-01-13 08:52:43,475 | concolic.utils | skipped ins: 0x5a0:        msr     basepri, r8
+DEBUG   | 2025-01-13 08:52:43,481 | concolic.utils | skipped ins: 0x5a4:        isb     sy
+DEBUG   | 2025-01-13 08:52:43,668 | concolic.utils | [+] skipped instruction
+DEBUG   | 2025-01-13 08:52:43,674 | concolic.utils | [+] state.addr: 0x5a1
+DEBUG   | 2025-01-13 08:52:43,959 | concolic.utils | s0r0 :0  s1r0: 3489660928
+DEBUG   | 2025-01-13 08:52:44,183 | concolic.utils | s0r0 :0  s1r0: 3489660928
+DEBUG   | 2025-01-13 08:52:45,999 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 08:52:45,999 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 0, -1
+DEBUG   | 2025-01-13 08:52:46,006 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Write to 0x5084275c at 0x490c
+DEBUG   | 2025-01-13 08:52:46,007 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 08:52:46,007 | concolic.peripheral | [+] QEMU reached peripheral: write
+DEBUG   | 2025-01-13 08:52:46,007 | concolic.peripheral | [+] Write: GPIO at: 0x5084275c(0x4275c), size: 0x04, value: 0xfffffffc, pc: 0x490c
+DEBUG   | 2025-01-13 08:52:46,008 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 08:52:46,090 | concolic.peripheral | [-] writing to jlink!
+DEBUG   | 2025-01-13 08:52:46,090 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 1, 0
+DEBUG   | 2025-01-13 08:52:46,110 | avatar.targets.qemu.GDBResponseListener | Received Message: breakpoint-modified
+DEBUG   | 2025-01-13 08:52:46,127 | avatar.targets.qemu.GDBResponseListener | Received Message: stopped
+DEBUG   | 2025-01-13 08:52:46,133 | avatar.targets.qemu.GDBResponseListener | Parsed an avatar_msg BreakpointHitMessage from qemu
+INFO    | 2025-01-13 08:52:46,146 | avatar.targets.qemu | State changed to to TargetStates.STOPPED
+DEBUG   | 2025-01-13 08:52:46,150 | app | [-] Next breakpoints: 0x4a4
+DEBUG   | 2025-01-13 08:52:46,150 | avatar.targets.qemu.GDBProtocol | Sending request: 2608-break-insert *0x4a4
+DEBUG   | 2025-01-13 08:52:46,162 | avatar.targets.qemu.GDBProtocol | Attempted to set breakpoint. Received response: {'type': 'result', 'message': 'done', 'payload': {'bkpt': {'number': '2', 'type': 'breakpoint', 'disp': 'keep', 'enabled': 'y', 'addr': '0x000004a4', 'thread-groups': ['i1'], 'times': '0', 'original-location': '*0x4a4'}}, 'token': 2608, 'stream': 'stdout'}
+DEBUG   | 2025-01-13 08:52:46,163 | avatar.targets.qemu.GDBProtocol | Sending request: 2609-exec-continue
+DEBUG   | 2025-01-13 08:52:46,164 | avatar.targets.qemu.GDBResponseListener | Received Message: running
+DEBUG   | 2025-01-13 08:52:46,164 | avatar.targets.qemu.GDBProtocol | Attempted to continue execution on the target. Received response: {'type': 'result', 'message': 'running', 'payload': None, 'token': 2609, 'stream': 'stdout'}
+DEBUG   | 2025-01-13 08:52:46,165 | avatar.targets.qemu.GDBResponseListener | Parsed an avatar_msg UpdateStateMessage from qemu
+DEBUG   | 2025-01-13 08:52:46,171 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Read from 0x50842770 at 0x48da
+INFO    | 2025-01-13 08:52:46,171 | avatar.targets.qemu | State changed to to TargetStates.RUNNING
+DEBUG   | 2025-01-13 08:52:46,179 | concolic.peripheral | [-] Read from jlink, ADDR:0x50842770, VALUE:0x02
+DEBUG   | 2025-01-13 08:52:46,180 | concolic.peripheral | [+] Read: GPIO, at: 0x50842770(0x42770), size: 0x04, value: 0x02, pc: 0x48da
+DEBUG   | 2025-01-13 08:52:46,181 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 08:52:46,181 | concolic.peripheral | [+] QEMU reached peripheral: read
+DEBUG   | 2025-01-13 08:52:46,182 | concolic.peripheral | [+] Read: GPIO, at: 0x50842770(0x42770), size: 0x04, pc: 0x48da
+DEBUG   | 2025-01-13 08:52:46,182 | concolic.peripheral | [+] reuse previous solver result
+DEBUG   | 2025-01-13 08:52:46,183 | concolic.peripheral | [+] current solver result count: #3
+DEBUG   | 2025-01-13 08:52:46,183 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 08:52:46,184 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 2, -1
+DEBUG   | 2025-01-13 08:52:46,185 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Write to 0x50842770 at 0x490c
+DEBUG   | 2025-01-13 08:52:46,225 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 08:52:46,226 | concolic.peripheral | [+] QEMU reached peripheral: write
+DEBUG   | 2025-01-13 08:52:46,226 | concolic.peripheral | [+] Write: GPIO at: 0x50842770(0x42770), size: 0x04, value: 0xfffff0f3, pc: 0x490c
+DEBUG   | 2025-01-13 08:52:46,227 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 08:52:46,315 | concolic.peripheral | [-] writing to jlink!
+DEBUG   | 2025-01-13 08:52:46,316 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 3, 0
+DEBUG   | 2025-01-13 08:52:46,329 | avatar.targets.qemu.GDBResponseListener | Received Message: breakpoint-modified
+DEBUG   | 2025-01-13 08:52:46,329 | avatar.targets.qemu.GDBResponseListener | Received Message: stopped
+DEBUG   | 2025-01-13 08:52:46,330 | avatar.targets.qemu.GDBResponseListener | Parsed an avatar_msg BreakpointHitMessage from qemu
+INFO    | 2025-01-13 08:52:46,337 | avatar.targets.qemu | State changed to to TargetStates.STOPPED
+DEBUG   | 2025-01-13 08:52:46,349 | app | [-] Next breakpoints: 0x4cc
+DEBUG   | 2025-01-13 08:52:46,349 | avatar.targets.qemu.GDBProtocol | Sending request: 2610-break-insert *0x4cc
+DEBUG   | 2025-01-13 08:52:46,352 | avatar.targets.qemu.GDBProtocol | Attempted to set breakpoint. Received response: {'type': 'result', 'message': 'done', 'payload': {'bkpt': {'number': '3', 'type': 'breakpoint', 'disp': 'keep', 'enabled': 'y', 'addr': '0x000004cc', 'thread-groups': ['i1'], 'times': '0', 'original-location': '*0x4cc'}}, 'token': 2610, 'stream': 'stdout'}
+DEBUG   | 2025-01-13 08:52:46,352 | avatar.targets.qemu.GDBProtocol | Sending request: 2611-exec-continue
+DEBUG   | 2025-01-13 08:52:46,354 | avatar.targets.qemu.GDBResponseListener | Received Message: running
+DEBUG   | 2025-01-13 08:52:46,355 | avatar.targets.qemu.GDBResponseListener | Parsed an avatar_msg UpdateStateMessage from qemu
+INFO    | 2025-01-13 08:52:46,357 | avatar.targets.qemu | State changed to to TargetStates.RUNNING
+DEBUG   | 2025-01-13 08:52:46,359 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Read from 0x50842510 at 0x4580
+DEBUG   | 2025-01-13 08:52:46,360 | avatar.targets.qemu.GDBProtocol | Attempted to continue execution on the target. Received response: {'type': 'result', 'message': 'running', 'payload': None, 'token': 2611, 'stream': 'stdout'}
+DEBUG   | 2025-01-13 08:52:46,384 | concolic.peripheral | [-] Read from jlink, ADDR:0x50842510, VALUE:0x700000
+DEBUG   | 2025-01-13 08:52:46,384 | concolic.peripheral | [+] Read: GPIO, at: 0x50842510(0x42510), size: 0x04, value: 0x700000, pc: 0x4580
+DEBUG   | 2025-01-13 08:52:46,385 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 08:52:46,386 | concolic.peripheral | [+] QEMU reached peripheral: read
+DEBUG   | 2025-01-13 08:52:46,386 | concolic.peripheral | [+] Read: GPIO, at: 0x50842510(0x42510), size: 0x04, pc: 0x4580
+DEBUG   | 2025-01-13 08:52:46,386 | concolic.peripheral | [+] reuse previous solver result
+DEBUG   | 2025-01-13 08:52:46,387 | concolic.peripheral | [+] current solver result count: #2
+DEBUG   | 2025-01-13 08:52:46,387 | concolic.peripheral | [+] PC NOT MATCH! Wrong path? stored pc: 0x48db, present pc: 0x4580
+DEBUG   | 2025-01-13 08:52:46,387 | concolic.peripheral | [+] reuse previous solver result
+DEBUG   | 2025-01-13 08:52:46,388 | concolic.peripheral | [+] current solver result count: #1
+DEBUG   | 2025-01-13 08:52:46,406 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 08:52:46,407 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 4, -1
+DEBUG   | 2025-01-13 08:52:46,410 | avatar.targets.qemu.GDBResponseListener | Received Message: thread-group-exited
+DEBUG   | 2025-01-13 08:52:46,411 | avatar.targets.qemu.GDBResponseListener | Parsed an avatar_msg UpdateStateMessage from qemu
+INFO    | 2025-01-13 08:52:46,412 | avatar.targets.qemu | State changed to to TargetStates.EXITED

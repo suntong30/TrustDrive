@@ -1,0 +1,412 @@
+DEBUG   | 2025-01-13 05:56:39,709 | app | [+] Running in QEMU until a peripherial is accessed
+DEBUG   | 2025-01-13 05:56:39,710 | app | [-] Next breakpoints: 0x46e
+DEBUG   | 2025-01-13 05:56:39,711 | avatar.targets.qemu.GDBProtocol | Sending request: 2606-break-insert *0x46e
+DEBUG   | 2025-01-13 05:56:39,713 | avatar.targets.qemu.GDBProtocol | Attempted to set breakpoint. Received response: {'type': 'result', 'message': 'done', 'payload': {'bkpt': {'number': '1', 'type': 'breakpoint', 'disp': 'keep', 'enabled': 'y', 'addr': '0x0000046e', 'thread-groups': ['i1'], 'times': '0', 'original-location': '*0x46e'}}, 'token': 2606, 'stream': 'stdout'}
+DEBUG   | 2025-01-13 05:56:39,714 | avatar.targets.qemu.GDBProtocol | Sending request: 2607-exec-continue
+DEBUG   | 2025-01-13 05:56:39,717 | avatar.targets.qemu.GDBResponseListener | Received Message: running
+DEBUG   | 2025-01-13 05:56:39,717 | avatar.targets.qemu.GDBResponseListener | Parsed an avatar_msg UpdateStateMessage from qemu
+DEBUG   | 2025-01-13 05:56:39,718 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Write to 0x5084250c at 0x18fc
+INFO    | 2025-01-13 05:56:39,719 | avatar.targets.qemu | State changed to to TargetStates.RUNNING
+DEBUG   | 2025-01-13 05:56:39,720 | avatar.targets.qemu.GDBProtocol | Attempted to continue execution on the target. Received response: {'type': 'result', 'message': 'running', 'payload': None, 'token': 2607, 'stream': 'stdout'}
+DEBUG   | 2025-01-13 05:56:39,721 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 05:56:39,723 | concolic.peripheral | [+] QEMU reached peripheral: write
+DEBUG   | 2025-01-13 05:56:39,724 | concolic.peripheral | [+] Write: GPIO at: 0x5084250c(0x4250c), size: 0x04, value: 0x10000000, pc: 0x18fc
+DEBUG   | 2025-01-13 05:56:39,724 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 05:56:39,729 | concolic.peripheral | [-] writing to jlink!
+DEBUG   | 2025-01-13 05:56:39,729 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 0, 0
+DEBUG   | 2025-01-13 05:56:39,739 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Read from 0x50842770 at 0x4864
+DEBUG   | 2025-01-13 05:56:39,826 | concolic.peripheral | [-] Read from jlink, ADDR:0x50842770, VALUE:0x02
+DEBUG   | 2025-01-13 05:56:39,826 | concolic.peripheral | [+] Read: GPIO, at: 0x50842770(0x42770), size: 0x04, value: 0x02, pc: 0x4864
+DEBUG   | 2025-01-13 05:56:39,840 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 05:56:39,840 | concolic.peripheral | [+] QEMU reached peripheral: read
+DEBUG   | 2025-01-13 05:56:39,840 | concolic.peripheral | [+] Read: GPIO, at: 0x50842770(0x42770), size: 0x04, pc: 0x4864
+DEBUG   | 2025-01-13 05:56:39,840 | concolic.peripheral | [+] Switching the execution to angr
+WARNING | 2025-01-13 05:56:39,861 | angr.factory | Register 'cpsr' was not set.
+DEBUG   | 2025-01-13 05:56:40,051 | concolic.peripheral | [+] ANGR stepping
+DEBUG   | 2025-01-13 05:56:40,051 | concolic.peripheral | [+] Depth =================> 20
+DEBUG   | 2025-01-13 05:56:40,052 | concolic.utils | Record history Path: addr: 0x4865
+DEBUG   | 2025-01-13 05:56:40,066 | concolic.peripheral | [+] Insert one sym at pc 0x4865 for addr 0x50842770
+DEBUG   | 2025-01-13 05:56:40,067 | concolic.peripheral | [+] There are 1 symbols now.
+DEBUG   | 2025-01-13 05:56:40,393 | concolic.utils | Record history Path: addr: 0x4873
+DEBUG   | 2025-01-13 05:56:40,708 | concolic.utils | Record history Path: addr: 0x4877
+DEBUG   | 2025-01-13 05:56:40,894 | concolic.utils | Record history Path: addr: 0x487f
+DEBUG   | 2025-01-13 05:56:40,966 | concolic.utils | Record history Path: addr: 0x4887
+DEBUG   | 2025-01-13 05:56:41,311 | concolic.utils | Record history Path: addr: 0x4893
+DEBUG   | 2025-01-13 05:56:41,449 | concolic.utils | Record history Path: addr: 0x2991
+DEBUG   | 2025-01-13 05:56:41,832 | concolic.utils | Record history Path: addr: 0x2a2b
+DEBUG   | 2025-01-13 05:56:41,932 | concolic.utils | Record history Path: addr: 0x29ab
+DEBUG   | 2025-01-13 05:56:42,018 | concolic.utils | Record history Path: addr: 0x1981
+DEBUG   | 2025-01-13 05:56:42,120 | concolic.utils | Record history Path: addr: 0x1923
+DEBUG   | 2025-01-13 05:56:42,274 | concolic.utils | Record history Path: addr: 0x18df
+DEBUG   | 2025-01-13 05:56:42,345 | concolic.utils | Record history Path: addr: 0x186d
+DEBUG   | 2025-01-13 05:56:42,518 | concolic.utils | Record history Path: addr: 0x46b
+DEBUG   | 2025-01-13 05:56:42,590 | concolic.utils | Record history Path: addr: 0x46f
+DEBUG   | 2025-01-13 05:56:42,654 | concolic.utils | Record history Path: addr: 0x429
+DEBUG   | 2025-01-13 05:56:42,802 | concolic.utils | Record history Path: addr: 0x473
+DEBUG   | 2025-01-13 05:56:42,939 | concolic.utils | Record history Path: addr: 0x4539
+DEBUG   | 2025-01-13 05:56:42,974 | concolic.peripheral | [+] Insert one sym at pc 0x453d for addr 0x50842504
+DEBUG   | 2025-01-13 05:56:43,010 | concolic.peripheral | [+] There are 2 symbols now.
+WARNING | 2025-01-13 05:56:43,081 | angr.state_plugins.symbolic_memory | The program is accessing memory or registers with an unspecified value. This could indicate unwanted behavior.
+WARNING | 2025-01-13 05:56:43,081 | angr.state_plugins.symbolic_memory | angr will cope with this by generating an unconstrained symbolic variable and continuing. You can resolve this by:
+WARNING | 2025-01-13 05:56:43,081 | angr.state_plugins.symbolic_memory | 1) setting a value to the initial state
+WARNING | 2025-01-13 05:56:43,081 | angr.state_plugins.symbolic_memory | 2) adding the state option ZERO_FILL_UNCONSTRAINED_{MEMORY,REGISTERS}, to make unknown regions hold null
+WARNING | 2025-01-13 05:56:43,081 | angr.state_plugins.symbolic_memory | 3) adding the state option SYMBOL_FILL_UNCONSTRAINED_{MEMORY_REGISTERS}, to suppress these messages.
+WARNING | 2025-01-13 05:56:43,082 | angr.state_plugins.symbolic_memory | Filling memory at 0x50842508 with 4 unconstrained bytes
+WARNING | 2025-01-13 05:56:43,113 | angr.state_plugins.symbolic_memory | Filling memory at 0x5084250c with 4 unconstrained bytes
+DEBUG   | 2025-01-13 05:56:43,219 | concolic.utils | Record history Path: addr: 0x47f
+DEBUG   | 2025-01-13 05:56:43,361 | concolic.utils | Record history Path: addr: 0x483
+DEBUG   | 2025-01-13 05:56:43,470 | concolic.utils | Record history Path: addr: 0x475
+DEBUG   | 2025-01-13 05:56:43,523 | concolic.utils | Record history Path: addr: 0x4539
+DEBUG   | 2025-01-13 05:56:43,586 | concolic.peripheral | [+] Insert one sym at pc 0x453d for addr 0x50842504
+DEBUG   | 2025-01-13 05:56:43,593 | concolic.peripheral | [+] There are 3 symbols now.
+DEBUG   | 2025-01-13 05:56:43,746 | concolic.utils | Record history Path: addr: 0x47f
+DEBUG   | 2025-01-13 05:56:43,803 | concolic.utils | Record history Path: addr: 0x483
+DEBUG   | 2025-01-13 05:56:43,858 | concolic.utils | Record history Path: addr: 0x475
+DEBUG   | 2025-01-13 05:56:43,969 | concolic.utils | Record history Path: addr: 0x4539
+DEBUG   | 2025-01-13 05:56:44,046 | concolic.peripheral | [+] Insert one sym at pc 0x453d for addr 0x50842504
+DEBUG   | 2025-01-13 05:56:44,047 | concolic.peripheral | [+] There are 4 symbols now.
+DEBUG   | 2025-01-13 05:56:44,235 | concolic.utils | Record history Path: addr: 0x47f
+DEBUG   | 2025-01-13 05:56:44,289 | concolic.utils | Record history Path: addr: 0x483
+DEBUG   | 2025-01-13 05:56:44,348 | concolic.utils | Record history Path: addr: 0x475
+DEBUG   | 2025-01-13 05:56:44,423 | concolic.utils | Record history Path: addr: 0x4539
+DEBUG   | 2025-01-13 05:56:44,454 | concolic.peripheral | [+] Insert one sym at pc 0x453d for addr 0x50842504
+DEBUG   | 2025-01-13 05:56:44,454 | concolic.peripheral | [+] There are 5 symbols now.
+DEBUG   | 2025-01-13 05:56:44,595 | concolic.utils | Record history Path: addr: 0x47f
+DEBUG   | 2025-01-13 05:56:44,684 | concolic.utils | Record history Path: addr: 0x483
+DEBUG   | 2025-01-13 05:56:44,784 | concolic.utils | Record history Path: addr: 0x475
+DEBUG   | 2025-01-13 05:56:44,936 | concolic.utils | Record history Path: addr: 0x4539
+DEBUG   | 2025-01-13 05:56:45,007 | concolic.peripheral | [+] Insert one sym at pc 0x453d for addr 0x50842504
+DEBUG   | 2025-01-13 05:56:45,007 | concolic.peripheral | [+] There are 6 symbols now.
+DEBUG   | 2025-01-13 05:56:45,134 | concolic.utils | Record history Path: addr: 0x47f
+DEBUG   | 2025-01-13 05:56:45,297 | concolic.utils | Record history Path: addr: 0x483
+DEBUG   | 2025-01-13 05:56:45,406 | concolic.utils | Record history Path: addr: 0x475
+DEBUG   | 2025-01-13 05:56:45,498 | concolic.utils | Record history Path: addr: 0x4539
+DEBUG   | 2025-01-13 05:56:45,540 | concolic.peripheral | [+] Insert one sym at pc 0x453d for addr 0x50842504
+DEBUG   | 2025-01-13 05:56:45,540 | concolic.peripheral | [+] There are 7 symbols now.
+DEBUG   | 2025-01-13 05:56:45,682 | concolic.utils | Record history Path: addr: 0x47f
+DEBUG   | 2025-01-13 05:56:45,753 | concolic.utils | Record history Path: addr: 0x483
+DEBUG   | 2025-01-13 05:56:45,800 | concolic.utils | Record history Path: addr: 0x475
+DEBUG   | 2025-01-13 05:56:45,903 | concolic.utils | Record history Path: addr: 0x4539
+DEBUG   | 2025-01-13 05:56:45,953 | concolic.peripheral | [+] Insert one sym at pc 0x453d for addr 0x50842504
+DEBUG   | 2025-01-13 05:56:45,960 | concolic.peripheral | [+] There are 8 symbols now.
+DEBUG   | 2025-01-13 05:56:46,086 | concolic.utils | Record history Path: addr: 0x47f
+DEBUG   | 2025-01-13 05:56:46,157 | concolic.utils | Record history Path: addr: 0x483
+DEBUG   | 2025-01-13 05:56:46,223 | concolic.utils | Record history Path: addr: 0x475
+DEBUG   | 2025-01-13 05:56:46,294 | concolic.utils | Record history Path: addr: 0x4539
+DEBUG   | 2025-01-13 05:56:46,341 | concolic.peripheral | [+] Insert one sym at pc 0x453d for addr 0x50842504
+DEBUG   | 2025-01-13 05:56:46,396 | concolic.peripheral | [+] There are 9 symbols now.
+DEBUG   | 2025-01-13 05:56:46,574 | concolic.utils | Record history Path: addr: 0x47f
+DEBUG   | 2025-01-13 05:56:46,645 | concolic.utils | Record history Path: addr: 0x483
+DEBUG   | 2025-01-13 05:56:46,688 | concolic.utils | Record history Path: addr: 0x475
+DEBUG   | 2025-01-13 05:56:46,755 | concolic.utils | Record history Path: addr: 0x4539
+DEBUG   | 2025-01-13 05:56:46,795 | concolic.peripheral | [+] Insert one sym at pc 0x453d for addr 0x50842504
+DEBUG   | 2025-01-13 05:56:46,812 | concolic.peripheral | [+] There are 10 symbols now.
+DEBUG   | 2025-01-13 05:56:46,982 | concolic.utils | Record history Path: addr: 0x47f
+DEBUG   | 2025-01-13 05:56:47,013 | concolic.utils | Record history Path: addr: 0x483
+DEBUG   | 2025-01-13 05:56:47,045 | concolic.utils | Record history Path: addr: 0x475
+DEBUG   | 2025-01-13 05:56:47,355 | concolic.utils | Record history Path: addr: 0x4539
+DEBUG   | 2025-01-13 05:56:47,413 | concolic.peripheral | [+] Insert one sym at pc 0x453d for addr 0x50842504
+DEBUG   | 2025-01-13 05:56:47,440 | concolic.peripheral | [+] There are 11 symbols now.
+DEBUG   | 2025-01-13 05:56:47,598 | concolic.utils | Record history Path: addr: 0x47f
+DEBUG   | 2025-01-13 05:56:47,685 | concolic.utils | Record history Path: addr: 0x483
+DEBUG   | 2025-01-13 05:56:47,766 | concolic.utils | Record history Path: addr: 0x487
+DEBUG   | 2025-01-13 05:56:47,874 | concolic.utils | Record history Path: addr: 0x429
+DEBUG   | 2025-01-13 05:56:48,037 | concolic.utils | Record history Path: addr: 0x48b
+DEBUG   | 2025-01-13 05:56:48,336 | concolic.utils | Record history Path: addr: 0x2e0d
+DEBUG   | 2025-01-13 05:56:48,527 | concolic.utils | Record history Path: addr: 0x507
+DEBUG   | 2025-01-13 05:56:48,625 | concolic.utils | Record history Path: addr: 0xa75
+DEBUG   | 2025-01-13 05:56:49,275 | concolic.utils | [+] transfering to qemu due to MRS instruction
+DEBUG   | 2025-01-13 05:56:49,281 | concolic.utils | Record history Path: addr: 0xa7d
+DEBUG   | 2025-01-13 05:56:49,287 | concolic.peripheral | [+] Active state count #: 1
+DEBUG   | 2025-01-13 05:56:49,287 | concolic.peripheral | [+] Symbol count #: 11
+DEBUG   | 2025-01-13 05:56:49,300 | concolic.peripheral | [+] Solving ...
+DEBUG   | 2025-01-13 05:56:49,312 | concolic.peripheral | [+] solving for state: <SimState @ 0xa7d>
+DEBUG   | 2025-01-13 05:56:49,767 | concolic.peripheral | [+] Solved, peripheral addr: 0x50842770, value: 0x02, size: 4, pc: 0x4865
+DEBUG   | 2025-01-13 05:56:50,390 | concolic.peripheral | [+] Solved, peripheral addr: 0x50842504, value: 0x02, size: 4, pc: 0x453d
+DEBUG   | 2025-01-13 05:56:50,595 | concolic.peripheral | [+] Solved, peripheral addr: 0x50842504, value: 0x02, size: 4, pc: 0x453d
+DEBUG   | 2025-01-13 05:56:50,922 | concolic.peripheral | [+] Solved, peripheral addr: 0x50842504, value: 0x02, size: 4, pc: 0x453d
+DEBUG   | 2025-01-13 05:56:51,223 | concolic.peripheral | [+] Solved, peripheral addr: 0x50842504, value: 0x02, size: 4, pc: 0x453d
+DEBUG   | 2025-01-13 05:56:51,548 | concolic.peripheral | [+] Solved, peripheral addr: 0x50842504, value: 0x02, size: 4, pc: 0x453d
+DEBUG   | 2025-01-13 05:56:52,007 | concolic.peripheral | [+] Solved, peripheral addr: 0x50842504, value: 0x02, size: 4, pc: 0x453d
+DEBUG   | 2025-01-13 05:56:52,358 | concolic.peripheral | [+] Solved, peripheral addr: 0x50842504, value: 0x02, size: 4, pc: 0x453d
+DEBUG   | 2025-01-13 05:56:52,618 | concolic.peripheral | [+] Solved, peripheral addr: 0x50842504, value: 0x02, size: 4, pc: 0x453d
+DEBUG   | 2025-01-13 05:56:52,972 | concolic.peripheral | [+] Solved, peripheral addr: 0x50842504, value: 0x02, size: 4, pc: 0x453d
+DEBUG   | 2025-01-13 05:56:53,308 | concolic.peripheral | [+] Solved, peripheral addr: 0x50842504, value: 0x02, size: 4, pc: 0x453d
+DEBUG   | 2025-01-13 05:56:53,320 | concolic.peripheral | [+] Feed value: 0x02 for peripheral addr: 0x50842770
+DEBUG   | 2025-01-13 05:56:53,320 | concolic.peripheral | [+] Remaining #10 symbols.
+DEBUG   | 2025-01-13 05:56:53,339 | concolic.peripheral | [+] Done...
+DEBUG   | 2025-01-13 05:56:53,353 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 05:56:53,360 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 1, 2
+DEBUG   | 2025-01-13 05:56:53,363 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Write to 0x50842770 at 0x4896
+DEBUG   | 2025-01-13 05:56:53,363 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 05:56:53,364 | concolic.peripheral | [+] QEMU reached peripheral: write
+DEBUG   | 2025-01-13 05:56:53,364 | concolic.peripheral | [+] Write: GPIO at: 0x50842770(0x42770), size: 0x04, value: 0x03, pc: 0x4896
+DEBUG   | 2025-01-13 05:56:53,365 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 05:56:53,396 | concolic.peripheral | [-] writing to jlink!
+DEBUG   | 2025-01-13 05:56:53,403 | avatar.targets.qemu.GDBResponseListener | Received Message: breakpoint-modified
+DEBUG   | 2025-01-13 05:56:53,404 | avatar.targets.qemu.GDBResponseListener | Received Message: stopped
+DEBUG   | 2025-01-13 05:56:53,404 | avatar.targets.qemu.GDBResponseListener | Parsed an avatar_msg BreakpointHitMessage from qemu
+INFO    | 2025-01-13 05:56:53,406 | avatar.targets.qemu | State changed to to TargetStates.STOPPED
+DEBUG   | 2025-01-13 05:56:53,408 | app | [-] Next breakpoints: 0x486
+DEBUG   | 2025-01-13 05:56:53,408 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 2, 0
+DEBUG   | 2025-01-13 05:56:53,410 | avatar.targets.qemu.GDBProtocol | Sending request: 2608-break-insert *0x486
+DEBUG   | 2025-01-13 05:56:53,419 | avatar.targets.qemu.GDBProtocol | Attempted to set breakpoint. Received response: {'type': 'result', 'message': 'done', 'payload': {'bkpt': {'number': '2', 'type': 'breakpoint', 'disp': 'keep', 'enabled': 'y', 'addr': '0x00000486', 'thread-groups': ['i1'], 'times': '0', 'original-location': '*0x486'}}, 'token': 2608, 'stream': 'stdout'}
+DEBUG   | 2025-01-13 05:56:53,420 | avatar.targets.qemu.GDBProtocol | Sending request: 2609-exec-continue
+DEBUG   | 2025-01-13 05:56:53,423 | avatar.targets.qemu.GDBResponseListener | Received Message: running
+DEBUG   | 2025-01-13 05:56:53,424 | avatar.targets.qemu.GDBResponseListener | Parsed an avatar_msg UpdateStateMessage from qemu
+DEBUG   | 2025-01-13 05:56:53,424 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Read from 0x50842504 at 0x453c
+DEBUG   | 2025-01-13 05:56:53,425 | avatar.targets.qemu.GDBProtocol | Attempted to continue execution on the target. Received response: {'type': 'result', 'message': 'running', 'payload': None, 'token': 2609, 'stream': 'stdout'}
+INFO    | 2025-01-13 05:56:53,426 | avatar.targets.qemu | State changed to to TargetStates.RUNNING
+DEBUG   | 2025-01-13 05:56:53,431 | concolic.peripheral | [-] Read from jlink, ADDR:0x50842504, VALUE:0x180000
+DEBUG   | 2025-01-13 05:56:53,431 | concolic.peripheral | [+] Read: GPIO, at: 0x50842504(0x42504), size: 0x04, value: 0x180000, pc: 0x453c
+DEBUG   | 2025-01-13 05:56:53,432 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 05:56:53,432 | concolic.peripheral | [+] QEMU reached peripheral: read
+DEBUG   | 2025-01-13 05:56:53,433 | concolic.peripheral | [+] Read: GPIO, at: 0x50842504(0x42504), size: 0x04, pc: 0x453c
+DEBUG   | 2025-01-13 05:56:53,434 | concolic.peripheral | [+] reuse previous solver result
+DEBUG   | 2025-01-13 05:56:53,434 | concolic.peripheral | [+] current solver result count: #10
+DEBUG   | 2025-01-13 05:56:53,435 | concolic.peripheral | [+] consume one sym at addr: 0x50842504, stored pc: 0x453d, with value: 0x02
+DEBUG   | 2025-01-13 05:56:53,436 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 05:56:53,437 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 3, 2
+DEBUG   | 2025-01-13 05:56:53,438 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Write to 0x50842508 at 0x4544
+DEBUG   | 2025-01-13 05:56:53,446 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 05:56:53,456 | concolic.peripheral | [+] QEMU reached peripheral: write
+DEBUG   | 2025-01-13 05:56:53,456 | concolic.peripheral | [+] Write: GPIO at: 0x50842508(0x42508), size: 0x04, value: 0x10000000, pc: 0x4544
+DEBUG   | 2025-01-13 05:56:53,456 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 05:56:53,509 | concolic.peripheral | [-] writing to jlink!
+DEBUG   | 2025-01-13 05:56:53,515 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Write to 0x5084250c at 0x4548
+DEBUG   | 2025-01-13 05:56:53,526 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 4, 0
+DEBUG   | 2025-01-13 05:56:53,527 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 05:56:53,527 | concolic.peripheral | [+] QEMU reached peripheral: write
+DEBUG   | 2025-01-13 05:56:53,555 | concolic.peripheral | [+] Write: GPIO at: 0x5084250c(0x4250c), size: 0x04, value: 0x00, pc: 0x4548
+DEBUG   | 2025-01-13 05:56:53,555 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 05:56:53,712 | concolic.peripheral | [-] writing to jlink!
+DEBUG   | 2025-01-13 05:56:53,712 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 5, 0
+DEBUG   | 2025-01-13 05:56:53,718 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Read from 0x50842504 at 0x453c
+DEBUG   | 2025-01-13 05:56:53,771 | concolic.peripheral | [-] Read from jlink, ADDR:0x50842504, VALUE:0x10180000
+DEBUG   | 2025-01-13 05:56:53,771 | concolic.peripheral | [+] Read: GPIO, at: 0x50842504(0x42504), size: 0x04, value: 0x10180000, pc: 0x453c
+DEBUG   | 2025-01-13 05:56:53,772 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 05:56:53,772 | concolic.peripheral | [+] QEMU reached peripheral: read
+DEBUG   | 2025-01-13 05:56:53,772 | concolic.peripheral | [+] Read: GPIO, at: 0x50842504(0x42504), size: 0x04, pc: 0x453c
+DEBUG   | 2025-01-13 05:56:53,772 | concolic.peripheral | [+] reuse previous solver result
+DEBUG   | 2025-01-13 05:56:53,773 | concolic.peripheral | [+] current solver result count: #9
+DEBUG   | 2025-01-13 05:56:53,778 | concolic.peripheral | [+] consume one sym at addr: 0x50842504, stored pc: 0x453d, with value: 0x02
+DEBUG   | 2025-01-13 05:56:53,779 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 05:56:53,785 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 6, 2
+DEBUG   | 2025-01-13 05:56:53,791 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Write to 0x50842508 at 0x4544
+DEBUG   | 2025-01-13 05:56:53,828 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 05:56:53,874 | concolic.peripheral | [+] QEMU reached peripheral: write
+DEBUG   | 2025-01-13 05:56:53,875 | concolic.peripheral | [+] Write: GPIO at: 0x50842508(0x42508), size: 0x04, value: 0x10000000, pc: 0x4544
+DEBUG   | 2025-01-13 05:56:53,898 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 05:56:53,921 | concolic.peripheral | [-] writing to jlink!
+DEBUG   | 2025-01-13 05:56:53,927 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 7, 0
+DEBUG   | 2025-01-13 05:56:53,927 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Write to 0x5084250c at 0x4548
+DEBUG   | 2025-01-13 05:56:53,947 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 05:56:53,955 | concolic.peripheral | [+] QEMU reached peripheral: write
+DEBUG   | 2025-01-13 05:56:53,956 | concolic.peripheral | [+] Write: GPIO at: 0x5084250c(0x4250c), size: 0x04, value: 0x00, pc: 0x4548
+DEBUG   | 2025-01-13 05:56:53,962 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 05:56:54,094 | concolic.peripheral | [-] writing to jlink!
+DEBUG   | 2025-01-13 05:56:54,100 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 8, 0
+DEBUG   | 2025-01-13 05:56:54,106 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Read from 0x50842504 at 0x453c
+DEBUG   | 2025-01-13 05:56:54,165 | concolic.peripheral | [-] Read from jlink, ADDR:0x50842504, VALUE:0x10180000
+DEBUG   | 2025-01-13 05:56:54,171 | concolic.peripheral | [+] Read: GPIO, at: 0x50842504(0x42504), size: 0x04, value: 0x10180000, pc: 0x453c
+DEBUG   | 2025-01-13 05:56:54,183 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 05:56:54,194 | concolic.peripheral | [+] QEMU reached peripheral: read
+DEBUG   | 2025-01-13 05:56:54,195 | concolic.peripheral | [+] Read: GPIO, at: 0x50842504(0x42504), size: 0x04, pc: 0x453c
+DEBUG   | 2025-01-13 05:56:54,206 | concolic.peripheral | [+] reuse previous solver result
+DEBUG   | 2025-01-13 05:56:54,206 | concolic.peripheral | [+] current solver result count: #8
+DEBUG   | 2025-01-13 05:56:54,213 | concolic.peripheral | [+] consume one sym at addr: 0x50842504, stored pc: 0x453d, with value: 0x02
+DEBUG   | 2025-01-13 05:56:54,213 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 05:56:54,232 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 9, 2
+DEBUG   | 2025-01-13 05:56:54,239 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Write to 0x50842508 at 0x4544
+DEBUG   | 2025-01-13 05:56:54,245 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 05:56:54,245 | concolic.peripheral | [+] QEMU reached peripheral: write
+DEBUG   | 2025-01-13 05:56:54,245 | concolic.peripheral | [+] Write: GPIO at: 0x50842508(0x42508), size: 0x04, value: 0x10000000, pc: 0x4544
+DEBUG   | 2025-01-13 05:56:54,274 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 05:56:54,367 | concolic.peripheral | [-] writing to jlink!
+DEBUG   | 2025-01-13 05:56:54,368 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 10, 0
+DEBUG   | 2025-01-13 05:56:54,379 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Write to 0x5084250c at 0x4548
+DEBUG   | 2025-01-13 05:56:54,507 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 05:56:54,507 | concolic.peripheral | [+] QEMU reached peripheral: write
+DEBUG   | 2025-01-13 05:56:54,513 | concolic.peripheral | [+] Write: GPIO at: 0x5084250c(0x4250c), size: 0x04, value: 0x00, pc: 0x4548
+DEBUG   | 2025-01-13 05:56:54,513 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 05:56:54,626 | concolic.peripheral | [-] writing to jlink!
+DEBUG   | 2025-01-13 05:56:54,627 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 11, 0
+DEBUG   | 2025-01-13 05:56:54,651 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Read from 0x50842504 at 0x453c
+DEBUG   | 2025-01-13 05:56:54,738 | concolic.peripheral | [-] Read from jlink, ADDR:0x50842504, VALUE:0x10180000
+DEBUG   | 2025-01-13 05:56:54,739 | concolic.peripheral | [+] Read: GPIO, at: 0x50842504(0x42504), size: 0x04, value: 0x10180000, pc: 0x453c
+DEBUG   | 2025-01-13 05:56:54,739 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 05:56:54,767 | concolic.peripheral | [+] QEMU reached peripheral: read
+DEBUG   | 2025-01-13 05:56:54,774 | concolic.peripheral | [+] Read: GPIO, at: 0x50842504(0x42504), size: 0x04, pc: 0x453c
+DEBUG   | 2025-01-13 05:56:54,774 | concolic.peripheral | [+] reuse previous solver result
+DEBUG   | 2025-01-13 05:56:54,775 | concolic.peripheral | [+] current solver result count: #7
+DEBUG   | 2025-01-13 05:56:54,776 | concolic.peripheral | [+] consume one sym at addr: 0x50842504, stored pc: 0x453d, with value: 0x02
+DEBUG   | 2025-01-13 05:56:54,777 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 05:56:54,778 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 12, 2
+DEBUG   | 2025-01-13 05:56:54,778 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Write to 0x50842508 at 0x4544
+DEBUG   | 2025-01-13 05:56:54,791 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 05:56:54,791 | concolic.peripheral | [+] QEMU reached peripheral: write
+DEBUG   | 2025-01-13 05:56:54,792 | concolic.peripheral | [+] Write: GPIO at: 0x50842508(0x42508), size: 0x04, value: 0x10000000, pc: 0x4544
+DEBUG   | 2025-01-13 05:56:54,792 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 05:56:54,934 | concolic.peripheral | [-] writing to jlink!
+DEBUG   | 2025-01-13 05:56:54,935 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 13, 0
+DEBUG   | 2025-01-13 05:56:54,947 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Write to 0x5084250c at 0x4548
+DEBUG   | 2025-01-13 05:56:54,970 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 05:56:54,970 | concolic.peripheral | [+] QEMU reached peripheral: write
+DEBUG   | 2025-01-13 05:56:54,970 | concolic.peripheral | [+] Write: GPIO at: 0x5084250c(0x4250c), size: 0x04, value: 0x00, pc: 0x4548
+DEBUG   | 2025-01-13 05:56:54,971 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 05:56:55,075 | concolic.peripheral | [-] writing to jlink!
+DEBUG   | 2025-01-13 05:56:55,099 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 14, 0
+DEBUG   | 2025-01-13 05:56:55,105 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Read from 0x50842504 at 0x453c
+DEBUG   | 2025-01-13 05:56:55,171 | concolic.peripheral | [-] Read from jlink, ADDR:0x50842504, VALUE:0x10180000
+DEBUG   | 2025-01-13 05:56:55,177 | concolic.peripheral | [+] Read: GPIO, at: 0x50842504(0x42504), size: 0x04, value: 0x10180000, pc: 0x453c
+DEBUG   | 2025-01-13 05:56:55,178 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 05:56:55,184 | concolic.peripheral | [+] QEMU reached peripheral: read
+DEBUG   | 2025-01-13 05:56:55,196 | concolic.peripheral | [+] Read: GPIO, at: 0x50842504(0x42504), size: 0x04, pc: 0x453c
+DEBUG   | 2025-01-13 05:56:55,198 | concolic.peripheral | [+] reuse previous solver result
+DEBUG   | 2025-01-13 05:56:55,198 | concolic.peripheral | [+] current solver result count: #6
+DEBUG   | 2025-01-13 05:56:55,221 | concolic.peripheral | [+] consume one sym at addr: 0x50842504, stored pc: 0x453d, with value: 0x02
+DEBUG   | 2025-01-13 05:56:55,222 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 05:56:55,240 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 15, 2
+DEBUG   | 2025-01-13 05:56:55,241 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Write to 0x50842508 at 0x4544
+DEBUG   | 2025-01-13 05:56:55,260 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 05:56:55,277 | concolic.peripheral | [+] QEMU reached peripheral: write
+DEBUG   | 2025-01-13 05:56:55,277 | concolic.peripheral | [+] Write: GPIO at: 0x50842508(0x42508), size: 0x04, value: 0x10000000, pc: 0x4544
+DEBUG   | 2025-01-13 05:56:55,277 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 05:56:55,368 | concolic.peripheral | [-] writing to jlink!
+DEBUG   | 2025-01-13 05:56:55,391 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Write to 0x5084250c at 0x4548
+DEBUG   | 2025-01-13 05:56:55,410 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 16, 0
+DEBUG   | 2025-01-13 05:56:55,417 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 05:56:55,417 | concolic.peripheral | [+] QEMU reached peripheral: write
+DEBUG   | 2025-01-13 05:56:55,418 | concolic.peripheral | [+] Write: GPIO at: 0x5084250c(0x4250c), size: 0x04, value: 0x00, pc: 0x4548
+DEBUG   | 2025-01-13 05:56:55,425 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 05:56:55,574 | concolic.peripheral | [-] writing to jlink!
+DEBUG   | 2025-01-13 05:56:55,575 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 17, 0
+DEBUG   | 2025-01-13 05:56:55,581 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Read from 0x50842504 at 0x453c
+DEBUG   | 2025-01-13 05:56:55,678 | concolic.peripheral | [-] Read from jlink, ADDR:0x50842504, VALUE:0x10180000
+DEBUG   | 2025-01-13 05:56:55,707 | concolic.peripheral | [+] Read: GPIO, at: 0x50842504(0x42504), size: 0x04, value: 0x10180000, pc: 0x453c
+DEBUG   | 2025-01-13 05:56:55,731 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 05:56:55,731 | concolic.peripheral | [+] QEMU reached peripheral: read
+DEBUG   | 2025-01-13 05:56:55,731 | concolic.peripheral | [+] Read: GPIO, at: 0x50842504(0x42504), size: 0x04, pc: 0x453c
+DEBUG   | 2025-01-13 05:56:55,748 | concolic.peripheral | [+] reuse previous solver result
+DEBUG   | 2025-01-13 05:56:55,749 | concolic.peripheral | [+] current solver result count: #5
+DEBUG   | 2025-01-13 05:56:55,784 | concolic.peripheral | [+] consume one sym at addr: 0x50842504, stored pc: 0x453d, with value: 0x02
+DEBUG   | 2025-01-13 05:56:55,791 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 05:56:55,792 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 18, 2
+DEBUG   | 2025-01-13 05:56:55,794 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Write to 0x50842508 at 0x4544
+DEBUG   | 2025-01-13 05:56:55,801 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 05:56:55,836 | concolic.peripheral | [+] QEMU reached peripheral: write
+DEBUG   | 2025-01-13 05:56:55,836 | concolic.peripheral | [+] Write: GPIO at: 0x50842508(0x42508), size: 0x04, value: 0x10000000, pc: 0x4544
+DEBUG   | 2025-01-13 05:56:55,842 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 05:56:55,890 | concolic.peripheral | [-] writing to jlink!
+DEBUG   | 2025-01-13 05:56:55,891 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 19, 0
+DEBUG   | 2025-01-13 05:56:55,892 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Write to 0x5084250c at 0x4548
+DEBUG   | 2025-01-13 05:56:55,921 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 05:56:55,927 | concolic.peripheral | [+] QEMU reached peripheral: write
+DEBUG   | 2025-01-13 05:56:55,927 | concolic.peripheral | [+] Write: GPIO at: 0x5084250c(0x4250c), size: 0x04, value: 0x00, pc: 0x4548
+DEBUG   | 2025-01-13 05:56:55,940 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 05:56:55,972 | concolic.peripheral | [-] writing to jlink!
+DEBUG   | 2025-01-13 05:56:55,972 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 20, 0
+DEBUG   | 2025-01-13 05:56:55,990 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Read from 0x50842504 at 0x453c
+DEBUG   | 2025-01-13 05:56:56,060 | concolic.peripheral | [-] Read from jlink, ADDR:0x50842504, VALUE:0x10180000
+DEBUG   | 2025-01-13 05:56:56,061 | concolic.peripheral | [+] Read: GPIO, at: 0x50842504(0x42504), size: 0x04, value: 0x10180000, pc: 0x453c
+DEBUG   | 2025-01-13 05:56:56,067 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 05:56:56,067 | concolic.peripheral | [+] QEMU reached peripheral: read
+DEBUG   | 2025-01-13 05:56:56,067 | concolic.peripheral | [+] Read: GPIO, at: 0x50842504(0x42504), size: 0x04, pc: 0x453c
+DEBUG   | 2025-01-13 05:56:56,067 | concolic.peripheral | [+] reuse previous solver result
+DEBUG   | 2025-01-13 05:56:56,068 | concolic.peripheral | [+] current solver result count: #4
+DEBUG   | 2025-01-13 05:56:56,069 | concolic.peripheral | [+] consume one sym at addr: 0x50842504, stored pc: 0x453d, with value: 0x02
+DEBUG   | 2025-01-13 05:56:56,092 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 05:56:56,100 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 21, 2
+DEBUG   | 2025-01-13 05:56:56,100 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Write to 0x50842508 at 0x4544
+DEBUG   | 2025-01-13 05:56:56,127 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 05:56:56,127 | concolic.peripheral | [+] QEMU reached peripheral: write
+DEBUG   | 2025-01-13 05:56:56,128 | concolic.peripheral | [+] Write: GPIO at: 0x50842508(0x42508), size: 0x04, value: 0x10000000, pc: 0x4544
+DEBUG   | 2025-01-13 05:56:56,128 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 05:56:56,135 | concolic.peripheral | [-] writing to jlink!
+DEBUG   | 2025-01-13 05:56:56,176 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Write to 0x5084250c at 0x4548
+DEBUG   | 2025-01-13 05:56:56,225 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 22, 0
+DEBUG   | 2025-01-13 05:56:56,226 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 05:56:56,237 | concolic.peripheral | [+] QEMU reached peripheral: write
+DEBUG   | 2025-01-13 05:56:56,238 | concolic.peripheral | [+] Write: GPIO at: 0x5084250c(0x4250c), size: 0x04, value: 0x00, pc: 0x4548
+DEBUG   | 2025-01-13 05:56:56,244 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 05:56:56,341 | concolic.peripheral | [-] writing to jlink!
+DEBUG   | 2025-01-13 05:56:56,342 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 23, 0
+DEBUG   | 2025-01-13 05:56:56,353 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Read from 0x50842504 at 0x453c
+DEBUG   | 2025-01-13 05:56:56,484 | concolic.peripheral | [-] Read from jlink, ADDR:0x50842504, VALUE:0x10180000
+DEBUG   | 2025-01-13 05:56:56,485 | concolic.peripheral | [+] Read: GPIO, at: 0x50842504(0x42504), size: 0x04, value: 0x10180000, pc: 0x453c
+DEBUG   | 2025-01-13 05:56:56,485 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 05:56:56,486 | concolic.peripheral | [+] QEMU reached peripheral: read
+DEBUG   | 2025-01-13 05:56:56,486 | concolic.peripheral | [+] Read: GPIO, at: 0x50842504(0x42504), size: 0x04, pc: 0x453c
+DEBUG   | 2025-01-13 05:56:56,487 | concolic.peripheral | [+] reuse previous solver result
+DEBUG   | 2025-01-13 05:56:56,493 | concolic.peripheral | [+] current solver result count: #3
+DEBUG   | 2025-01-13 05:56:56,493 | concolic.peripheral | [+] consume one sym at addr: 0x50842504, stored pc: 0x453d, with value: 0x02
+DEBUG   | 2025-01-13 05:56:56,511 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 05:56:56,517 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 24, 2
+DEBUG   | 2025-01-13 05:56:56,547 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Write to 0x50842508 at 0x4544
+DEBUG   | 2025-01-13 05:56:56,547 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 05:56:56,583 | concolic.peripheral | [+] QEMU reached peripheral: write
+DEBUG   | 2025-01-13 05:56:56,595 | concolic.peripheral | [+] Write: GPIO at: 0x50842508(0x42508), size: 0x04, value: 0x10000000, pc: 0x4544
+DEBUG   | 2025-01-13 05:56:56,601 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 05:56:56,619 | concolic.peripheral | [-] writing to jlink!
+DEBUG   | 2025-01-13 05:56:56,631 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 25, 0
+DEBUG   | 2025-01-13 05:56:56,631 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Write to 0x5084250c at 0x4548
+DEBUG   | 2025-01-13 05:56:56,644 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 05:56:56,662 | concolic.peripheral | [+] QEMU reached peripheral: write
+DEBUG   | 2025-01-13 05:56:56,699 | concolic.peripheral | [+] Write: GPIO at: 0x5084250c(0x4250c), size: 0x04, value: 0x00, pc: 0x4548
+DEBUG   | 2025-01-13 05:56:56,705 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 05:56:56,717 | concolic.peripheral | [-] writing to jlink!
+DEBUG   | 2025-01-13 05:56:56,735 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Read from 0x50842504 at 0x453c
+DEBUG   | 2025-01-13 05:56:56,742 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 26, 0
+DEBUG   | 2025-01-13 05:56:56,848 | concolic.peripheral | [-] Read from jlink, ADDR:0x50842504, VALUE:0x10180000
+DEBUG   | 2025-01-13 05:56:56,849 | concolic.peripheral | [+] Read: GPIO, at: 0x50842504(0x42504), size: 0x04, value: 0x10180000, pc: 0x453c
+DEBUG   | 2025-01-13 05:56:56,849 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 05:56:56,849 | concolic.peripheral | [+] QEMU reached peripheral: read
+DEBUG   | 2025-01-13 05:56:56,861 | concolic.peripheral | [+] Read: GPIO, at: 0x50842504(0x42504), size: 0x04, pc: 0x453c
+DEBUG   | 2025-01-13 05:56:56,861 | concolic.peripheral | [+] reuse previous solver result
+DEBUG   | 2025-01-13 05:56:56,862 | concolic.peripheral | [+] current solver result count: #2
+DEBUG   | 2025-01-13 05:56:56,862 | concolic.peripheral | [+] consume one sym at addr: 0x50842504, stored pc: 0x453d, with value: 0x02
+DEBUG   | 2025-01-13 05:56:56,897 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 05:56:56,897 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 27, 2
+DEBUG   | 2025-01-13 05:56:56,903 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Write to 0x50842508 at 0x4544
+DEBUG   | 2025-01-13 05:56:56,959 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 05:56:56,960 | concolic.peripheral | [+] QEMU reached peripheral: write
+DEBUG   | 2025-01-13 05:56:56,978 | concolic.peripheral | [+] Write: GPIO at: 0x50842508(0x42508), size: 0x04, value: 0x10000000, pc: 0x4544
+DEBUG   | 2025-01-13 05:56:56,985 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 05:56:57,061 | concolic.peripheral | [-] writing to jlink!
+DEBUG   | 2025-01-13 05:56:57,084 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 28, 0
+DEBUG   | 2025-01-13 05:56:57,090 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Write to 0x5084250c at 0x4548
+DEBUG   | 2025-01-13 05:56:57,131 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 05:56:57,132 | concolic.peripheral | [+] QEMU reached peripheral: write
+DEBUG   | 2025-01-13 05:56:57,144 | concolic.peripheral | [+] Write: GPIO at: 0x5084250c(0x4250c), size: 0x04, value: 0x00, pc: 0x4548
+DEBUG   | 2025-01-13 05:56:57,166 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 05:56:57,209 | concolic.peripheral | [-] writing to jlink!
+DEBUG   | 2025-01-13 05:56:57,220 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 29, 0
+DEBUG   | 2025-01-13 05:56:57,221 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Read from 0x50842504 at 0x453c
+DEBUG   | 2025-01-13 05:56:57,261 | concolic.peripheral | [-] Read from jlink, ADDR:0x50842504, VALUE:0x10180000
+DEBUG   | 2025-01-13 05:56:57,262 | concolic.peripheral | [+] Read: GPIO, at: 0x50842504(0x42504), size: 0x04, value: 0x10180000, pc: 0x453c
+DEBUG   | 2025-01-13 05:56:57,269 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 05:56:57,275 | concolic.peripheral | [+] QEMU reached peripheral: read
+DEBUG   | 2025-01-13 05:56:57,282 | concolic.peripheral | [+] Read: GPIO, at: 0x50842504(0x42504), size: 0x04, pc: 0x453c
+DEBUG   | 2025-01-13 05:56:57,282 | concolic.peripheral | [+] reuse previous solver result
+DEBUG   | 2025-01-13 05:56:57,283 | concolic.peripheral | [+] current solver result count: #1
+DEBUG   | 2025-01-13 05:56:57,294 | concolic.peripheral | [+] consume one sym at addr: 0x50842504, stored pc: 0x453d, with value: 0x02
+DEBUG   | 2025-01-13 05:56:57,318 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 05:56:57,319 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 30, 2
+DEBUG   | 2025-01-13 05:56:57,320 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Write to 0x50842508 at 0x4544
+DEBUG   | 2025-01-13 05:56:57,350 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 05:56:57,373 | concolic.peripheral | [+] QEMU reached peripheral: write
+DEBUG   | 2025-01-13 05:56:57,391 | concolic.peripheral | [+] Write: GPIO at: 0x50842508(0x42508), size: 0x04, value: 0x10000000, pc: 0x4544
+DEBUG   | 2025-01-13 05:56:57,392 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 05:56:57,410 | concolic.peripheral | [-] writing to jlink!
+DEBUG   | 2025-01-13 05:56:57,423 | avatar.targets.qemu.RemoteMemoryRequestListener | Received RemoteMemoryRequest.Write to 0x5084250c at 0x4548
+DEBUG   | 2025-01-13 05:56:57,449 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 31, 0
+DEBUG   | 2025-01-13 05:56:57,449 | concolic.peripheral | +++++++++++++++++++++++++++++++++
+DEBUG   | 2025-01-13 05:56:57,450 | concolic.peripheral | [+] QEMU reached peripheral: write
+DEBUG   | 2025-01-13 05:56:57,450 | concolic.peripheral | [+] Write: GPIO at: 0x5084250c(0x4250c), size: 0x04, value: 0x00, pc: 0x4548
+DEBUG   | 2025-01-13 05:56:57,451 | concolic.peripheral | ---------------------------------
+DEBUG   | 2025-01-13 05:56:57,508 | concolic.peripheral | [-] writing to jlink!
+DEBUG   | 2025-01-13 05:56:57,511 | avatar.targets.qemu.GDBResponseListener | Received Message: breakpoint-modified
+DEBUG   | 2025-01-13 05:56:57,511 | avatar.targets.qemu.GDBResponseListener | Received Message: stopped
+DEBUG   | 2025-01-13 05:56:57,512 | avatar.targets.qemu.GDBResponseListener | Parsed an avatar_msg BreakpointHitMessage from qemu
+DEBUG   | 2025-01-13 05:56:57,523 | avatar.targets.qemu.RemoteMemoryProtocol | Send RemoteMemoryResponse with id 32, 0
+INFO    | 2025-01-13 05:56:57,534 | avatar.targets.qemu | State changed to to TargetStates.STOPPED

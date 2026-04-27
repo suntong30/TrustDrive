@@ -1,0 +1,82 @@
+SHM: /SHM.0.0x100000
+SHM: /SHM.1.0x100000
+SHM: /SHM.2.0x8000
+SHM: /SHM.3.0x40000
+----------------
+IN: 
+0x1000042c:  f7ff ffe8  bl       #0x10000400
+
+----------------
+IN: 
+0x10000400:  4a04       ldr      r2, [pc, #0x10]
+0x10000402:  e9d2 3100  ldrd     r3, r1, [r2]
+0x10000406:  3301       adds     r3, #1
+0x10000408:  f141 0100  adc      r1, r1, #0
+0x1000040c:  e9c2 3100  strd     r3, r1, [r2]
+0x10000410:  4770       bx       lr
+
+catch_all: unimplemented device read (size 4, offset 0x30000040) at 0x10000402
+catch_all: unimplemented device read (size 4, offset 0x30000044) at 0x10000402
+catch_all: unimplemented device write (size 4, value 0x1, offset 0x30000040) at 0x1000040c
+catch_all: unimplemented device write (size 4, value 0x0, offset 0x30000044) at 0x1000040c
+----------------
+IN: 
+0x10000430:  6922       ldr      r2, [r4, #0x10]
+0x10000432:  68a6       ldr      r6, [r4, #8]
+0x10000434:  6813       ldr      r3, [r2]
+0x10000436:  2106       movs     r1, #6
+0x10000438:  f043 0340  orr      r3, r3, #0x40
+0x1000043c:  6013       str      r3, [r2]
+0x1000043e:  4620       mov      r0, r4
+0x10000440:  6833       ldr      r3, [r6]
+0x10000442:  4a0c       ldr      r2, [pc, #0x30]
+0x10000444:  4798       blx      r3
+
+catch_all: unimplemented device read (size 4, offset 0x30000280) at 0x10000434
+catch_all: unimplemented device write (size 4, value 0x40, offset 0x30000280) at 0x1000043c
+----------------
+IN: 
+0x10003314:  b5f0       push     {r4, r5, r6, r7, lr}
+0x10003316:  6843       ldr      r3, [r0, #4]
+0x10003318:  f402 3040  and      r0, r2, #0x30000
+0x1000331c:  f5b0 3f40  cmp.w    r0, #0x30000
+0x10003320:  685d       ldr      r5, [r3, #4]
+0x10003322:  691c       ldr      r4, [r3, #0x10]
+0x10003324:  d053       beq      #0x100033ce
+
+catch_all: unimplemented device write (size 4, value 0x10003e70, offset 0x30001034) at 0x10003314
+catch_all: unimplemented device write (size 4, value 0x1000408c, offset 0x30001038) at 0x10003314
+catch_all: unimplemented device write (size 4, value 0x10004134, offset 0x3000103c) at 0x10003314
+catch_all: unimplemented device write (size 4, value 0x0, offset 0x30001040) at 0x10003314
+catch_all: unimplemented device write (size 4, value 0x10000447, offset 0x30001044) at 0x10003314
+----------------
+IN: 
+0x10003326:  68db       ldr      r3, [r3, #0xc]
+0x10003328:  f012 0f02  tst.w    r2, #2
+0x1000332c:  ea4f 1044  lsl.w    r0, r4, #5
+0x10003330:  bf1f       itttt    ne
+0x10003332:  1847       addne    r7, r0, r1
+0x10003334:  f853 6027  ldrne.w  r6, [r3, r7, lsl #2]
+0x10003338:  f446 7600  orrne    r6, r6, #0x200
+0x1000333c:  f843 6027  strne.w  r6, [r3, r7, lsl #2]
+0x10003340:  03d6       lsls     r6, r2, #0xf
+0x10003342:  bf44       itt      mi
+0x10003344:  1847       addmi    r7, r0, r1
+0x10003346:  f853 6027  ldrmi.w  r6, [r3, r7, lsl #2]
+0x1000334a:  4408       add      r0, r1
+0x1000334c:  bf44       itt      mi
+0x1000334e:  f446 7680  orrmi    r6, r6, #0x100
+0x10003352:  f843 6027  strmi.w  r6, [r3, r7, lsl #2]
+0x10003356:  f853 6020  ldr.w    r6, [r3, r0, lsl #2]
+0x1000335a:  f012 0f30  tst.w    r2, #0x30
+0x1000335e:  f026 060f  bic      r6, r6, #0xf
+0x10003362:  f843 6020  str.w    r6, [r3, r0, lsl #2]
+0x10003366:  f853 6020  ldr.w    r6, [r3, r0, lsl #2]
+0x1000336a:  f026 0630  bic      r6, r6, #0x30
+0x1000336e:  f843 6020  str.w    r6, [r3, r0, lsl #2]
+0x10003372:  d007       beq      #0x10003384
+
+read data from avatar 0x50001098: 0x0. pc 0x10003356 xpsr 0x29000000
+write to avatar 0x50001098: 0x0. pc 0x10003362 xpsr 0x69000000
+qemu-system-arm: RemoteMemoryRead failed (-1)!
+

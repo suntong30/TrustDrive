@@ -1,0 +1,40 @@
+2025-03-22 07:29:53,565 | concolic.peripheral | DEBUG - [-] Read from jlink, ADDR:0x50001098, VALUE:0x00
+2025-03-22 07:29:53,578 | concolic.peripheral | DEBUG - [+] Read: GPIO, at: 0x50001098(0x1098), size: 0x04, value: 0x00, pc: 0x10003356
+2025-03-22 07:29:53,578 | concolic.peripheral | DEBUG - +++++++++++++++++++++++++++++++++
+2025-03-22 07:29:53,584 | concolic.peripheral | DEBUG - [+] QEMU reached peripheral: read
+2025-03-22 07:29:53,590 | concolic.peripheral | DEBUG - [+] Read: GPIO, at: 0x50001098(0x1098), size: 0x04, pc: 0x10003356
+2025-03-22 07:29:53,590 | concolic.peripheral | DEBUG - [+] Switching the execution to angr
+2025-03-22 07:29:53,640 | concolic.peripheral | DEBUG - [+] ANGR stepping
+2025-03-22 07:29:53,640 | concolic.peripheral | DEBUG - [+] Depth =================> 2
+2025-03-22 07:29:53,647 | concolic.peripheral | DEBUG - [+] len(simgr.active) =================> 1
+2025-03-22 07:29:53,648 | concolic.utils | DEBUG - Record history Path: addr: 0x10003357
+2025-03-22 07:29:53,665 | concolic.peripheral | DEBUG - [+] Insert one sym at pc 0x10003357 for addr 0x50001098
+2025-03-22 07:29:53,671 | concolic.peripheral | DEBUG - [+] There are 1 symbols now.
+2025-03-22 07:29:53,800 | concolic.peripheral | DEBUG - [+] Insert one sym at pc 0x10003367 for addr 0x50001098
+2025-03-22 07:29:53,812 | concolic.peripheral | DEBUG - [+] There are 2 symbols now.
+2025-03-22 07:29:53,884 | concolic.utils | DEBUG - Record history Path: addr: 0x10003385
+2025-03-22 07:29:54,009 | concolic.peripheral | DEBUG - [+] Insert one sym at pc 0x100033ab for addr 0x5008e004
+2025-03-22 07:29:54,015 | concolic.peripheral | DEBUG - [+] There are 3 symbols now.
+2025-03-22 07:30:15,302 | concolic.utils | DEBUG - Dead state?
+2025-03-22 07:30:15,302 | concolic.peripheral | DEBUG - [+] Depth =================> 1
+2025-03-22 07:30:15,303 | concolic.peripheral | DEBUG - [+] len(simgr.active) =================> 0
+2025-03-22 07:30:15,354 | concolic.peripheral | DEBUG - [+] Active state count #: 0
+2025-03-22 07:30:15,354 | concolic.peripheral | DEBUG - [+] Symbol count #: 3
+2025-03-22 07:30:15,354 | concolic.peripheral | DEBUG - [+] Solving ...
+2025-03-22 07:30:15,354 | concolic.peripheral | DEBUG - ---------------------------------
+2025-03-22 07:30:15,400 | concolic.peripheral | DEBUG - +++++++++++++++++++++++++++++++++
+2025-03-22 07:30:15,400 | concolic.peripheral | DEBUG - [+] QEMU reached peripheral: write
+2025-03-22 07:30:15,400 | concolic.peripheral | DEBUG - [+] Write: GPIO at: 0x50001098(0x1098), size: 0x04, value: 0x00, pc: 0x10003362
+2025-03-22 07:30:15,406 | concolic.peripheral | DEBUG - ---------------------------------
+2025-03-22 07:30:15,418 | concolic.peripheral | DEBUG - [-] writing to jlink!
+2025-03-22 07:30:15,435 | concolic.peripheral | DEBUG - [-] Read from jlink, ADDR:0x50001098, VALUE:0x00
+2025-03-22 07:30:15,435 | concolic.peripheral | DEBUG - [+] Read: GPIO, at: 0x50001098(0x1098), size: 0x04, value: 0x00, pc: 0x10003366
+2025-03-22 07:30:15,436 | concolic.peripheral | DEBUG - +++++++++++++++++++++++++++++++++
+2025-03-22 07:30:15,436 | concolic.peripheral | DEBUG - [+] QEMU reached peripheral: read
+2025-03-22 07:30:15,436 | concolic.peripheral | DEBUG - [+] Read: GPIO, at: 0x50001098(0x1098), size: 0x04, pc: 0x10003366
+2025-03-22 07:30:15,436 | concolic.peripheral | DEBUG - [+] reuse previous solver result
+2025-03-22 07:30:15,436 | concolic.peripheral | DEBUG - [+] current solver result count: #3
+2025-03-22 07:30:15,436 | concolic.peripheral | DEBUG - [+] PC NOT MATCH! Wrong path? stored pc: 0x10003357, present pc: 0x10003366
+2025-03-22 07:30:15,436 | concolic.peripheral | DEBUG - [+] reuse previous solver result
+2025-03-22 07:30:15,436 | concolic.peripheral | DEBUG - [+] current solver result count: #2
+2025-03-22 07:30:15,453 | concolic.peripheral | DEBUG - ---------------------------------

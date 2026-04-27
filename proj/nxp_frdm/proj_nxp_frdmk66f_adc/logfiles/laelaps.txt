@@ -1,0 +1,124 @@
+2025-01-12 10:49:55,930 | concolic.peripheral | DEBUG - +++++++++++++++++++++++++++++++++
+2025-01-12 10:49:55,930 | concolic.peripheral | DEBUG - [+] QEMU reached peripheral: write
+2025-01-12 10:49:55,930 | concolic.peripheral | DEBUG - [+] Write: all-device at: 0x4005200e(0x5200e), size: 0x02, value: 0xc520, pc: 0x1c8e
+2025-01-12 10:49:55,930 | concolic.peripheral | DEBUG - ---------------------------------
+2025-01-12 10:49:56,044 | concolic.peripheral | DEBUG - +++++++++++++++++++++++++++++++++
+2025-01-12 10:49:56,044 | concolic.peripheral | DEBUG - [+] QEMU reached peripheral: write
+2025-01-12 10:49:56,045 | concolic.peripheral | DEBUG - [+] Write: all-device at: 0x4005200e(0x5200e), size: 0x02, value: 0xd928, pc: 0x1c96
+2025-01-12 10:49:56,045 | concolic.peripheral | DEBUG - ---------------------------------
+2025-01-12 10:49:56,075 | concolic.peripheral | DEBUG - +++++++++++++++++++++++++++++++++
+2025-01-12 10:49:56,076 | concolic.peripheral | DEBUG - [+] QEMU reached peripheral: write
+2025-01-12 10:49:56,076 | concolic.peripheral | DEBUG - [+] Write: all-device at: 0x40052000(0x52000), size: 0x02, value: 0x1d2, pc: 0x1c9e
+2025-01-12 10:49:56,076 | concolic.peripheral | DEBUG - ---------------------------------
+2025-01-12 10:49:56,136 | concolic.peripheral | DEBUG - +++++++++++++++++++++++++++++++++
+2025-01-12 10:49:56,142 | concolic.peripheral | DEBUG - [+] QEMU reached peripheral: read
+2025-01-12 10:49:56,142 | concolic.peripheral | DEBUG - [+] Read: all-device, at: 0x40048038(0x48038), size: 0x04, pc: 0x2d94
+2025-01-12 10:49:56,148 | concolic.peripheral | DEBUG - [+] Switching the execution to angr
+2025-01-12 10:49:56,481 | concolic.utils | DEBUG - skipped ins: 0x2da4:	nop	
+2025-01-12 10:49:56,509 | concolic.peripheral | DEBUG - [+] ANGR stepping
+2025-01-12 10:49:56,509 | concolic.peripheral | DEBUG - [+] Depth =================> 1
+2025-01-12 10:49:56,510 | concolic.utils | DEBUG - Record history Path: addr: 0x2d95
+2025-01-12 10:49:56,544 | concolic.peripheral | DEBUG - [+] Insert one sym at pc 0x2d95 for addr 0x40048038
+2025-01-12 10:49:56,545 | concolic.peripheral | DEBUG - [+] There are 1 symbols now.
+2025-01-12 10:49:57,677 | concolic.utils | DEBUG - skipped ins: 0x2da4:	nop	
+2025-01-12 10:49:57,683 | concolic.utils | DEBUG - Record history Path: addr: 0x2da5
+2025-01-12 10:49:57,688 | concolic.utils | DEBUG - [+] skipped instruction
+2025-01-12 10:49:57,709 | concolic.utils | DEBUG - [+] state.addr: 0x2da5
+2025-01-12 10:49:57,715 | concolic.utils | DEBUG - Record history Path: addr: 0x2da7
+2025-01-12 10:49:57,813 | concolic.utils | DEBUG - Record history Path: addr: 0x1c37
+2025-01-12 10:49:57,987 | concolic.utils | DEBUG - skipped ins: 0x2dde:	nop	
+2025-01-12 10:49:58,036 | concolic.utils | DEBUG - Record history Path: addr: 0x2db1
+2025-01-12 10:49:58,295 | concolic.peripheral | DEBUG - [+] Insert one sym at pc 0x2dc3 for addr 0x4004a040
+2025-01-12 10:49:58,321 | concolic.peripheral | DEBUG - [+] There are 2 symbols now.
+2025-01-12 10:49:58,552 | concolic.utils | DEBUG - skipped ins: 0x2dde:	nop	
+2025-01-12 10:49:58,561 | concolic.utils | DEBUG - Record history Path: addr: 0x2ddf
+2025-01-12 10:49:58,576 | concolic.utils | DEBUG - [+] skipped instruction
+2025-01-12 10:49:58,577 | concolic.utils | DEBUG - [+] state.addr: 0x2ddf
+2025-01-12 10:49:58,592 | concolic.utils | DEBUG - Record history Path: addr: 0x2de1
+2025-01-12 10:49:58,791 | concolic.utils | DEBUG - Record history Path: addr: 0x1c41
+2025-01-12 10:49:59,066 | concolic.utils | DEBUG - Record history Path: addr: 0x2db1
+2025-01-12 10:49:59,289 | concolic.peripheral | DEBUG - [+] Insert one sym at pc 0x2dc3 for addr 0x4004a044
+2025-01-12 10:49:59,301 | concolic.peripheral | DEBUG - [+] There are 3 symbols now.
+2025-01-12 10:49:59,479 | concolic.utils | DEBUG - skipped ins: 0x2dde:	nop	
+2025-01-12 10:49:59,483 | concolic.utils | DEBUG - Record history Path: addr: 0x2ddf
+2025-01-12 10:49:59,484 | concolic.utils | DEBUG - [+] skipped instruction
+2025-01-12 10:49:59,485 | concolic.utils | DEBUG - [+] state.addr: 0x2ddf
+2025-01-12 10:49:59,490 | concolic.utils | DEBUG - Record history Path: addr: 0x2de1
+2025-01-12 10:49:59,703 | concolic.utils | DEBUG - skipped ins: 0x1c62:	nop	
+2025-01-12 10:49:59,746 | concolic.utils | DEBUG - Record history Path: addr: 0x1c4b
+2025-01-12 10:49:59,874 | concolic.peripheral | DEBUG - [+] Insert one sym at pc 0x1c53 for addr 0x40048010
+2025-01-12 10:49:59,874 | concolic.peripheral | DEBUG - [+] There are 4 symbols now.
+2025-01-12 10:50:00,010 | concolic.utils | DEBUG - skipped ins: 0x1c62:	nop	
+2025-01-12 10:50:00,013 | concolic.utils | DEBUG - Record history Path: addr: 0x1c63
+2025-01-12 10:50:00,014 | concolic.utils | DEBUG - [+] skipped instruction
+2025-01-12 10:50:00,015 | concolic.utils | DEBUG - [+] state.addr: 0x1c63
+2025-01-12 10:50:00,022 | concolic.utils | DEBUG - Record history Path: addr: 0x1c65
+2025-01-12 10:50:00,059 | concolic.utils | DEBUG - Record history Path: addr: 0x627
+2025-01-12 10:50:00,100 | concolic.utils | DEBUG - Record history Path: addr: 0x1bcd
+2025-01-12 10:50:00,147 | concolic.utils | DEBUG - skipped ins: 0x1b5c:	nop	
+2025-01-12 10:50:00,173 | concolic.utils | DEBUG - Record history Path: addr: 0x1b4d
+2025-01-12 10:50:01,031 | concolic.utils | DEBUG - skipped ins: 0x1b5c:	nop	
+2025-01-12 10:50:01,034 | concolic.utils | DEBUG - Record history Path: addr: 0x1b5d
+2025-01-12 10:50:01,037 | concolic.utils | DEBUG - [+] skipped instruction
+2025-01-12 10:50:01,037 | concolic.utils | DEBUG - [+] state.addr: 0x1b5d
+2025-01-12 10:50:01,046 | concolic.utils | DEBUG - Record history Path: addr: 0x1b5f
+2025-01-12 10:50:01,103 | concolic.utils | DEBUG - Record history Path: addr: 0x1bd5
+2025-01-12 10:50:01,141 | concolic.utils | DEBUG - Record history Path: addr: 0xf71
+2025-01-12 10:50:01,297 | concolic.utils | DEBUG - Record history Path: addr: 0xb45
+2025-01-12 10:50:01,713 | concolic.utils | DEBUG - Record history Path: addr: 0xb5d
+2025-01-12 10:50:02,451 | concolic.utils | DEBUG - Record history Path: addr: 0xb6b
+2025-01-12 10:50:02,851 | concolic.utils | DEBUG - Record history Path: addr: 0xf83
+2025-01-12 10:50:02,976 | concolic.utils | DEBUG - skipped ins: 0x2c0a:	nop	
+2025-01-12 10:50:03,004 | concolic.utils | DEBUG - Record history Path: addr: 0x2be3
+2025-01-12 10:50:03,158 | concolic.peripheral | DEBUG - [+] Insert one sym at pc 0x2bf1 for addr 0x40065000
+2025-01-12 10:50:03,158 | concolic.peripheral | DEBUG - [+] There are 5 symbols now.
+2025-01-12 10:50:03,684 | concolic.utils | DEBUG - skipped ins: 0x2c0a:	nop	
+2025-01-12 10:50:03,751 | concolic.utils | DEBUG - Record history Path: addr: 0x2c0b
+2025-01-12 10:50:03,861 | concolic.utils | DEBUG - [+] skipped instruction
+2025-01-12 10:50:03,913 | concolic.utils | DEBUG - [+] state.addr: 0x2c0b
+2025-01-12 10:50:04,206 | concolic.utils | DEBUG - Record history Path: addr: 0x2c0d
+2025-01-12 10:50:04,462 | concolic.utils | DEBUG - Record history Path: addr: 0xf93
+2025-01-12 10:50:04,548 | concolic.utils | DEBUG - skipped ins: 0x2bd6:	nop	
+2025-01-12 10:50:04,590 | concolic.utils | DEBUG - Record history Path: addr: 0x2ba3
+2025-01-12 10:50:04,737 | concolic.peripheral | DEBUG - [+] Insert one sym at pc 0x2baf for addr 0x40065000
+2025-01-12 10:50:04,738 | concolic.peripheral | DEBUG - [+] There are 6 symbols now.
+2025-01-12 10:50:05,446 | concolic.utils | DEBUG - skipped ins: 0x2bd6:	nop	
+2025-01-12 10:50:05,546 | concolic.utils | DEBUG - Record history Path: addr: 0x2bd7
+2025-01-12 10:50:05,549 | concolic.utils | DEBUG - [+] skipped instruction
+2025-01-12 10:50:05,591 | concolic.utils | DEBUG - [+] state.addr: 0x2bd7
+2025-01-12 10:50:06,012 | concolic.utils | DEBUG - Record history Path: addr: 0x2bd9
+2025-01-12 10:50:06,185 | concolic.utils | DEBUG - Record history Path: addr: 0xf9f
+2025-01-12 10:50:06,219 | concolic.peripheral | DEBUG - [+] Insert one sym at pc 0xfa1 for addr 0x40064001
+2025-01-12 10:50:06,219 | concolic.peripheral | DEBUG - [+] There are 7 symbols now.
+2025-01-12 10:50:07,219 | concolic.utils | DEBUG - Record history Path: addr: 0xfcf
+2025-01-12 10:50:07,259 | concolic.peripheral | DEBUG - [+] Insert one sym at pc 0xfd1 for addr 0x40065000
+2025-01-12 10:50:07,259 | concolic.peripheral | DEBUG - [+] There are 8 symbols now.
+2025-01-12 10:50:08,622 | concolic.peripheral | DEBUG - [+] 2 branches in depth: 1
+2025-01-12 10:50:08,629 | concolic.peripheral | DEBUG - [+] branch addr: 0xfeb
+2025-01-12 10:50:08,636 | concolic.peripheral | DEBUG - [+] branch addr: 0xfdb
+2025-01-12 10:50:08,680 | concolic.algs | DEBUG - [+] Exploring 0xfcf
+2025-01-12 10:50:09,154 | concolic.utils | DEBUG - skipped ins: 0xfea:	nop	
+2025-01-12 10:50:09,165 | concolic.utils | DEBUG - skipped ins: 0xfda:	nop	
+2025-01-12 10:50:09,173 | concolic.utils | DEBUG - [+] skipped instruction
+2025-01-12 10:50:09,193 | concolic.utils | DEBUG - [+] state.addr: 0xfeb
+2025-01-12 10:50:09,196 | concolic.utils | DEBUG - [+] skipped instruction
+2025-01-12 10:50:09,196 | concolic.utils | DEBUG - [+] state.addr: 0xfdb
+2025-01-12 10:50:09,654 | concolic.utils | DEBUG - skipped ins: 0xfea:	nop	
+2025-01-12 10:50:09,683 | concolic.algs | DEBUG - loop detected .. move to loop
+2025-01-12 10:50:09,774 | concolic.utils | DEBUG - [+] skipped instruction
+2025-01-12 10:50:09,795 | concolic.utils | DEBUG - [+] state.addr: 0xfeb
+2025-01-12 10:50:09,823 | concolic.utils | DEBUG - skipped ins: 0x1b7e:	nop	
+2025-01-12 10:50:10,181 | concolic.utils | DEBUG - skipped ins: 0x1b7e:	nop	
+2025-01-12 10:50:10,197 | concolic.algs | DEBUG - candidates path: [<SimState @ 0xfcf>, <SimState @ 0xfeb>, <SimState @ 0xfed>, <SimState @ 0x1bdb>, <SimState @ 0x1b71>, <SimState @ 0x1b7f>]
+2025-01-12 10:50:10,212 | concolic.algs | DEBUG - candidates path: [<SimState @ 0xfcf>, <SimState @ 0xfdb>, <SimState @ 0xfdd>, <SimState @ 0xfeb>, <SimState @ 0xfed>, <SimState @ 0x1bdb>]
+2025-01-12 10:50:10,214 | concolic.utils | DEBUG - scores:[100, 5, 5]
+2025-01-12 10:50:10,215 | concolic.algs | DEBUG - [+] select 0xfeb due to higher addr
+2025-01-12 10:50:10,215 | concolic.peripheral | DEBUG - [+] take addr: 0xfeb
+2025-01-12 10:50:10,215 | concolic.utils | DEBUG - Record history Path: addr: 0xfeb
+2025-01-12 10:50:10,216 | concolic.peripheral | DEBUG - [+] Active state count #: 1
+2025-01-12 10:50:10,216 | concolic.peripheral | DEBUG - [+] Symbol count #: 8
+2025-01-12 10:50:10,217 | concolic.peripheral | DEBUG - [+] Solving ...
+2025-01-12 10:50:10,220 | concolic.peripheral | DEBUG - [+] solving for state: <SimState @ 0xfeb>
+2025-01-12 10:50:10,797 | concolic.peripheral | DEBUG - [+] Solved, peripheral addr: 0x40048038, value: 0x02, size: 4, pc: 0x2d95
+2025-01-12 10:50:11,098 | concolic.peripheral | DEBUG - [+] Solved, peripheral addr: 0x4004a040, value: 0x02, size: 4, pc: 0x2dc3
+2025-01-12 10:50:12,016 | concolic.peripheral | DEBUG - [+] Solved, peripheral addr: 0x4004a044, value: 0x02, size: 4, pc: 0x2dc3

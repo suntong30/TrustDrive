@@ -1,0 +1,214 @@
+2026-04-27 12:44:16,073 | concolic.peripheral | DEBUG - +++++++++++++++++++++++++++++++++
+2026-04-27 12:44:16,074 | concolic.peripheral | DEBUG - [+] QEMU reached peripheral: read
+2026-04-27 12:44:16,074 | concolic.peripheral | DEBUG - [+] Read: GPIO, at: 0x5084275c(0x4275c), size: 0x04, pc: 0x48da
+2026-04-27 12:44:16,074 | concolic.peripheral | DEBUG - [+] Switching the execution to angr
+2026-04-27 12:44:16,108 | concolic.peripheral | DEBUG - [+] ANGR stepping
+2026-04-27 12:44:16,108 | concolic.peripheral | DEBUG - [+] Depth =================> 20
+2026-04-27 12:44:16,108 | concolic.peripheral | DEBUG - [+] len(simgr.active) =================> 1
+2026-04-27 12:44:16,109 | concolic.utils | DEBUG - Record history Path: addr: 0x48db
+2026-04-27 12:44:16,117 | concolic.peripheral | DEBUG - [+] Insert one sym at pc 0x48db for addr 0x5084275c
+2026-04-27 12:44:16,117 | concolic.peripheral | DEBUG - [+] There are 1 symbols now.
+2026-04-27 12:44:16,163 | concolic.utils | DEBUG - Record history Path: addr: 0x48e9
+2026-04-27 12:44:16,283 | concolic.utils | DEBUG - Record history Path: addr: 0x48ed
+2026-04-27 12:44:16,325 | concolic.utils | DEBUG - Record history Path: addr: 0x48f5
+2026-04-27 12:44:16,366 | concolic.utils | DEBUG - Record history Path: addr: 0x4901
+2026-04-27 12:44:16,394 | concolic.utils | DEBUG - Record history Path: addr: 0x4909
+2026-04-27 12:44:16,444 | concolic.utils | DEBUG - Record history Path: addr: 0x2853
+2026-04-27 12:44:16,595 | concolic.utils | DEBUG - Record history Path: addr: 0x28cd
+2026-04-27 12:44:16,618 | concolic.utils | DEBUG - Record history Path: addr: 0x28d1
+2026-04-27 12:44:16,654 | concolic.utils | DEBUG - Record history Path: addr: 0x19e9
+2026-04-27 12:44:16,672 | concolic.utils | DEBUG - Record history Path: addr: 0x19cd
+2026-04-27 12:44:16,702 | concolic.utils | DEBUG - Record history Path: addr: 0x196f
+2026-04-27 12:44:16,732 | concolic.utils | DEBUG - Record history Path: addr: 0x192b
+2026-04-27 12:44:16,755 | concolic.utils | DEBUG - Record history Path: addr: 0x18b9
+2026-04-27 12:44:16,781 | concolic.utils | DEBUG - Record history Path: addr: 0x48f
+2026-04-27 12:44:16,803 | concolic.utils | DEBUG - Record history Path: addr: 0x493
+2026-04-27 12:44:16,818 | concolic.utils | DEBUG - Record history Path: addr: 0x451
+2026-04-27 12:44:16,864 | concolic.utils | DEBUG - Record history Path: addr: 0x497
+2026-04-27 12:44:16,900 | concolic.utils | DEBUG - Record history Path: addr: 0x3fab
+2026-04-27 12:44:17,055 | concolic.utils | DEBUG - Record history Path: addr: 0x1875
+2026-04-27 12:44:17,184 | concolic.utils | DEBUG - Record history Path: addr: 0x18a7
+2026-04-27 12:44:17,202 | concolic.utils | DEBUG - Record history Path: addr: 0x18a9
+2026-04-27 12:44:17,230 | concolic.utils | DEBUG - Record history Path: addr: 0x18ad
+2026-04-27 12:44:17,248 | concolic.utils | DEBUG - Record history Path: addr: 0x18af
+2026-04-27 12:44:17,264 | concolic.utils | DEBUG - Record history Path: addr: 0x18df
+2026-04-27 12:44:17,289 | concolic.utils | DEBUG - Record history Path: addr: 0x193f
+2026-04-27 12:44:17,367 | concolic.utils | DEBUG - Record history Path: addr: 0x18eb
+2026-04-27 12:44:17,388 | concolic.utils | DEBUG - Record history Path: addr: 0x1951
+2026-04-27 12:44:17,424 | concolic.utils | DEBUG - Record history Path: addr: 0x2a95
+2026-04-27 12:44:17,461 | concolic.utils | DEBUG - Record history Path: addr: 0x2681
+2026-04-27 12:44:17,492 | concolic.utils | DEBUG - Record history Path: addr: 0x25fd
+2026-04-27 12:44:17,568 | concolic.utils | DEBUG - Record history Path: addr: 0x2687
+2026-04-27 12:44:17,616 | concolic.utils | DEBUG - Record history Path: addr: 0x2a9f
+2026-04-27 12:44:17,650 | concolic.utils | DEBUG - Record history Path: addr: 0x2ab7
+2026-04-27 12:44:17,678 | concolic.utils | DEBUG - Record history Path: addr: 0x2ab5
+2026-04-27 12:44:17,694 | concolic.utils | DEBUG - Record history Path: addr: 0x195f
+2026-04-27 12:44:17,790 | concolic.utils | DEBUG - Record history Path: addr: 0x1981
+2026-04-27 12:44:17,845 | concolic.utils | DEBUG - Record history Path: addr: 0x280d
+2026-04-27 12:44:17,893 | concolic.utils | DEBUG - Record history Path: addr: 0x25fd
+2026-04-27 12:44:17,943 | concolic.utils | DEBUG - Record history Path: addr: 0x281d
+2026-04-27 12:44:17,972 | concolic.utils | DEBUG - Record history Path: addr: 0x2869
+2026-04-27 12:44:18,005 | concolic.utils | DEBUG - Record history Path: addr: 0x286d
+2026-04-27 12:44:18,038 | concolic.utils | DEBUG - Record history Path: addr: 0x2669
+2026-04-27 12:44:18,058 | concolic.utils | DEBUG - Record history Path: addr: 0x25fd
+2026-04-27 12:44:18,108 | concolic.utils | DEBUG - Record history Path: addr: 0x266f
+2026-04-27 12:44:18,157 | concolic.utils | DEBUG - Record history Path: addr: 0x2877
+2026-04-27 12:44:18,179 | concolic.utils | DEBUG - Record history Path: addr: 0x287f
+2026-04-27 12:44:18,260 | concolic.utils | DEBUG - Record history Path: addr: 0x28b7
+2026-04-27 12:44:18,318 | concolic.utils | DEBUG - Record history Path: addr: 0x28d1
+2026-04-27 12:44:18,356 | concolic.utils | DEBUG - Record history Path: addr: 0x199d
+2026-04-27 12:44:18,390 | concolic.utils | DEBUG - Record history Path: addr: 0x19a3
+2026-04-27 12:44:18,424 | concolic.utils | DEBUG - Record history Path: addr: 0x19a9
+2026-04-27 12:44:18,515 | concolic.utils | DEBUG - Record history Path: addr: 0x2985
+2026-04-27 12:44:18,585 | concolic.utils | DEBUG - Record history Path: addr: 0x25fd
+2026-04-27 12:44:18,638 | concolic.utils | DEBUG - Record history Path: addr: 0x2999
+2026-04-27 12:44:18,667 | concolic.utils | DEBUG - Record history Path: addr: 0x299d
+2026-04-27 12:44:18,691 | concolic.utils | DEBUG - Record history Path: addr: 0x2669
+2026-04-27 12:44:18,713 | concolic.utils | DEBUG - Record history Path: addr: 0x25fd
+2026-04-27 12:44:18,760 | concolic.utils | DEBUG - Record history Path: addr: 0x266f
+2026-04-27 12:44:18,827 | concolic.utils | DEBUG - Record history Path: addr: 0x29a3
+2026-04-27 12:44:18,861 | concolic.utils | DEBUG - Record history Path: addr: 0x29a5
+2026-04-27 12:44:18,885 | concolic.utils | DEBUG - Record history Path: addr: 0x2681
+2026-04-27 12:44:18,909 | concolic.utils | DEBUG - Record history Path: addr: 0x25fd
+2026-04-27 12:44:18,963 | concolic.utils | DEBUG - Record history Path: addr: 0x2687
+2026-04-27 12:44:18,997 | concolic.utils | DEBUG - Record history Path: addr: 0x29ab
+2026-04-27 12:44:19,016 | concolic.utils | DEBUG - Record history Path: addr: 0x29ad
+2026-04-27 12:44:19,069 | concolic.utils | DEBUG - Record history Path: addr: 0x29c3
+2026-04-27 12:44:19,144 | concolic.utils | DEBUG - Record history Path: addr: 0x4883
+2026-04-27 12:44:19,194 | concolic.utils | DEBUG - Record history Path: addr: 0x25d9
+2026-04-27 12:44:19,233 | concolic.utils | DEBUG - Record history Path: addr: 0x25ef
+2026-04-27 12:44:19,255 | concolic.utils | DEBUG - Record history Path: addr: 0x4895
+2026-04-27 12:44:19,395 | concolic.peripheral | DEBUG - [+] Insert one sym at pc 0x48db for addr 0x50842770
+2026-04-27 12:44:19,395 | concolic.peripheral | DEBUG - [+] There are 2 symbols now.
+2026-04-27 12:44:19,420 | concolic.utils | DEBUG - Record history Path: addr: 0x48e9
+2026-04-27 12:44:19,439 | concolic.utils | DEBUG - Record history Path: addr: 0x48ed
+2026-04-27 12:44:19,475 | concolic.utils | DEBUG - Record history Path: addr: 0x48f5
+2026-04-27 12:44:19,509 | concolic.utils | DEBUG - Record history Path: addr: 0x48fd
+2026-04-27 12:44:19,550 | concolic.utils | DEBUG - Record history Path: addr: 0x4909
+2026-04-27 12:44:19,602 | concolic.utils | DEBUG - Record history Path: addr: 0x29dd
+2026-04-27 12:44:19,641 | concolic.utils | DEBUG - Record history Path: addr: 0x2a77
+2026-04-27 12:44:19,660 | concolic.utils | DEBUG - Record history Path: addr: 0x29f7
+2026-04-27 12:44:19,681 | concolic.utils | DEBUG - Record history Path: addr: 0x19cd
+2026-04-27 12:44:19,704 | concolic.utils | DEBUG - Record history Path: addr: 0x196f
+2026-04-27 12:44:19,728 | concolic.utils | DEBUG - Record history Path: addr: 0x192b
+2026-04-27 12:44:19,759 | concolic.utils | DEBUG - Record history Path: addr: 0x18b9
+2026-04-27 12:44:19,790 | concolic.utils | DEBUG - Record history Path: addr: 0x4a1
+2026-04-27 12:44:19,815 | concolic.utils | DEBUG - Record history Path: addr: 0x4a5
+2026-04-27 12:44:19,829 | concolic.utils | DEBUG - Record history Path: addr: 0x451
+2026-04-27 12:44:19,876 | concolic.utils | DEBUG - Record history Path: addr: 0x4a9
+2026-04-27 12:44:19,884 | concolic.peripheral | DEBUG - [+] Insert one sym at pc 0x4a9 for addr 0x50003010
+2026-04-27 12:44:19,884 | concolic.peripheral | DEBUG - [+] There are 3 symbols now.
+2026-04-27 12:44:19,889 | concolic.peripheral | DEBUG - [+] Insert one sym at pc 0x4ab for addr 0x50003008
+2026-04-27 12:44:19,889 | concolic.peripheral | DEBUG - [+] There are 4 symbols now.
+2026-04-27 12:44:21,171 | concolic.utils | DEBUG - Dead state?
+2026-04-27 12:44:21,172 | concolic.peripheral | DEBUG - [+] Depth =================> 19
+2026-04-27 12:44:21,172 | concolic.peripheral | DEBUG - [+] len(simgr.active) =================> 0
+2026-04-27 12:44:21,172 | concolic.peripheral | DEBUG - [+] Depth =================> 18
+2026-04-27 12:44:21,172 | concolic.peripheral | DEBUG - [+] len(simgr.active) =================> 0
+2026-04-27 12:44:21,173 | concolic.peripheral | DEBUG - [+] Depth =================> 17
+2026-04-27 12:44:21,173 | concolic.peripheral | DEBUG - [+] len(simgr.active) =================> 0
+2026-04-27 12:44:21,173 | concolic.peripheral | DEBUG - [+] Depth =================> 16
+2026-04-27 12:44:21,174 | concolic.peripheral | DEBUG - [+] len(simgr.active) =================> 0
+2026-04-27 12:44:21,174 | concolic.peripheral | DEBUG - [+] Depth =================> 15
+2026-04-27 12:44:21,175 | concolic.peripheral | DEBUG - [+] len(simgr.active) =================> 0
+2026-04-27 12:44:21,176 | concolic.peripheral | DEBUG - [+] Depth =================> 14
+2026-04-27 12:44:21,177 | concolic.peripheral | DEBUG - [+] len(simgr.active) =================> 0
+2026-04-27 12:44:21,177 | concolic.peripheral | DEBUG - [+] Depth =================> 13
+2026-04-27 12:44:21,177 | concolic.peripheral | DEBUG - [+] len(simgr.active) =================> 0
+2026-04-27 12:44:21,178 | concolic.peripheral | DEBUG - [+] Depth =================> 12
+2026-04-27 12:44:21,178 | concolic.peripheral | DEBUG - [+] len(simgr.active) =================> 0
+2026-04-27 12:44:21,178 | concolic.peripheral | DEBUG - [+] Depth =================> 11
+2026-04-27 12:44:21,178 | concolic.peripheral | DEBUG - [+] len(simgr.active) =================> 0
+2026-04-27 12:44:21,179 | concolic.peripheral | DEBUG - [+] Depth =================> 10
+2026-04-27 12:44:21,179 | concolic.peripheral | DEBUG - [+] len(simgr.active) =================> 0
+2026-04-27 12:44:21,180 | concolic.peripheral | DEBUG - [+] Depth =================> 9
+2026-04-27 12:44:21,181 | concolic.peripheral | DEBUG - [+] len(simgr.active) =================> 0
+2026-04-27 12:44:21,181 | concolic.peripheral | DEBUG - [+] Depth =================> 8
+2026-04-27 12:44:21,182 | concolic.peripheral | DEBUG - [+] len(simgr.active) =================> 0
+2026-04-27 12:44:21,182 | concolic.peripheral | DEBUG - [+] Depth =================> 7
+2026-04-27 12:44:21,183 | concolic.peripheral | DEBUG - [+] len(simgr.active) =================> 0
+2026-04-27 12:44:21,183 | concolic.peripheral | DEBUG - [+] Depth =================> 6
+2026-04-27 12:44:21,184 | concolic.peripheral | DEBUG - [+] len(simgr.active) =================> 0
+2026-04-27 12:44:21,185 | concolic.peripheral | DEBUG - [+] Depth =================> 5
+2026-04-27 12:44:21,185 | concolic.peripheral | DEBUG - [+] len(simgr.active) =================> 0
+2026-04-27 12:44:21,186 | concolic.peripheral | DEBUG - [+] Depth =================> 4
+2026-04-27 12:44:21,186 | concolic.peripheral | DEBUG - [+] len(simgr.active) =================> 0
+2026-04-27 12:44:21,186 | concolic.peripheral | DEBUG - [+] Depth =================> 3
+2026-04-27 12:44:21,186 | concolic.peripheral | DEBUG - [+] len(simgr.active) =================> 0
+2026-04-27 12:44:21,187 | concolic.peripheral | DEBUG - [+] Depth =================> 2
+2026-04-27 12:44:21,188 | concolic.peripheral | DEBUG - [+] len(simgr.active) =================> 0
+2026-04-27 12:44:21,188 | concolic.peripheral | DEBUG - [+] Depth =================> 1
+2026-04-27 12:44:21,188 | concolic.peripheral | DEBUG - [+] len(simgr.active) =================> 0
+2026-04-27 12:44:21,189 | concolic.peripheral | DEBUG - [+] Active state count #: 0
+2026-04-27 12:44:21,189 | concolic.peripheral | DEBUG - [+] Symbol count #: 4
+2026-04-27 12:44:21,189 | concolic.peripheral | DEBUG - [+] Solving ...
+2026-04-27 12:44:21,190 | concolic.peripheral | DEBUG - [+] angr did not produce a concrete value; falling back to hardware
+2026-04-27 12:44:21,195 | concolic.peripheral | DEBUG - [-] Read from jlink, ADDR:0x5084275c, VALUE:0x02
+2026-04-27 12:44:21,196 | concolic.peripheral | DEBUG - ---------------------------------
+2026-04-27 12:44:21,209 | concolic.peripheral | DEBUG - +++++++++++++++++++++++++++++++++
+2026-04-27 12:44:21,210 | concolic.peripheral | DEBUG - [+] QEMU reached peripheral: write
+2026-04-27 12:44:21,210 | concolic.peripheral | DEBUG - [+] Write: GPIO at: 0x5084275c(0x4275c), size: 0x04, value: 0x0c, pc: 0x490c
+2026-04-27 12:44:21,223 | concolic.peripheral | DEBUG - ---------------------------------
+2026-04-27 12:44:21,288 | concolic.peripheral | DEBUG - +++++++++++++++++++++++++++++++++
+2026-04-27 12:44:21,293 | concolic.peripheral | DEBUG - [+] QEMU reached peripheral: read
+2026-04-27 12:44:21,294 | concolic.peripheral | DEBUG - [+] Read: GPIO, at: 0x50842770(0x42770), size: 0x04, pc: 0x48da
+2026-04-27 12:44:21,294 | concolic.peripheral | DEBUG - [+] Switching the execution to angr
+2026-04-27 12:44:21,318 | concolic.peripheral | DEBUG - [+] ANGR stepping
+2026-04-27 12:44:21,319 | concolic.peripheral | DEBUG - [+] Depth =================> 20
+2026-04-27 12:44:21,324 | concolic.peripheral | DEBUG - [+] len(simgr.active) =================> 1
+2026-04-27 12:44:21,325 | concolic.utils | DEBUG - Record history Path: addr: 0x48db
+2026-04-27 12:44:21,340 | concolic.peripheral | DEBUG - [+] Insert one sym at pc 0x48db for addr 0x50842770
+2026-04-27 12:44:21,353 | concolic.peripheral | DEBUG - [+] There are 1 symbols now.
+2026-04-27 12:44:21,385 | concolic.utils | DEBUG - Record history Path: addr: 0x48e9
+2026-04-27 12:44:21,498 | concolic.utils | DEBUG - Record history Path: addr: 0x48ed
+2026-04-27 12:44:21,591 | concolic.utils | DEBUG - Record history Path: addr: 0x48f5
+2026-04-27 12:44:21,686 | concolic.utils | DEBUG - Record history Path: addr: 0x48fd
+2026-04-27 12:44:21,782 | concolic.utils | DEBUG - Record history Path: addr: 0x4909
+2026-04-27 12:44:21,894 | concolic.utils | DEBUG - Record history Path: addr: 0x29dd
+2026-04-27 12:44:22,100 | concolic.utils | DEBUG - Record history Path: addr: 0x2a77
+2026-04-27 12:44:22,147 | concolic.utils | DEBUG - Record history Path: addr: 0x29f7
+2026-04-27 12:44:22,219 | concolic.utils | DEBUG - Record history Path: addr: 0x19cd
+2026-04-27 12:44:22,298 | concolic.utils | DEBUG - Record history Path: addr: 0x196f
+2026-04-27 12:44:22,337 | concolic.utils | DEBUG - Record history Path: addr: 0x192b
+2026-04-27 12:44:22,391 | concolic.utils | DEBUG - Record history Path: addr: 0x18b9
+2026-04-27 12:44:22,463 | concolic.utils | DEBUG - Record history Path: addr: 0x4a1
+2026-04-27 12:44:22,528 | concolic.utils | DEBUG - Record history Path: addr: 0x4a5
+2026-04-27 12:44:22,581 | concolic.utils | DEBUG - Record history Path: addr: 0x451
+2026-04-27 12:44:22,699 | concolic.utils | DEBUG - Record history Path: addr: 0x4a9
+2026-04-27 12:44:22,704 | concolic.peripheral | DEBUG - [+] Insert one sym at pc 0x4a9 for addr 0x50003010
+2026-04-27 12:44:22,704 | concolic.peripheral | DEBUG - [+] There are 2 symbols now.
+2026-04-27 12:44:22,743 | concolic.peripheral | DEBUG - [+] Insert one sym at pc 0x4ab for addr 0x50003008
+2026-04-27 12:44:22,752 | concolic.peripheral | DEBUG - [+] There are 3 symbols now.
+2026-04-27 12:44:30,766 | concolic.utils | DEBUG - Record history Path: addr: 0xa91
+2026-04-27 12:44:30,798 | concolic.utils | DEBUG - Record history Path: addr: 0x21b5
+2026-04-27 12:44:30,977 | concolic.utils | DEBUG - Record history Path: addr: 0x2191
+2026-04-27 12:44:31,332 | concolic.peripheral | DEBUG - [+] 2 branches in depth: 20
+2026-04-27 12:44:31,332 | concolic.peripheral | DEBUG - [+] branch addr: 0x21ad
+2026-04-27 12:44:31,336 | concolic.peripheral | DEBUG - [+] branch addr: 0x21a1
+2026-04-27 12:44:31,391 | concolic.algs | DEBUG - [+] Exploring 0x2191
+2026-04-27 12:44:48,913 | concolic.utils | DEBUG - s0r0 :1342189568  s1r0: 0
+2026-04-27 12:44:59,557 | concolic.utils | DEBUG - s0r0 :1342189568  s1r0: 0
+2026-04-27 12:44:59,587 | concolic.utils | DEBUG - s0r2 :0  s1r2: 1
+2026-04-27 12:44:59,590 | concolic.utils | DEBUG - s0r0 :1342189568  s1r0: 0
+2026-04-27 12:44:59,638 | concolic.utils | DEBUG - s0r2 :536871088  s1r2: 0
+2026-04-27 12:45:15,952 | concolic.utils | DEBUG - s0r0 :1342189568  s1r0: 0
+2026-04-27 12:45:15,964 | concolic.utils | DEBUG - s0r2 :1  s1r2: 2
+2026-04-27 12:45:15,967 | concolic.utils | DEBUG - s0r0 :1342189568  s1r0: 0
+2026-04-27 12:45:15,981 | concolic.utils | DEBUG - s0r2 :0  s1r2: 1
+2026-04-27 12:45:15,985 | concolic.utils | DEBUG - s0r14 :8635  s1r14: 8697
+2026-04-27 12:45:16,017 | concolic.utils | DEBUG - s0r2 :0  s1r2: 1
+2026-04-27 12:45:16,019 | concolic.utils | DEBUG - s0r2 :536871088  s1r2: 0
+2026-04-27 12:45:16,035 | concolic.utils | DEBUG - s0r2 :536871088  s1r2: 0
+2026-04-27 12:45:30,028 | concolic.utils | DEBUG - s0r0 :1342189568  s1r0: 0
+2026-04-27 12:45:30,049 | concolic.utils | DEBUG - s0r2 :0  s1r2: 2
+2026-04-27 12:45:30,058 | concolic.utils | DEBUG - s0r2 :1  s1r2: 2
+2026-04-27 12:45:30,067 | concolic.utils | DEBUG - s0r0 :1342189568  s1r0: 0
+2026-04-27 12:45:30,116 | concolic.utils | DEBUG - s0r0 :1342189568  s1r0: 0
+2026-04-27 12:45:30,126 | concolic.utils | DEBUG - s0r2 :1  s1r2: 2
+2026-04-27 12:45:30,162 | concolic.utils | DEBUG - s0r14 :8635  s1r14: 8697
+2026-04-27 12:45:30,166 | concolic.utils | DEBUG - s0r2 :536871088  s1r2: 1
+2026-04-27 12:45:30,184 | concolic.utils | DEBUG - s0r2 :1  s1r2: 2
+2026-04-27 12:45:30,189 | concolic.utils | DEBUG - s0r14 :8635  s1r14: 8697
+2026-04-27 12:45:30,244 | concolic.utils | DEBUG - s0r2 :0  s1r2: 1
+2026-04-27 12:45:30,248 | concolic.utils | DEBUG - s0r14 :8635  s1r14: 8697
+2026-04-27 12:45:30,290 | concolic.utils | DEBUG - s0r2 :0  s1r2: 1

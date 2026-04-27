@@ -1,0 +1,25 @@
+2025-01-14 06:40:04,422 | avatar.targets.JLinkTarget0.JLinkProtocol.INFO | Connected to JLink target
+2025-01-14 06:40:04,717 | avatar.targets.JLinkTarget0.JLinkProtocol.INFO | Stopping target...
+2025-01-14 06:40:04,730 | avatar.targets.JLinkTarget0.JLinkProtocol.DEBUG | JLink Target is halting...
+2025-01-14 06:40:04,737 | avatar.targets.JLinkTarget0.INFO | State changed to to TargetStates.STOPPED
+2025-01-14 06:40:04,738 | avatar.targets.JLinkTarget0.JLinkProtocol.DEBUG | JLink target has halted
+2025-01-14 06:40:05,732 | avatar.targets.JLinkTarget0.JLinkProtocol.INFO | Setting breakpoint at 0x0004bc
+2025-01-14 06:40:05,733 | avatar.targets.JLinkTarget0.JLinkProtocol.INFO | Got BP ID 1
+2025-01-14 06:40:05,733 | avatar.targets.JLinkTarget0.JLinkProtocol.INFO | Resuming target...
+2025-01-14 06:40:05,744 | avatar.targets.JLinkTarget0.JLinkProtocol.INFO | About to resume target.
+2025-01-14 06:40:05,750 | avatar.targets.JLinkTarget0.INFO | State changed to to TargetStates.RUNNING
+2025-01-14 06:40:05,764 | avatar.targets.JLinkTarget0.JLinkProtocol.DEBUG | JLink target has resumed
+2025-01-14 06:40:12,604 | avatar.targets.JLinkTarget0.JLinkProtocol.DEBUG | JLink Target is halting...
+2025-01-14 06:40:12,610 | avatar.targets.JLinkTarget0.INFO | State changed to to TargetStates.STOPPED
+2025-01-14 06:40:12,619 | avatar.targets.JLinkTarget0.JLinkProtocol.DEBUG | JLink target has halted
+2025-01-14 06:40:12,630 | avatar.targets.JLinkTarget0.JLinkProtocol.DEBUG | JLink Target hit breakpoint 1
+2025-01-14 07:00:41,953 | avatar.targets.JLinkTarget0.JLinkProtocol.ERROR | JLink target errored
+Traceback (most recent call last):
+  File "/home/user/avatar2/Laelaps/avatar2/avatar2/protocols/jlink.py", line 90, in run
+    is_halted = self.jlink.halted()
+  File "/home/user/.local/lib/python3.6/site-packages/pylink/jlink.py", line 173, in wrapper
+    return func(self, *args, **kwargs)
+  File "/home/user/.local/lib/python3.6/site-packages/pylink/jlink.py", line 2385, in halted
+    raise errors.JLinkException(result)
+pylink.errors.JLinkException: Unspecified error.
+2025-01-14 07:00:44,362 | avatar.targets.JLinkTarget0.JLinkProtocol.INFO | JLink target exiting

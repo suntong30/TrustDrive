@@ -1,0 +1,79 @@
+Configurable: Adding memory region romalias (size: 0x80000) at address 0x8000000
+Configurable: Inserting 431a bytes of data in memory region romalias
+Configurable: Copying 0x431a byte of data from file /home/user/avatar2/Laelaps/proj/stm32l562e-dk/gpio_led_blinky/zephyr.bin to address 0x8000000
+Configurable: Adding peripheral[avatar-rmemory] region GPIOG at address 0x42021800
+Configurable: Adding memory region ram (size: 0x30000) at address 0x20000000
+Configurable: Adding memory region rom (size: 0x80000) at address 0x0
+Configurable: Inserting 431a bytes of data in memory region rom
+Configurable: Copying 0x431a byte of data from file /home/user/avatar2/Laelaps/proj/stm32l562e-dk/gpio_led_blinky/zephyr.bin to address 0x0
+-cc-> qmp_inject_interruption_all
+-cc-> bitband_addr: s->base: 0x40000000, offset: 0x21804
+-cc-> bitband_read: addr: 0x400010c0
+-cc-> bitband_addr: s->base: 0x40000000, offset: 0x21808
+-cc-> bitband_read: addr: 0x400010c0
+-cc-> bitband_addr: s->base: 0x40000000, offset: 0x2180c
+-cc-> bitband_read: addr: 0x400010c0
+-cc-> bitband_addr: s->base: 0x40000000, offset: 0x21800
+-cc-> bitband_read: addr: 0x400010c0
+-cc-> bitband_addr: s->base: 0x40000000, offset: 0x21814
+-cc-> bitband_read: addr: 0x400010c0
+-cc-> bitband_addr: s->base: 0x40000000, offset: 0x21814
+-cc-> bitband_read: addr: 0x400010c0
+-cc-> bitband_addr: s->base: 0x40000000, offset: 0x21814
+-cc-> bitband_read: addr: 0x400010c0
+-cc-> bitband_addr: s->base: 0x40000000, offset: 0x21814
+-cc-> bitband_read: addr: 0x400010c0
+-cc-> bitband_addr: s->base: 0x40000000, offset: 0x21814
+-cc-> bitband_read: addr: 0x400010c0
+-cc-> bitband_addr: s->base: 0x40000000, offset: 0x21814
+-cc-> bitband_read: addr: 0x400010c0
+-cc-> bitband_addr: s->base: 0x40000000, offset: 0x21814
+-cc-> bitband_read: addr: 0x400010c0
+-cc-> bitband_addr: s->base: 0x40000000, offset: 0x21814
+-cc-> bitband_read: addr: 0x400010c0
+-cc-> bitband_addr: s->base: 0x40000000, offset: 0x21814
+-cc-> bitband_read: addr: 0x400010c0
+-cc-> bitband_addr: s->base: 0x40000000, offset: 0x21814
+-cc-> bitband_read: addr: 0x400010c0
+-cc-> qmp_inject_interruption_all
+-cc-> qmp_inject_interruption_all
+-cc-> qmp_inject_interruption_all
+-cc-> qmp_inject_interruption_all
+-cc-> qmp_inject_interruption_all
+-cc-> qmp_inject_interruption_all
+-cc-> qmp_inject_interruption_all
+-cc-> qmp_inject_interruption_all
+-cc-> qmp_inject_interruption_all
+-cc-> qmp_inject_interruption_all
+-cc-> qmp_inject_interruption_all
+-cc-> qmp_inject_interruption_all
+-cc-> qmp_inject_interruption_all
+-cc-> qmp_inject_interruption_all
+-cc-> qmp_inject_interruption_all
+-cc-> qmp_inject_interruption_all
+-cc-> qmp_inject_interruption_all
+-cc-> qmp_inject_interruption_all
+-cc-> qmp_inject_interruption_all
+-cc-> qmp_inject_interruption_all
+-cc-> qmp_inject_interruption_all
+-cc-> qmp_inject_interruption_all
+-cc-> qmp_inject_interruption_all
+-cc-> qmp_inject_interruption_all
+-cc-> qmp_inject_interruption_all
+-cc-> qmp_inject_interruption_all
+-cc-> qmp_inject_interruption_all
+-cc-> qmp_inject_interruption_all
+-cc-> qmp_inject_interruption_all
+-cc-> qmp_inject_interruption_all
+-cc-> qmp_inject_interruption_all
+-cc-> qmp_inject_interruption_all
+-cc-> qmp_inject_interruption_all
+-cc-> qmp_inject_interruption_all
+-cc-> qmp_inject_interruption_all
+-cc-> qmp_inject_interruption_all
+-cc-> qmp_inject_interruption_all
+-cc-> qmp_inject_interruption_all
+-cc-> qmp_inject_interruption_all
+-cc-> qmp_inject_interruption_all
+-cc-> qmp_inject_interruption_all
+-cc-> qmp_inject_interruption_all

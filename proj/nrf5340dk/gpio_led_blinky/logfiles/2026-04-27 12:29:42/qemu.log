@@ -1,0 +1,24 @@
+2026-04-27 12:29:43,465 | avatar.targets.qemu.DEBUG | QEMU command line: /home/user/avatar2/Laelaps/build/arm-softmmu/qemu-system-arm -machine flex -d unimp,in_asm -kernel ./logfiles/2026-04-27 12:29:42/conf.json -gdb tcp::1246 -S -nographic -qmp tcp:127.0.0.1:33360,server,nowait
+2026-04-27 12:29:43,466 | avatar.targets.qemu.INFO | QEMU process running
+2026-04-27 12:29:43,479 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: thread-group-added
+2026-04-27 12:29:43,691 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: thread-group-started
+2026-04-27 12:29:43,691 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: thread-created
+2026-04-27 12:29:43,700 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: stopped
+2026-04-27 12:29:43,700 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg UpdateStateMessage from qemu
+2026-04-27 12:29:43,702 | avatar.targets.qemu.INFO | State changed to to TargetStates.STOPPED
+2026-04-27 12:29:43,737 | avatar.targets.qemu.INFO | Connected to remote target
+2026-04-27 12:29:43,738 | avatar.targets.qemu.RemoteMemoryProtocol.INFO | Successfully connected rmp
+2026-04-27 12:30:08,219 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: running
+2026-04-27 12:30:08,220 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg UpdateStateMessage from qemu
+2026-04-27 12:30:08,220 | avatar.targets.qemu.INFO | State changed to to TargetStates.RUNNING
+2026-04-27 12:30:08,295 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: breakpoint-modified
+2026-04-27 12:30:08,295 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: stopped
+2026-04-27 12:30:08,296 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg BreakpointHitMessage from qemu
+2026-04-27 12:30:08,304 | avatar.targets.qemu.INFO | State changed to to TargetStates.STOPPED
+2026-04-27 12:30:08,314 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: running
+2026-04-27 12:30:08,315 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg UpdateStateMessage from qemu
+2026-04-27 12:30:08,315 | avatar.targets.qemu.INFO | State changed to to TargetStates.RUNNING
+2026-04-27 12:30:08,327 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x5084250c at 0x1bd8
+2026-04-27 12:30:08,330 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 0, 0 success=True remaining=0
+2026-04-27 12:30:08,335 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 0, 0
+2026-04-27 12:30:08,336 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50842770 at 0x4b60

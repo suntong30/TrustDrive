@@ -1,0 +1,30 @@
+2026-04-27 12:30:08,328 | concolic.peripheral | DEBUG - +++++++++++++++++++++++++++++++++
+2026-04-27 12:30:08,328 | concolic.peripheral | DEBUG - [+] QEMU reached peripheral: write
+2026-04-27 12:30:08,328 | concolic.peripheral | DEBUG - [+] Write: GPIO at: 0x5084250c(0x4250c), size: 0x04, value: 0x10000000, pc: 0x1bd8
+2026-04-27 12:30:08,329 | concolic.peripheral | DEBUG - ---------------------------------
+2026-04-27 12:30:08,343 | concolic.peripheral | DEBUG - +++++++++++++++++++++++++++++++++
+2026-04-27 12:30:08,348 | concolic.peripheral | DEBUG - [+] QEMU reached peripheral: read
+2026-04-27 12:30:08,349 | concolic.peripheral | DEBUG - [+] Read: GPIO, at: 0x50842770(0x42770), size: 0x04, pc: 0x4b60
+2026-04-27 12:30:08,361 | concolic.peripheral | DEBUG - [+] Switching the execution to angr
+2026-04-27 12:30:08,503 | concolic.peripheral | DEBUG - [+] ANGR stepping
+2026-04-27 12:30:08,504 | concolic.peripheral | DEBUG - [+] Depth =================> 20
+2026-04-27 12:30:08,504 | concolic.peripheral | DEBUG - [+] len(simgr.active) =================> 1
+2026-04-27 12:30:08,505 | concolic.utils | DEBUG - Record history Path: addr: 0x4b61
+2026-04-27 12:30:09,224 | concolic.peripheral | DEBUG - [+] Insert one sym at pc 0x4b61 for addr 0x50842770
+2026-04-27 12:30:09,224 | concolic.peripheral | DEBUG - [+] There are 1 symbols now.
+2026-04-27 12:30:11,295 | concolic.utils | DEBUG - Record history Path: addr: 0x4b6f
+2026-04-27 12:30:14,588 | concolic.utils | DEBUG - Record history Path: addr: 0x4b73
+2026-04-27 12:30:21,564 | concolic.utils | DEBUG - Record history Path: addr: 0x4b7b
+2026-04-27 12:30:27,498 | concolic.utils | DEBUG - Record history Path: addr: 0x4b83
+2026-04-27 12:30:33,985 | concolic.utils | DEBUG - Record history Path: addr: 0x4b8f
+2026-04-27 12:30:50,544 | concolic.utils | DEBUG - Record history Path: addr: 0x2c6d
+2026-04-27 12:31:07,676 | concolic.utils | DEBUG - Record history Path: addr: 0x2d07
+2026-04-27 12:31:12,316 | concolic.utils | DEBUG - Record history Path: addr: 0x2c87
+2026-04-27 12:31:24,105 | concolic.utils | DEBUG - Record history Path: addr: 0x1c5d
+2026-04-27 12:31:28,884 | concolic.utils | DEBUG - Record history Path: addr: 0x1bff
+2026-04-27 12:31:33,612 | concolic.utils | DEBUG - Record history Path: addr: 0x1bbb
+2026-04-27 12:31:38,051 | concolic.utils | DEBUG - Record history Path: addr: 0x1b49
+2026-04-27 12:31:41,359 | concolic.utils | DEBUG - Record history Path: addr: 0x73f
+2026-04-27 12:31:47,747 | concolic.utils | DEBUG - Record history Path: addr: 0x743
+2026-04-27 12:31:49,131 | concolic.utils | DEBUG - Record history Path: addr: 0x6f5
+2026-04-27 12:32:23,989 | concolic.utils | DEBUG - Record history Path: addr: 0x747

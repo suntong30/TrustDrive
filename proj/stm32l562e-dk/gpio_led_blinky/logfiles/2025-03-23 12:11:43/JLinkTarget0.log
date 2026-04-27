@@ -1,0 +1,22 @@
+2025-03-23 12:11:43,718 | avatar.targets.JLinkTarget0.JLinkProtocol.INFO | Connected to JLink target
+2025-03-23 12:11:43,945 | avatar.targets.JLinkTarget0.JLinkProtocol.INFO | Stopping target...
+2025-03-23 12:11:43,954 | avatar.targets.JLinkTarget0.JLinkProtocol.DEBUG | JLink Target is halting...
+2025-03-23 12:11:43,960 | avatar.targets.JLinkTarget0.INFO | State changed to to TargetStates.STOPPED
+2025-03-23 12:11:43,960 | avatar.targets.JLinkTarget0.JLinkProtocol.DEBUG | JLink target has halted
+2025-03-23 12:11:44,956 | avatar.targets.JLinkTarget0.JLinkProtocol.INFO | Setting breakpoint at 0x80004f0
+2025-03-23 12:11:44,958 | avatar.targets.JLinkTarget0.JLinkProtocol.INFO | Got BP ID 1
+2025-03-23 12:11:44,958 | avatar.targets.JLinkTarget0.JLinkProtocol.INFO | Resuming target...
+2025-03-23 12:11:44,966 | avatar.targets.JLinkTarget0.JLinkProtocol.INFO | About to resume target.
+2025-03-23 12:11:44,972 | avatar.targets.JLinkTarget0.INFO | State changed to to TargetStates.RUNNING
+2025-03-23 12:11:44,972 | avatar.targets.JLinkTarget0.JLinkProtocol.DEBUG | JLink target has resumed
+2025-03-23 12:11:52,914 | avatar.targets.JLinkTarget0.JLinkProtocol.DEBUG | JLink Target is halting...
+2025-03-23 12:11:52,925 | avatar.targets.JLinkTarget0.INFO | State changed to to TargetStates.STOPPED
+2025-03-23 12:11:52,928 | avatar.targets.JLinkTarget0.JLinkProtocol.DEBUG | JLink target has halted
+2025-03-23 12:11:52,935 | avatar.targets.JLinkTarget0.JLinkProtocol.DEBUG | JLink Target hit breakpoint 1
+2025-03-23 12:17:04,836 | avatar.targets.JLinkTarget0.JLinkProtocol.INFO | About to resume target.
+2025-03-23 12:17:04,847 | avatar.targets.JLinkTarget0.INFO | State changed to to TargetStates.RUNNING
+2025-03-23 12:17:04,863 | avatar.targets.JLinkTarget0.JLinkProtocol.DEBUG | JLink target has resumed
+2025-03-23 12:17:15,151 | avatar.targets.JLinkTarget0.JLinkProtocol.DEBUG | JLink Target is halting...
+2025-03-23 12:17:15,179 | avatar.targets.JLinkTarget0.INFO | State changed to to TargetStates.STOPPED
+2025-03-23 12:17:15,191 | avatar.targets.JLinkTarget0.JLinkProtocol.DEBUG | JLink target has halted
+2025-03-23 12:17:15,298 | avatar.targets.JLinkTarget0.JLinkProtocol.DEBUG | JLink Target hit breakpoint 1

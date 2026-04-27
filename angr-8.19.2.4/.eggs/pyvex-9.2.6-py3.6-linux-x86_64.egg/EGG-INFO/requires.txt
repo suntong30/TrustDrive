@@ -1,0 +1,3 @@
+archinfo==9.2.6
+bitstring
+cffi>=1.0.3

@@ -1,0 +1,10 @@
+{"addr": 1350837516, "index": 0, "offset": 271628, "op": "write", "pc": 7128, "peripheral": "GPIO", "size": 4, "value": 268435456, "value_source": "qemu"}
+{"addr": 1350838128, "index": 1, "offset": 272240, "op": "read", "pc": 19296, "peripheral": "GPIO", "size": 4, "value": 2, "value_source": "jlink"}
+{"addr": 1350838128, "index": 2, "offset": 272240, "op": "write", "pc": 19346, "peripheral": "GPIO", "size": 4, "value": 3, "value_source": "qemu"}
+{"addr": 1350837508, "index": 3, "offset": 271620, "op": "read", "pc": 18488, "peripheral": "GPIO", "size": 4, "value": 1572864, "value_source": "jlink"}
+{"addr": 1350837512, "index": 4, "offset": 271624, "op": "write", "pc": 18496, "peripheral": "GPIO", "size": 4, "value": 268435456, "value_source": "qemu"}
+{"addr": 1350837516, "index": 5, "offset": 271628, "op": "write", "pc": 18500, "peripheral": "GPIO", "size": 4, "value": 0, "value_source": "qemu"}
+{"addr": 1342264580, "index": 6, "offset": 87300, "op": "read", "pc": 8438, "peripheral": "peripheral", "size": 4, "value": 752743, "value_source": "jlink"}
+{"addr": 1342264580, "index": 7, "offset": 87300, "op": "read", "pc": 8438, "peripheral": "peripheral", "size": 4, "value": 754420, "value_source": "jlink"}
+{"addr": 1342264580, "index": 8, "offset": 87300, "op": "read", "pc": 8438, "peripheral": "peripheral", "size": 4, "value": 756458, "value_source": "jlink"}
+{"addr": 1342264580, "index": 9, "offset": 87300, "op": "read", "pc": 8438, "peripheral": "peripheral", "size": 4, "value": 758150, "value_source": "jlink"}
