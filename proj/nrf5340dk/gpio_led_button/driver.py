@@ -6,10 +6,26 @@ from avatar2 import *
 import sys
 sys.setrecursionlimit(100000)
 import logging
+import importlib.util
+import os
 
 import concolic.utils as utils
 import concolic.peripheral as peripheral
-from placement_policy import PLACEMENT_POLICY
+
+
+def load_placement_policy():
+    default_policy = "./trustdrive_next_out/runtime_policy.py"
+    policy_path = os.environ.get("TRUSTDRIVE_POLICY_PY", default_policy)
+    if os.path.exists(policy_path):
+        spec = importlib.util.spec_from_file_location("trustdrive_runtime_policy", policy_path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module.PLACEMENT_POLICY
+    from placement_policy import PLACEMENT_POLICY
+    return PLACEMENT_POLICY
+
+
+PLACEMENT_POLICY = load_placement_policy()
 
 import random
 from datetime import datetime

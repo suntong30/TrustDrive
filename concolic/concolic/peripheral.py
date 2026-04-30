@@ -8,6 +8,7 @@ import claripy
 import archinfo
 
 import traceback
+import time
 import uuid
 
 import concolic.utils as utils
@@ -30,17 +31,38 @@ class IgnorePeripheral(AvatarPeripheral):
 
         # if already meet core peripheral, we do not need to solve it and replay.
         if utils.inMemoryRange(addr) and not utils.GV.pri_periph:
+            if not utils.GV.explore and len(utils.GV.global_v) != 0:
+                # Bound the symbolic window at the next MMIO observation point.
+                logger.debug("[+] transfering to qemu due to secondary peripheral read")
+                size = state.inspect.mem_read_length
+                try:
+                    size = int(size)
+                except (TypeError, ValueError):
+                    size = None
+                self._emit_trace(
+                    "symbolic_stop",
+                    addr=addr,
+                    pc=state.scratch.ins_addr,
+                    reason="secondary_mmio_read",
+                    size=size,
+                )
+                utils.GV.pri_periph = True
+                return
             ##### todo: need to extract real width
             sym_input = claripy.BVS('input'+uuid.uuid4().hex.upper(), state.inspect.mem_read_length * 8)
-            if state.inspect.mem_read_length == 4:
-                state.mem[addr].uint32_t = sym_input
-            elif state.inspect.mem_read_length == 2:
-                state.mem[addr].uint16_t = sym_input
-            elif state.inspect.mem_read_length == 1:
-                state.mem[addr].uint8_t = sym_input
-            else:
-                logger.debug("cannot handle length")
-                assert False
+            self._injecting_symbolic_read = True
+            try:
+                if state.inspect.mem_read_length == 4:
+                    state.mem[addr].uint32_t = sym_input
+                elif state.inspect.mem_read_length == 2:
+                    state.mem[addr].uint16_t = sym_input
+                elif state.inspect.mem_read_length == 1:
+                    state.mem[addr].uint8_t = sym_input
+                else:
+                    logger.debug("cannot handle length")
+                    assert False
+            finally:
+                self._injecting_symbolic_read = False
 
             if not utils.GV.explore:
                 tup = [addr, state.scratch.ins_addr, sym_input]
@@ -49,11 +71,42 @@ class IgnorePeripheral(AvatarPeripheral):
                 logger.debug("[+] Insert one sym at pc " + format(state.scratch.ins_addr, "#05x") +
                              " for addr " + format(addr, "#05x"))
                 logger.debug("[+] There are " + format(len(utils.GV.global_v)) + " symbols now.")
+                self._emit_trace(
+                    "symbolic_input",
+                    addr=addr,
+                    pc=state.scratch.ins_addr,
+                    size=state.inspect.mem_read_length,
+                    bits=state.inspect.mem_read_length * 8,
+                    symbol=str(sym_input),
+                )
             return
 
         if not utils.GV.explore and 0xe0000000 <= addr <= 0xefffffff:
             logger.debug("[+] Unknown system control register in Angr")
             # should transter to QEMU
+            utils.GV.pri_periph = True
+
+    def debug_funcWrite(self, state):
+        if getattr(self, "_injecting_symbolic_read", False):
+            return
+
+        addr = state.solver.eval(state.inspect.mem_write_address)
+        if not utils.GV.explore and utils.inMemoryRange(addr):
+            # The next MMIO write is a hardware barrier for the current
+            # symbolic window. Hand it back to QEMU/TrustDrive placement.
+            logger.debug("[+] transfering to qemu due to peripheral write barrier")
+            size = state.inspect.mem_write_length
+            try:
+                size = int(size)
+            except (TypeError, ValueError):
+                size = None
+            self._emit_trace(
+                "symbolic_stop",
+                addr=addr,
+                pc=state.scratch.ins_addr,
+                reason="mmio_write_barrier",
+                size=size,
+            )
             utils.GV.pri_periph = True
 
 
@@ -84,12 +137,21 @@ class IgnorePeripheral(AvatarPeripheral):
 
             if len(simgr.active) >= 2:
                 logger.debug("[+] " + format(len(simgr.active)) + " branches in depth: " + format(depth))
+                branch_addrs = []
                 for s_debug in simgr.active:
                     logger.debug("[+] branch addr: " + format(s_debug.addr, "#04x"))
+                    branch_addrs.append(s_debug.addr)
+                self._emit_trace(
+                    "symbolic_branch",
+                    depth=depth,
+                    branch_addrs=branch_addrs,
+                    n=len(branch_addrs),
+                )
 
                 alg = algs.algorithm(state.copy(), simgr, self.alg, self.angr.angr, regs_dic['cpsr'])
                 keep_addr = alg.process()
                 logger.debug("[+] take addr: " + format(keep_addr, "#04x"))
+                self._emit_trace("symbolic_take", depth=depth, addr=keep_addr)
                 simgr.move(from_stash='active', to_stash='deadended', filter_func = lambda state: state.addr != keep_addr)
                 assert(len(simgr.active) == 1)
             depth -= 1
@@ -126,13 +188,20 @@ class IgnorePeripheral(AvatarPeripheral):
                 if len(r) == 0:
                     solved_v = 0
                 else:
-                    solved_v = np.min(r)
+                    solved_v = int(np.min(r))
 
                 list_entry.append(solved_v)
                 logger.debug("[+] Solved, peripheral addr: " + format(list_entry[0],'#04x') +
                             ", value: " + format(solved_v, '#04x') +
                             ", size: " + format(sym.length//8) +
                             ", pc: " + format(list_entry[1], '#04x'))
+                self._emit_trace(
+                    "symbolic_solve",
+                    addr=list_entry[0],
+                    pc=list_entry[1],
+                    value=solved_v,
+                    size=sym.length // 8,
+                )
             assert(len(simgr.active) == 1)
             ret = utils.GV.global_v[0][3]
             fetch_v = utils.GV.global_v.pop(0)
@@ -144,6 +213,7 @@ class IgnorePeripheral(AvatarPeripheral):
 
             angrPath.append("\n")
             utils.log_realPath(angrPath)
+            self._emit_trace("symbolic_path", path=angrPath)
             
             return ret
         
@@ -156,6 +226,20 @@ class IgnorePeripheral(AvatarPeripheral):
             fields.setdefault("peripheral_base", self.address)
             fields.setdefault("mode", self.policy.mode)
             self.tracer.emit(kind, **fields)
+
+    def _emit_placement_decision(self, op, addr, size, pc, role, backend, reason, **extra):
+        fields = {
+            "op": op,
+            "addr": addr,
+            "size": size,
+            "pc": pc,
+            "role": role,
+            "backend": backend,
+            "reason": reason,
+            "pending_writes": len(self.pending_writes) if hasattr(self, "pending_writes") else 0,
+        }
+        fields.update(extra)
+        self._emit_trace("placement_decision", **fields)
 
     def _in_irq(self, regs_dic):
         return (regs_dic.get('cpsr', 0) & 0x01FF) >= 16
@@ -191,9 +275,21 @@ class IgnorePeripheral(AvatarPeripheral):
     def _fallback_read(self, addr, size, pc, role, reason="fallback"):
         if self.jlink_target is not None and self.is_use_real and not self.policy.is_symbolic_only():
             self.stats.hardware_fallbacks += 1
-            self.flush_pending(reason=reason)
-            self.validate_pending(reason=reason)
-            return self._hardware_read(addr, size, pc, role, reason=reason)
+            try:
+                self.flush_pending(reason=reason)
+                self.validate_pending(reason=reason)
+                return self._hardware_read(addr, size, pc, role, reason=reason)
+            except Exception as exc:
+                self.pending_validations = []
+                self._emit_trace(
+                    "hardware_fallback_failed",
+                    reason=reason,
+                    addr=addr,
+                    size=size,
+                    pc=pc,
+                    role=role,
+                    error=str(exc),
+                )
         self._emit_trace(
             "read_default_zero",
             reason=reason,
@@ -268,6 +364,7 @@ class IgnorePeripheral(AvatarPeripheral):
 
         # hooks
         state.inspect.b('mem_read', when=a.BP_BEFORE, action=self.debug_funcRead)
+        state.inspect.b('mem_write', when=a.BP_BEFORE, action=self.debug_funcWrite)
 
         logger.debug("[+] ANGR stepping")
 
@@ -359,10 +456,18 @@ class IgnorePeripheral(AvatarPeripheral):
             expected = validation["expected"]
             mask = validation["mask"]
             pc = validation["pc"]
-            hardware = self.jlink_target.read_memory(addr, size, raw=False)
-            self.stats.jlink_reads += 1
+            hardware = None
+            ok = False
+            attempts = self.policy.validation_retries + 1
+            for attempt in range(attempts):
+                hardware = int(self.jlink_target.read_memory(addr, size, raw=False))
+                self.stats.jlink_reads += 1
+                ok = bool((hardware & mask) == (expected & mask))
+                if ok or attempt == attempts - 1:
+                    break
+                if self.policy.validation_delay_s > 0:
+                    time.sleep(self.policy.validation_delay_s)
             self.stats.validations += 1
-            ok = ((hardware & mask) == (expected & mask))
             self._emit_trace(
                 "validate_status",
                 reason=reason,
@@ -373,6 +478,7 @@ class IgnorePeripheral(AvatarPeripheral):
                 mask=mask,
                 hardware=hardware,
                 ok=ok,
+                attempts=attempts,
             )
             if not ok:
                 self.stats.validation_failures += 1
@@ -388,6 +494,10 @@ class IgnorePeripheral(AvatarPeripheral):
     def end_transaction(self, reason="transaction_end"):
         self.flush_pending(reason=reason)
         self.validate_pending(reason=reason)
+        if hasattr(self, "region_tracker") and self.region_tracker:
+            self.region_tracker.boundary(reason)
+        if hasattr(self, "policy") and self.policy:
+            self.policy.boundary(reason)
         self._emit_trace("stats", reason=reason, **self.stats.to_dict())
 
     def shutdown(self):
@@ -402,9 +512,10 @@ class IgnorePeripheral(AvatarPeripheral):
             self.busy = True
             addr = self.address + offset
             regs_dic = utils.arrary_to_dict(regs, pc)
-            role = self.policy.classify_read(addr, size, pc)
+            role, role_meta = self.policy.classify_read(addr, size, pc, explain=True)
             in_irq = self._in_irq(regs_dic)
             self.stats.mmio_reads += 1
+            backend, backend_reason = self.policy.read_backend(role, addr, size, pc=pc)
             self._emit_trace(
                 "mmio_read",
                 addr=addr,
@@ -413,6 +524,31 @@ class IgnorePeripheral(AvatarPeripheral):
                 role=role,
                 in_irq=in_irq,
             )
+            self._emit_trace(
+                "semantic_classification",
+                op="read",
+                addr=addr,
+                size=size,
+                pc=pc,
+                role=role,
+                source=role_meta.get("source"),
+                register_name=role_meta.get("register_name"),
+                in_irq=in_irq,
+            )
+            self._emit_placement_decision(
+                "read", addr, size, pc, role, backend, backend_reason, in_irq=in_irq
+            )
+            if hasattr(self, "region_tracker") and self.region_tracker:
+                self.region_tracker.observe(
+                    role,
+                    "read",
+                    addr,
+                    size,
+                    pc,
+                    barrier=self.policy.region_barrier("read", role),
+                    source=role_meta.get("source"),
+                    register_name=role_meta.get("register_name"),
+                )
 
             fixed = utils.has_fixedPV(addr, pc)
             if fixed is not None:
@@ -436,6 +572,11 @@ class IgnorePeripheral(AvatarPeripheral):
             if self.policy.is_hardware_step() and self.jlink_target is not None and self.is_use_real:
                 return self._hardware_read(addr, size, pc, role, reason="hardware_step")
 
+            if backend == placement.Backend.HARDWARE:
+                self.flush_pending(reason="before_" + placement.role_value(role))
+                self.validate_pending(reason="before_" + placement.role_value(role))
+                return self._hardware_read(addr, size, pc, role, reason=backend_reason)
+
             if role == placement.Role.SHADOW_READ:
                 value = self.policy.shadow_value(addr, size)
                 if value is None:
@@ -451,7 +592,32 @@ class IgnorePeripheral(AvatarPeripheral):
                 )
                 return value
 
+            if role == placement.Role.CONFIG_READ:
+                if addr in self.shadow:
+                    value = self.shadow.get(addr, 0)
+                    source = "shadow"
+                elif self.jlink_target is not None and self.is_use_real and not self.policy.is_symbolic_only():
+                    value = self._hardware_read(addr, size, pc, role, reason="config_read_seed")
+                    self.shadow[addr] = int(value)
+                    source = "hardware_seed"
+                else:
+                    value = 0
+                    source = "default_zero"
+                self.stats.config_reads += 1
+                self._emit_trace(
+                    "config_read",
+                    addr=addr,
+                    size=size,
+                    pc=pc,
+                    value=value,
+                    source=source,
+                    role=role,
+                )
+                return value
+
             if role == placement.Role.POLL_READ and self.policy.poll_compression_enabled():
+                self.flush_pending(reason="before_" + placement.role_value(role))
+                self.validate_pending(reason="before_" + placement.role_value(role))
                 value = self.policy.ready_value(addr, size)
                 if value is not None:
                     mask = self.policy.validation_mask(addr, size)
@@ -480,10 +646,72 @@ class IgnorePeripheral(AvatarPeripheral):
                 self.validate_pending(reason="before_" + placement.role_value(role))
                 return self._hardware_read(addr, size, pc, role, reason=placement.role_value(role))
 
-            return self._symbolic_read(addr, size, pc, regs_dic, role)
-        except:
+            if backend == placement.Backend.SYMBOLIC_VALIDATE or self.policy.should_symbolically_read(role):
+                if role == placement.Role.CONTROL_READ:
+                    self.stats.control_reads += 1
+                    self.flush_pending(reason="before_" + placement.role_value(role))
+                    self.validate_pending(reason="before_" + placement.role_value(role))
+                    value = self._symbolic_read(addr, size, pc, regs_dic, role)
+                    if self.policy.validate_control_reads:
+                        mask = self.policy.control_validation_mask(addr, size)
+                        self.pending_validations.append({
+                            "addr": addr,
+                            "size": size,
+                            "expected": value,
+                            "mask": mask,
+                            "pc": pc,
+                        })
+                        try:
+                            self.validate_pending(reason="after_" + placement.role_value(role))
+                        except Exception as exc:
+                            self.pending_validations = []
+                            self._emit_trace(
+                                "control_validation_fallback",
+                                addr=addr,
+                                size=size,
+                                pc=pc,
+                                symbolic_value=value,
+                                mask=mask,
+                                role=role,
+                                error=str(exc),
+                            )
+                            try:
+                                return self._hardware_read(
+                                    addr,
+                                    size,
+                                    pc,
+                                    role,
+                                    reason="control_validation_fallback",
+                                )
+                            except Exception as hardware_exc:
+                                self._emit_trace(
+                                    "control_validation_hardware_fallback_failed",
+                                    addr=addr,
+                                    size=size,
+                                    pc=pc,
+                                    symbolic_value=value,
+                                    mask=mask,
+                                    role=role,
+                                    error=str(hardware_exc),
+                                )
+                                return value
+                    return value
+                return self._symbolic_read(addr, size, pc, regs_dic, role)
+
+            return self._fallback_read(addr, size, pc, role, reason="unknown_or_non_symbolic_read")
+        except Exception as exc:
             traceback.print_exc()
-            return self._fallback_read(self.address + offset, size, pc, placement.Role.UNKNOWN, reason="read_exception")
+            self.pending_validations = []
+            addr = self.address + offset
+            self._emit_trace(
+                "read_exception",
+                addr=addr,
+                size=size,
+                pc=pc,
+                role=placement.Role.UNKNOWN,
+                error=str(exc),
+            )
+            return self._fallback_read(addr, size, pc, placement.Role.UNKNOWN, reason="read_exception")
         finally:
             logger.debug("---------------------------------")
             self.busy = False
@@ -493,10 +721,11 @@ class IgnorePeripheral(AvatarPeripheral):
         try:
             addr = self.address + offset
             regs_dic = utils.arrary_to_dict(regs, pc)
-            role = self.policy.classify_write(addr, size, value, pc)
+            role, role_meta = self.policy.classify_write(addr, size, value, pc, explain=True)
             in_irq = self._in_irq(regs_dic)
             self.stats.mmio_writes += 1
             self.shadow[addr] = int(value)
+            backend, backend_reason = self.policy.write_backend(role, addr=addr, pc=pc)
 
             logger.debug("+++++++++++++++++++++++++++++++++")
             logger.debug("[+] QEMU reached peripheral: write")
@@ -513,6 +742,41 @@ class IgnorePeripheral(AvatarPeripheral):
                 role=role,
                 in_irq=in_irq,
             )
+            self._emit_trace(
+                "semantic_classification",
+                op="write",
+                addr=addr,
+                size=size,
+                value=value,
+                pc=pc,
+                role=role,
+                source=role_meta.get("source"),
+                register_name=role_meta.get("register_name"),
+                in_irq=in_irq,
+            )
+            self._emit_placement_decision(
+                "write",
+                addr,
+                size,
+                pc,
+                role,
+                backend,
+                backend_reason,
+                value=value,
+                in_irq=in_irq,
+            )
+            if hasattr(self, "region_tracker") and self.region_tracker:
+                self.region_tracker.observe(
+                    role,
+                    "write",
+                    addr,
+                    size,
+                    pc,
+                    barrier=self.policy.region_barrier("write", role),
+                    value=value,
+                    source=role_meta.get("source"),
+                    register_name=role_meta.get("register_name"),
+                )
             metadata = self.policy.note_register_value(addr, value)
             if metadata:
                 self._emit_trace("buffer_meta", addr=addr, pc=pc, **metadata)
@@ -540,6 +804,24 @@ class IgnorePeripheral(AvatarPeripheral):
                     pc=pc,
                     role=role,
                     source_kind="mmio_write",
+                )
+                self._append_policy_buffer_sync(addr, size, value, pc, immediate=True)
+                return True
+
+            if backend == placement.Backend.HARDWARE and self.jlink_target is not None and self.is_use_real:
+                self.flush_pending(reason="before_" + placement.role_value(role))
+                self.jlink_target.write_memory(addr, size, value, raw=False)
+                self.stats.jlink_writes += 1
+                self.stats.hardware_writes += 1
+                self._emit_trace(
+                    "hardware_write",
+                    addr=addr,
+                    size=size,
+                    value=value,
+                    pc=pc,
+                    role=role,
+                    source_kind="mmio_write",
+                    reason=backend_reason,
                 )
                 self._append_policy_buffer_sync(addr, size, value, pc, immediate=True)
                 return True
@@ -593,9 +875,11 @@ class IgnorePeripheral(AvatarPeripheral):
             policy_cfg = dict(policy_cfg or {})
             policy_cfg['mode'] = placement_mode
         self.policy = placement.PlacementPolicy(policy_cfg)
+        self.policy.bind_peripheral(name, address, size)
         trace_file = kwargs.get('trace_file', None) or self.policy.trace_file
         self.stats = placement.RecordingStats()
         self.tracer = placement.TraceWriter(trace_file)
+        self.region_tracker = placement.RegionTracker(self.tracer, name, address)
         self.pending_writes = placement.PendingWriteQueue(stats=self.stats, tracer=self.tracer)
         self.pending_validations = []
         self.shadow = {}

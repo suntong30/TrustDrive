@@ -1,0 +1,13 @@
+{
+  "batch_item": 4.0,
+  "batch_setup": 42.0,
+  "flush": 42.0,
+  "hardware_observe": 45.0,
+  "hardware_read": 35.0,
+  "hardware_write": 35.0,
+  "qemu": 1.0,
+  "shadow": 1.0,
+  "switch": 15.0,
+  "symbolic_validate": 95.0,
+  "symbolic_window": 80.0
+}

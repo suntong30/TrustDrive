@@ -1,0 +1,181 @@
+{
+  "placements": [
+    {
+      "backend": "batch_hardware",
+      "cost": 58.0,
+      "flush_before": false,
+      "reason": "batchable config writes before next barrier",
+      "region": {
+        "access": "write",
+        "barrier": false,
+        "deps": [
+          "side_effecting"
+        ],
+        "events": [
+          {
+            "addr": 1342218240,
+            "index": 0,
+            "kind": "mmio_write",
+            "pc": 4096,
+            "peripheral": "I2C",
+            "role": "config_write",
+            "size": 4,
+            "value": 3
+          },
+          {
+            "addr": 1342218244,
+            "index": 1,
+            "kind": "mmio_write",
+            "pc": 4100,
+            "peripheral": "I2C",
+            "role": "config_write",
+            "size": 4,
+            "value": 4
+          },
+          {
+            "addr": 1342218248,
+            "index": 2,
+            "kind": "mmio_write",
+            "pc": 4104,
+            "peripheral": "I2C",
+            "role": "config_write",
+            "size": 4,
+            "value": 400000
+          },
+          {
+            "addr": 1342218252,
+            "index": 3,
+            "kind": "mmio_write",
+            "pc": 4108,
+            "peripheral": "I2C",
+            "role": "config_write",
+            "size": 4,
+            "value": 60
+          }
+        ],
+        "id": "R0",
+        "metadata": {
+          "event_ids": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "name": "config_write_batch",
+        "replay_need": "fixed_template",
+        "role": "config_write"
+      }
+    },
+    {
+      "backend": "hardware",
+      "cost": 50.0,
+      "flush_before": true,
+      "reason": "start/enable/trigger write is a commit barrier",
+      "region": {
+        "access": "write",
+        "barrier": true,
+        "deps": [
+          "side_effecting"
+        ],
+        "events": [
+          {
+            "addr": 1342218496,
+            "index": 4,
+            "kind": "mmio_write",
+            "pc": 4112,
+            "peripheral": "I2C",
+            "role": "start_write",
+            "size": 4,
+            "value": 1
+          }
+        ],
+        "id": "R1",
+        "metadata": {
+          "event_ids": [
+            4
+          ]
+        },
+        "name": "start_write",
+        "replay_need": "fixed_template",
+        "role": "start_write"
+      }
+    },
+    {
+      "backend": "symbolic_validate",
+      "cost": 110.0,
+      "flush_before": false,
+      "reason": "control-flow MMIO read needs a branch template",
+      "region": {
+        "access": "read",
+        "barrier": false,
+        "deps": [
+          "control_tainted"
+        ],
+        "events": [
+          {
+            "addr": 1342218752,
+            "index": 5,
+            "kind": "mmio_read",
+            "pc": 4116,
+            "peripheral": "I2C",
+            "role": "poll_read",
+            "size": 4,
+            "value": null
+          }
+        ],
+        "id": "R2",
+        "metadata": {
+          "event_ids": [
+            5
+          ]
+        },
+        "name": "poll_read",
+        "replay_need": "validated_status",
+        "role": "poll_read"
+      }
+    },
+    {
+      "backend": "hardware",
+      "cost": 50.0,
+      "flush_before": false,
+      "reason": "output/IRQ data must be hardware-backed",
+      "region": {
+        "access": "read",
+        "barrier": false,
+        "deps": [
+          "output_tainted"
+        ],
+        "events": [
+          {
+            "addr": 1342219008,
+            "index": 6,
+            "kind": "mmio_read",
+            "pc": 4120,
+            "peripheral": "I2C",
+            "role": "data_read",
+            "size": 4,
+            "value": null
+          }
+        ],
+        "id": "R3",
+        "metadata": {
+          "event_ids": [
+            6
+          ]
+        },
+        "name": "data_read",
+        "replay_need": "runtime_data_read",
+        "role": "data_read"
+      }
+    }
+  ],
+  "stats": {
+    "batched_mmio_writes": 4,
+    "estimated_cost": 326.0,
+    "flushes": 1,
+    "hardware_observations": 2,
+    "regions": 4,
+    "symbolic_windows": 1
+  }
+}

@@ -1,0 +1,7 @@
+{"kind":"mmio_write","addr":1342218240,"size":4,"pc":4096,"value":3,"role":"config_write","peripheral":"I2C"}
+{"kind":"mmio_write","addr":1342218244,"size":4,"pc":4100,"value":4,"role":"config_write","peripheral":"I2C"}
+{"kind":"mmio_write","addr":1342218248,"size":4,"pc":4104,"value":400000,"role":"config_write","peripheral":"I2C"}
+{"kind":"mmio_write","addr":1342218252,"size":4,"pc":4108,"value":60,"role":"config_write","peripheral":"I2C"}
+{"kind":"mmio_write","addr":1342218496,"size":4,"pc":4112,"value":1,"role":"start_write","peripheral":"I2C"}
+{"kind":"mmio_read","addr":1342218752,"size":4,"pc":4116,"role":"poll_read","peripheral":"I2C"}
+{"kind":"mmio_read","addr":1342219008,"size":4,"pc":4120,"role":"data_read","peripheral":"I2C"}

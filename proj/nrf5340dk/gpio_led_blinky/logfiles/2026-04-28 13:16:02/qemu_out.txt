@@ -1,0 +1,14 @@
+Configurable: Adding peripheral[avatar-rmemory] region GPIO at address 0x50800000
+Configurable: Adding peripheral[avatar-rmemory] region peripheral at address 0x50000000
+Configurable: Adding memory region ram (size: 0x80000) at address 0x20000000
+Configurable: Adding memory region rom (size: 0x100000) at address 0x0
+Configurable: Inserting 5798 bytes of data in memory region rom
+Configurable: Copying 0x5798 byte of data from file /home/user/avatar2/Laelaps/proj/nrf5340dk/gpio_led_blinky/zephyr.bin to address 0x0
+-cc-> qmp_inject_interruption_all
+-cc-> qmp_inject_interruption_all
+-cc-> qmp_inject_interruption_all
+-cc-> qmp_inject_interruption_all
+-cc-> qmp_inject_interruption_all
+-cc-> qmp_inject_interruption_all
+-cc-> qmp_inject_interruption_all
+-cc-> qmp_inject_interruption_all
