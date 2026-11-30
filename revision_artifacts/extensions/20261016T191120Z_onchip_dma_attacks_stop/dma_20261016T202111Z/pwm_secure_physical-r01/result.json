@@ -1,0 +1,13 @@
+{
+  "case": 1,
+  "completed": false,
+  "entry_breakpoint": {
+    "address": 328020,
+    "flags": 1,
+    "handle": 1,
+    "type": 4294967042
+  },
+  "error": "Unspecified error.",
+  "fresh_ready": true,
+  "repeat": 1
+}

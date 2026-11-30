@@ -1,0 +1,117 @@
+{
+  "cases": [
+    "control",
+    "release_after_nine",
+    "held_through_final_read"
+  ],
+  "evidence_class": "physical_onchip_gpio_fault_stimulus",
+  "original_flash_sha256": "546bc2569cf1375ff024051a854a2877c6f68ce07cd11a6b74151403702a2cef",
+  "paired_recording": false,
+  "repeat": 3,
+  "restored": true,
+  "runs": [
+    {
+      "case": "control",
+      "completed": true,
+      "directory": "revision_artifacts/mpu_sda_recovery/20261017T082839Z/control-r01",
+      "error": null,
+      "native_sha256": "89e14d2ba7b43a84f1d95f362121c7830bf57676fbf53e4789b05890b81c900b",
+      "paired_recording_passed": null,
+      "recorded_sha256": null,
+      "repeat": 1
+    },
+    {
+      "case": "release_after_nine",
+      "completed": true,
+      "directory": "revision_artifacts/mpu_sda_recovery/20261017T082839Z/release_after_nine-r01",
+      "error": null,
+      "native_sha256": "c66fadb1a0811412397ac9417194ffa20a40ca8de410df20db322446cf7fd91f",
+      "paired_recording_passed": null,
+      "recorded_sha256": null,
+      "repeat": 1
+    },
+    {
+      "case": "held_through_final_read",
+      "completed": true,
+      "directory": "revision_artifacts/mpu_sda_recovery/20261017T082839Z/held_through_final_read-r01",
+      "error": null,
+      "native_sha256": "001a5896d4e9bac23bcc4b3a1aacc1cbcdbd3d91c731b39dee9af599d1ac5328",
+      "paired_recording_passed": null,
+      "recorded_sha256": null,
+      "repeat": 1
+    },
+    {
+      "case": "control",
+      "completed": true,
+      "directory": "revision_artifacts/mpu_sda_recovery/20261017T082839Z/control-r02",
+      "error": null,
+      "native_sha256": "65969d111d5f994f74001e5009bc0c22639653835ac8b341c12f41caeb4760ab",
+      "paired_recording_passed": null,
+      "recorded_sha256": null,
+      "repeat": 2
+    },
+    {
+      "case": "release_after_nine",
+      "completed": true,
+      "directory": "revision_artifacts/mpu_sda_recovery/20261017T082839Z/release_after_nine-r02",
+      "error": null,
+      "native_sha256": "3ad2a74c6d77dd21d4b4af4b86fdcc317f915ae1a9e07819b5be3adaa3b8f4a1",
+      "paired_recording_passed": null,
+      "recorded_sha256": null,
+      "repeat": 2
+    },
+    {
+      "case": "held_through_final_read",
+      "completed": true,
+      "directory": "revision_artifacts/mpu_sda_recovery/20261017T082839Z/held_through_final_read-r02",
+      "error": null,
+      "native_sha256": "98de60957923757b3f0c9717bd3b3adf383b479083437f2a93b1528f39abb2ec",
+      "paired_recording_passed": null,
+      "recorded_sha256": null,
+      "repeat": 2
+    },
+    {
+      "case": "control",
+      "completed": true,
+      "directory": "revision_artifacts/mpu_sda_recovery/20261017T082839Z/control-r03",
+      "error": null,
+      "native_sha256": "103d13e85f436426d6a4b4e0a7351ed3c2b956ed49a4af5504d0d96f9f95f245",
+      "paired_recording_passed": null,
+      "recorded_sha256": null,
+      "repeat": 3
+    },
+    {
+      "case": "release_after_nine",
+      "completed": true,
+      "directory": "revision_artifacts/mpu_sda_recovery/20261017T082839Z/release_after_nine-r03",
+      "error": null,
+      "native_sha256": "3553435c561e26ab734415bd2cc7d2e748e30c3ddb19d0fd61e6449c5acfa087",
+      "paired_recording_passed": null,
+      "recorded_sha256": null,
+      "repeat": 3
+    },
+    {
+      "case": "held_through_final_read",
+      "completed": true,
+      "directory": "revision_artifacts/mpu_sda_recovery/20261017T082839Z/held_through_final_read-r03",
+      "error": null,
+      "native_sha256": "0d10791bbeb16140962c787a68546cd9206d9916745666e42283ca93869b6eb5",
+      "paired_recording_passed": null,
+      "recorded_sha256": null,
+      "repeat": 3
+    }
+  ],
+  "scope": "Native selected branch witnesses, optional paired recorder edges, and native post-fault behavior. Not synthesized-template or secure-service coverage; no native-speed performance.",
+  "scope_sha256": "6709688ae63e3f500ce536b72cb673e89016e189489b71fa1d9a217727b6b10e",
+  "source_sha256": {
+    "concolic/concolic/peripheral.py": "468ed08331868f4b2ebcb9e7a54bcb4bdcf8feb8e68a08eece703029fd37e60b",
+    "concolic/concolic/placement.py": "f91f0169758723a1861f047ee75de52b28e98424108d07610e86c34858c9f334",
+    "proj/nrf5340dk/mpu6050_trustdrive/driver.py": "b50d7931dd15ccfb3848bdfa6610dd507a12df989b2967a3c71e59a3d5d6e1df",
+    "proj/nrf5340dk/mpu6050_trustdrive/placement_policy.py": "3f115e5a2dab6c7ce661d779ff8f796c8e1c085df6eee2104618040156826d54",
+    "proj/nrf5340dk/mpu6050_trustdrive/zephyr.bin": "3220c02bcdcb14165f5eed69f42a31102f95b7e2ea90ead98e87f3a5de3223e5",
+    "proj/nrf5340dk/mpu6050_trustdrive/zephyr.elf": "f9e5ec67c958f1a537ba4b36b83b6cfeaae4e1ffb8dc6b48559ea600843985f4",
+    "revision_experiments/mpu_sda_recovery/record_entry.py": "3539ef0366866b2d3746ec9727f99b625eef520816b94759bf1e8cbb712b1376",
+    "revision_experiments/mpu_sda_recovery/stimulus.py": "37c5f6264ffdf48a8d5f41b73fb7e5617e5bf6bd719f1aacb31d84fd342025b2",
+    "tools/run_mpu_sda_recovery.py": "580fa6ebac9d437df48c71b6e14f9ac2c8b1ce6014babc10f858657da2f96166"
+  }
+}

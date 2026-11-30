@@ -1,0 +1,166 @@
+diff --git a/platform/ext/target/nordic_nrf/common/core/plat_test.c b/platform/ext/target/nordic_nrf/common/core/plat_test.c
+index b653f3d03..302af2a3e 100644
+--- a/platform/ext/target/nordic_nrf/common/core/plat_test.c
++++ b/platform/ext/target/nordic_nrf/common/core/plat_test.c
+@@ -24,6 +24,9 @@
+ #include <hal/nrf_timer.h>
+ #include <helpers/nrfx_reset_reason.h>
+ #include <region_defs.h>
++// @Lin: add
++#include <hal/nrf_gpiote.h>
++
+ 
+ #if defined(PSA_API_TEST_NS) && !defined(PSA_API_TEST_IPC)
+ #include <tfm_platform_api.h>
+@@ -37,6 +40,10 @@
+ #define SECURE_TIMER NRF_TIMER0
+ #define NON_SECURE_TIMER NRF_TIMER1
+ #endif
++// @Lin: add
++#define SECURE_GPIOTE NRF_GPIOTE0
++#define NON_SECURE_GPIOTE NRF_GPIOTE1
++
+ 
+ #define TIMER_RELOAD_VALUE (1*1000*1000)
+ #define TIMER_FREQ_HZ      (1000000)
+@@ -102,3 +109,59 @@ void tfm_plat_test_non_secure_timer_stop(void)
+ {
+     timer_stop(NON_SECURE_TIMER);
+ }
++
++// @Lin: add
++#ifndef GPIOTE_INST_IDX 
++#define GPIOTE_INST_IDX 0
++#endif
++// GPIO: input mode, PORT: 0, Pin: pin_number
++static void secure_gpio_init(uint32_t pin_number)
++{
++    nrf_gpio_pin_dir_t dir = NRF_GPIO_PIN_DIR_INPUT;
++    nrf_gpio_pin_input_t input = NRF_GPIO_PIN_INPUT_CONNECT;
++    nrf_gpio_pin_pull_t pull = NRF_GPIO_PIN_PULLUP;
++    nrf_gpio_reconfigure(pin_number, &dir, &input, &pull, NULL, NULL);
++    // nrf_gpio_pin_dir_t dir_tmp = nrf_gpio_pin_dir_get(pin_number);
++}
++// GPIOTE Attach to idx, idx: 0~7, 这个大概是编号，建议从7往前，0可能有其他应用绑定
++static void secure_gpiote_enable(NRF_GPIOTE_Type * GPIOTE, uint32_t idx)
++{
++    uint32_t mask = 0x80000000;
++    nrf_gpiote_int_enable(GPIOTE, mask);
++    nrf_gpiote_event_t event = nrf_gpiote_in_event_get(idx);
++    nrf_gpiote_event_clear(GPIOTE, event);
++    nrf_gpiote_event_enable(GPIOTE, idx);
++    uint32_t mask_1 = (1 << idx);
++    nrf_gpiote_int_enable(GPIOTE, mask_1);
++}
++static void secure_gpiote_disable(NRF_GPIOTE_Type * GPIOTE, uint32_t idx)
++{
++    // nrf_gpiote_event_t event = nrf_gpiote_in_event_get(idx);
++    nrf_gpiote_int_disable(GPIOTE, (1 << idx));
++    nrf_gpiote_event_disable(GPIOTE, idx);
++}
++static void secure_gpiote_init(NRF_GPIOTE_Type * GPIOTE, uint32_t pin_number, uint32_t idx)
++{
++    secure_gpio_init(pin_number);
++    nrf_gpiote_event_disable(GPIOTE, idx);
++    nrf_gpiote_polarity_t polarity = GPIOTE_CONFIG_POLARITY_LoToHi;
++    nrf_gpiote_event_configure(GPIOTE, idx, pin_number, polarity);
++    secure_gpiote_enable(GPIOTE, idx);
++}
++
++// 启动中断
++void tfm_plat_test_secure_gpiote_enable(uint32_t idx)
++{
++    secure_gpiote_enable(SECURE_GPIOTE, idx);
++}
++// GPIOTE disable, 取消中断
++void tfm_plat_test_secure_gpiote_disable(uint32_t idx)
++{
++    secure_gpiote_disable(SECURE_GPIOTE, idx);
++}
++// GPIOTE INIT 初始化并启动中断: 需要传入 pin_number: 0~31（例如P0.11，pin_number就是11, 这里目前没有实现对P1开头的端口，可自行实现）
++// idx: 事件编号, 0~7
++void tfm_plat_test_secure_gpiote_init(uint32_t pin_number, uint32_t idx)
++{
++    secure_gpiote_init(SECURE_GPIOTE, pin_number, idx);
++}
+\ No newline at end of file
+diff --git a/platform/ext/target/nordic_nrf/common/core/target_cfg.c b/platform/ext/target/nordic_nrf/common/core/target_cfg.c
+index d5f52b277..d2c99c8a3 100644
+--- a/platform/ext/target/nordic_nrf/common/core/target_cfg.c
++++ b/platform/ext/target/nordic_nrf/common/core/target_cfg.c
+@@ -36,7 +36,13 @@
+ #if !(defined(NRF91_SERIES) || defined(NRF53_SERIES))
+ #error "Invalid configuration"
+ #endif
+-
++// @Lin： add
++#if TFM_PERIPHERAL_GPIOTE0_SECURE
++struct platform_data_t tfm_peripheral_gpiote0 = {
++    NRF_GPIOTE0_S_BASE,
++    NRF_GPIOTE0_S_BASE, (sizeof(NRF_GPIOTE_Type) - 1),
++};
++#endif
+ 
+ #if TFM_PERIPHERAL_DCNF_SECURE
+ struct platform_data_t tfm_peripheral_dcnf = {
+diff --git a/platform/ext/target/nordic_nrf/common/nrf5340/tfm_interrupts.c b/platform/ext/target/nordic_nrf/common/nrf5340/tfm_interrupts.c
+index 61630d21c..54b0110df 100644
+--- a/platform/ext/target/nordic_nrf/common/nrf5340/tfm_interrupts.c
++++ b/platform/ext/target/nordic_nrf/common/nrf5340/tfm_interrupts.c
+@@ -18,6 +18,7 @@
+ #include "load/interrupt_defs.h"
+ #include "interrupt.h"
+ 
++
+ static enum tfm_hal_status_t irq_init(struct irq_t *irq, IRQn_Type irqn,
+                                       void * p_pt,
+                                       const struct irq_load_info_t *p_ildi)
+diff --git a/platform/ext/target/nordic_nrf/common/nrf5340/tfm_peripherals_config_nrf5340_application.h b/platform/ext/target/nordic_nrf/common/nrf5340/tfm_peripherals_config_nrf5340_application.h
+index 827a2ab3c..5277d03b6 100644
+--- a/platform/ext/target/nordic_nrf/common/nrf5340/tfm_peripherals_config_nrf5340_application.h
++++ b/platform/ext/target/nordic_nrf/common/nrf5340/tfm_peripherals_config_nrf5340_application.h
+@@ -115,8 +115,13 @@
+ #define TFM_PERIPHERAL_SAADC_SECURE 0
+ #endif
+ 
++// @Lin: add
++#ifndef TFM_PERIPHERAL_GPIOTE0_SECURE
++#define TFM_PERIPHERAL_GPIOTE0_SECURE 1
++#endif
++
+ #ifndef TFM_PERIPHERAL_TIMER0_SECURE
+-#define TFM_PERIPHERAL_TIMER0_SECURE 0
++#define TFM_PERIPHERAL_TIMER0_SECURE 1
+ #endif
+ 
+ #ifndef TFM_PERIPHERAL_TIMER1_SECURE
+diff --git a/platform/ext/target/nordic_nrf/common/nrf5340/tfm_peripherals_def.h b/platform/ext/target/nordic_nrf/common/nrf5340/tfm_peripherals_def.h
+index f3867e1ab..249e3b88b 100644
+--- a/platform/ext/target/nordic_nrf/common/nrf5340/tfm_peripherals_def.h
++++ b/platform/ext/target/nordic_nrf/common/nrf5340/tfm_peripherals_def.h
+@@ -144,6 +144,10 @@ extern struct platform_data_t tfm_peripheral_gpio0;
+ extern struct platform_data_t tfm_peripheral_gpio1;
+ extern struct platform_data_t tfm_peripheral_vmc;
+ 
++// @Lin: add 
++extern struct platform_data_t tfm_peripheral_gpiote0;
++#define TFM_PERIPHERAL_GPIOTE0      (&tfm_peripheral_gpiote0)
++
+ #define TFM_PERIPHERAL_DCNF         (&tfm_peripheral_dcnf)
+ #define TFM_PERIPHERAL_FPU          (&tfm_peripheral_fpu)
+ #define TFM_PERIPHERAL_OSCILLATORS  (&tfm_peripheral_oscillators)
+diff --git a/platform/include/tfm_plat_test.h b/platform/include/tfm_plat_test.h
+index 7e138f0af..8ad1e29e0 100644
+--- a/platform/include/tfm_plat_test.h
++++ b/platform/include/tfm_plat_test.h
+@@ -60,6 +60,8 @@ void tfm_plat_test_non_secure_timer_start(void);
+  * \brief Stops the non-Secure timer and clears the timer interrupt.
+  */
+ void tfm_plat_test_non_secure_timer_stop(void);
+-
+-
++// @Lin: add
++void tfm_plat_test_secure_gpiote_enable(uint32_t idx);
++void tfm_plat_test_secure_gpiote_disable(uint32_t idx);
++void tfm_plat_test_secure_gpiote_init(uint32_t pin_number, uint32_t idx);
+ #endif /* __TFM_PLAT_TEST_H__ */

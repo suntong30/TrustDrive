@@ -140,7 +140,10 @@ class JLinkProtocol(Thread):
         """
         # TODO: Hw/Sw breakpoint control
         self.log.info("Setting breakpoint at %#08x" % line)
-        ret = self.jlink.breakpoint_set(line)
+        if hardware:
+            ret = self.jlink.hardware_breakpoint_set(line, thumb=True)
+        else:
+            ret = self.jlink.breakpoint_set(line, thumb=True)
         self.log.info("Got BP ID %d" % ret)
         return ret
 
@@ -166,11 +169,20 @@ class JLinkProtocol(Thread):
         :returns:         True on success else False
         """
         if raw:
-            new_val = []
             if not len(val):
                 raise ValueError("val had zero length")
-            new_val = [ord(v) for v in val]
-            val = new_val
+            if isinstance(val, bytes):
+                val = list(val)
+            elif isinstance(val, bytearray):
+                val = list(bytes(val))
+            else:
+                new_val = []
+                for v in val:
+                    if isinstance(v, int):
+                        new_val.append(v)
+                    else:
+                        new_val.append(ord(v))
+                val = new_val
         if not isinstance(val, list):
             val = [val]
         try:

@@ -1,0 +1,7 @@
+ sample.
+[0:00:00.497]:26.7412 Cel
+  accel -0.681151 -0.292093 9.594763 m/s/s
+  gyro  -0.054758 0.004396 0.020251 rad/s
+FINISH polling sample: 0
+*** Booting Zephyr OS build v4.0.0-rc1 ***
+TD_DMA_END,case=0,phase=50

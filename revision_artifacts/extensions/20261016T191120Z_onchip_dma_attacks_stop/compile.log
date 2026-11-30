@@ -1,0 +1,795 @@
+[1/247] Preparing syscall dependency handling
+
+[2/247] Generating include/generated/zephyr/version.h
+-- Zephyr version: 4.0.0-rc1 (/home/user/zephyrproject/zephyr), build: v4.0.0-rc1
+[3/247] Generating misc/generated/syscalls_subdirs.trigger
+[4/247] Generating misc/generated/syscalls.json, misc/generated/struct_tags.json
+[5/247] Generating include/generated/zephyr/syscall_dispatch.c, include/generated/zephyr/syscall_list.h
+[6/247] Generating include/generated/zephyr/driver-validation.h
+[7/247] Generating include/generated/zephyr/kobj-types-enum.h, include/generated/zephyr/otype-to-str.h, include/generated/zephyr/otype-to-size.h
+[8/247] Generating ../../tfm/CMakeCache.txt
+-- Found Git: /usr/bin/git (found version "2.34.1")
+-- The C compiler identification is GNU 12.2.0
+-- The CXX compiler identification is GNU 12.2.0
+-- The ASM compiler identification is GNU
+-- Found assembler: /home/user/zephyrproject/zephyr-sdk-0.17.0/arm-zephyr-eabi/bin/arm-zephyr-eabi-gcc
+-- Found Python3: /home/user/zephyrproject/.venv/bin/python3 (found version "3.10.12") found components: Interpreter
+CMake Deprecation Warning at /home/user/zephyrproject/modules/crypto/mbedtls/CMakeLists.txt:21 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+
+CMake Warning (dev) at /usr/share/cmake-3.31/Modules/GNUInstallDirs.cmake:253 (message):
+  Unable to determine default CMAKE_INSTALL_LIBDIR directory because no
+  target architecture is known.  Please enable at least one language before
+  including GNUInstallDirs.
+Call Stack (most recent call first):
+  /home/user/zephyrproject/modules/crypto/mbedtls/CMakeLists.txt:52 (include)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Failed
+-- Check if compiler accepts -pthread
+-- Check if compiler accepts -pthread - no
+-- Looking for pthread_create in pthreads
+-- Looking for pthread_create in pthreads - not found
+-- Looking for pthread_create in pthread
+-- Looking for pthread_create in pthread - not found
+-- Could NOT find Threads (missing: Threads_FOUND) 
+-- Performing Test C_COMPILER_SUPPORTS_WFORMAT_SIGNEDNESS
+-- Performing Test C_COMPILER_SUPPORTS_WFORMAT_SIGNEDNESS - Failed
+-- Configuring done (1.4s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm
+[9/247] Creating directories for 'tfm'
+[10/247] No download step for 'tfm'
+[11/247] No update step for 'tfm'
+[12/247] No patch step for 'tfm'
+[13/247] No configure step for 'tfm'
+[13/247] Performing build step for 'tfm'
+[1/220] Building C object platform/target/nrf5340/nrf_common/CMakeFiles/tfm_s_scatter.dir/__/__/__/__/common/gcc/tfm_common_s.ld
+[2/220] Building C object secure_fw/partitions/crypto/mbedcrypto/3rdparty/everest/CMakeFiles/crypto_service_everest.dir/library/x25519.o
+[3/220] Building C object lib/fih/CMakeFiles/tfm_fih.dir/src/fih.o
+[4/220] Building C object secure_fw/partitions/crypto/mbedcrypto/3rdparty/everest/CMakeFiles/crypto_service_everest.dir/library/Hacl_Curve25519_joined.o
+[5/220] Building C object secure_fw/partitions/crypto/mbedcrypto/3rdparty/everest/CMakeFiles/crypto_service_everest.dir/library/everest.o
+[6/220] Linking C static library lib/fih/libtfm_fih.a
+[7/220] Linking C static library secure_fw/partitions/crypto/mbedcrypto/3rdparty/everest/libcrypto_service_everest.a
+[8/220] Building C object secure_fw/partitions/crypto/mbedcrypto/3rdparty/p256-m/CMakeFiles/crypto_service_p256m.dir/p256-m_driver_entrypoints.o
+[9/220] Building C object secure_fw/partitions/crypto/mbedcrypto/3rdparty/p256-m/CMakeFiles/crypto_service_p256m.dir/p256-m/p256-m.o
+[10/220] Linking C static library secure_fw/partitions/crypto/mbedcrypto/3rdparty/p256-m/libcrypto_service_p256m.a
+[11/220] Generating ../generated
+[12/220] Building C object secure_fw/CMakeFiles/tfm_s.dir/partitions/ns_agent_tz/load_info_ns_agent_tz.o
+[13/220] Building C object secure_fw/CMakeFiles/tfm_s.dir/__/platform/ext/target/nordic_nrf/common/core/startup.o
+[14/220] Building C object secure_fw/CMakeFiles/tfm_s.dir/__/platform/ext/target/nordic_nrf/common/core/startup_nrf5340.o
+[15/220] Building C object secure_fw/CMakeFiles/tfm_s.dir/__/platform/ext/common/faults.o
+[16/220] Building C object secure_fw/CMakeFiles/tfm_s.dir/__/platform/ext/common/syscalls_stub.o
+[17/220] Building C object secure_fw/CMakeFiles/tfm_s.dir/__/dummy_partition/auto_generated/load_info_tfm_dummy_partition.o
+[18/220] Building C object secure_fw/spm/CMakeFiles/tfm_spm.dir/core/utilities.o
+[19/220] Building C object secure_fw/spm/CMakeFiles/tfm_spm.dir/core/tfm_boot_data.o
+[20/220] Building C object secure_fw/CMakeFiles/tfm_s.dir/__/generated/secure_fw/partitions/crypto/auto_generated/load_info_tfm_crypto.o
+[21/220] Building C object secure_fw/CMakeFiles/tfm_s.dir/partitions/ns_agent_tz/psa_api_veneers_v80m.o
+[22/220] Building C object secure_fw/spm/CMakeFiles/tfm_spm.dir/core/psa_version_api.o
+[23/220] Building C object secure_fw/spm/CMakeFiles/tfm_spm.dir/core/arch/tfm_arch.o
+[24/220] Building C object secure_fw/CMakeFiles/tfm_s.dir/__/generated/secure_fw/partitions/internal_trusted_storage/auto_generated/load_info_tfm_internal_trusted_storage.o
+[25/220] Building C object secure_fw/spm/CMakeFiles/tfm_spm.dir/core/rom_loader.o
+[26/220] Building C object secure_fw/spm/CMakeFiles/tfm_spm.dir/core/psa_call_api.o
+[27/220] Building C object secure_fw/spm/CMakeFiles/tfm_spm.dir/core/psa_read_write_skip_api.o
+[28/220] Building C object secure_fw/spm/CMakeFiles/tfm_spm.dir/core/psa_api.o
+[29/220] Building C object secure_fw/spm/CMakeFiles/tfm_spm.dir/core/psa_connection_api.o
+[30/220] Building C object secure_fw/spm/CMakeFiles/tfm_spm.dir/core/main.o
+[31/220] Building C object secure_fw/spm/CMakeFiles/tfm_spm.dir/core/backend_ipc.o
+[32/220] Building C object secure_fw/spm/CMakeFiles/tfm_spm.dir/core/tfm_svcalls.o
+[33/220] Building C object secure_fw/spm/CMakeFiles/tfm_spm.dir/core/spm_ipc.o
+[34/220] Building C object secure_fw/spm/CMakeFiles/tfm_spm.dir/__/partitions/ns_agent_tz/ns_agent_tz_v80m.o
+[35/220] Building C object secure_fw/spm/CMakeFiles/tfm_spm.dir/ns_client_ext/tfm_spm_ns_ctx.o
+[36/220] Building C object secure_fw/spm/CMakeFiles/tfm_spm.dir/__/__/platform/ext/common/tfm_hal_nvic.o
+[37/220] Building C object secure_fw/spm/CMakeFiles/tfm_spm.dir/core/tfm_pools.o
+[38/220] Building C object secure_fw/spm/CMakeFiles/tfm_spm.dir/core/thread.o
+[39/220] Building C object secure_fw/spm/CMakeFiles/tfm_spm.dir/core/spm_connection_pool.o
+[40/220] Building C object secure_fw/spm/CMakeFiles/tfm_spm.dir/home/user/zephyrproject/zephyr/modules/trusted-firmware-m/nordic/src/tfm_hal_platform.o
+[41/220] Building C object secure_fw/spm/CMakeFiles/tfm_spm.dir/__/__/platform/ext/common/syscalls_stub.o
+[42/220] Building C object secure_fw/spm/CMakeFiles/tfm_spm.dir/core/arch/tfm_arch_v8m_main.o
+[43/220] Building C object secure_fw/spm/CMakeFiles/tfm_spm.dir/__/__/platform/ext/target/nordic_nrf/common/core/tfm_hal_platform_common.o
+[44/220] Building C object secure_fw/spm/CMakeFiles/tfm_spm.dir/__/__/platform/ext/target/nordic_nrf/common/core/faults.o
+[45/220] Building C object secure_fw/spm/CMakeFiles/tfm_spm.dir/__/__/dummy_partition/auto_generated/load_info_tfm_dummy_partition.o
+[46/220] Building C object secure_fw/partitions/lib/runtime/CMakeFiles/tfm_sprt.dir/__/__/__/__/platform/ext/common/syscalls_stub.o
+[47/220] Building C object secure_fw/partitions/lib/runtime/CMakeFiles/tfm_sprt.dir/crt_memcmp.o
+[48/220] Building C object secure_fw/spm/CMakeFiles/tfm_spm.dir/__/__/generated/secure_fw/partitions/crypto/auto_generated/load_info_tfm_crypto.o
+[49/220] Building C object secure_fw/partitions/lib/runtime/CMakeFiles/tfm_sprt.dir/sprt_partition_metadata_indicator.o
+[50/220] Building C object secure_fw/spm/CMakeFiles/tfm_spm.dir/__/__/generated/secure_fw/partitions/internal_trusted_storage/auto_generated/load_info_tfm_internal_trusted_storage.o
+[51/220] Building C object secure_fw/spm/CMakeFiles/tfm_spm.dir/__/partitions/ns_agent_tz/load_info_ns_agent_tz.o
+[52/220] Building C object secure_fw/partitions/lib/runtime/CMakeFiles/tfm_sprt.dir/crt_strnlen.o
+[53/220] Building C object secure_fw/partitions/lib/runtime/CMakeFiles/tfm_sprt.dir/__/__/__/shared/crt_memcpy.o
+[54/220] Building C object secure_fw/partitions/lib/runtime/CMakeFiles/tfm_sprt.dir/__/__/__/shared/crt_memset.o
+[55/220] Building C object secure_fw/spm/CMakeFiles/tfm_spm.dir/__/__/platform/ext/target/nordic_nrf/common/core/tfm_hal_isolation.o
+[56/220] Building C object secure_fw/partitions/lib/runtime/CMakeFiles/tfm_sprt.dir/service_api.o
+[57/220] Building C object secure_fw/partitions/lib/runtime/CMakeFiles/tfm_sprt.dir/crt_memmove.o
+[58/220] Building C object secure_fw/partitions/lib/runtime/CMakeFiles/tfm_sprt.dir/__/__/__/__/interface/src/tfm_its_api.o
+[59/220] Building C object secure_fw/partitions/lib/runtime/CMakeFiles/tfm_sprt.dir/sfn_common_thread.o
+[60/220] Building C object secure_fw/partitions/lib/runtime/CMakeFiles/tfm_sp_log.dir/__/__/__/__/platform/ext/common/tfm_hal_sp_logdev_periph.o
+[61/220] Building C object secure_fw/partitions/lib/runtime/CMakeFiles/tfm_sprt.dir/__/__/__/__/interface/src/tfm_psa_call.o
+[62/220] Building C object secure_fw/partitions/lib/runtime/CMakeFiles/tfm_sprt.dir/psa_api_ipc.o
+[63/220] Building C object secure_fw/partitions/lib/runtime/CMakeFiles/tfm_sprt.dir/__/__/__/spm/core/psa_interface_thread_fn_call.o
+[64/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/psa_crypto_rsa.o
+[65/220] Building C object secure_fw/partitions/lib/runtime/CMakeFiles/tfm_sp_log.dir/tfm_sp_log_raw.o
+[66/220] Building C object secure_fw/partitions/crypto/CMakeFiles/tfm_psa_rot_partition_crypto.dir/crypto_hash.o
+[67/220] Building C object secure_fw/partitions/crypto/CMakeFiles/tfm_psa_rot_partition_crypto.dir/crypto_mac.o
+[68/220] Building C object secure_fw/partitions/crypto/CMakeFiles/tfm_psa_rot_partition_crypto.dir/crypto_init.o
+[69/220] Building C object secure_fw/partitions/crypto/CMakeFiles/tfm_psa_rot_partition_crypto.dir/crypto_cipher.o
+[70/220] Building C object secure_fw/partitions/crypto/CMakeFiles/tfm_psa_rot_partition_crypto.dir/crypto_aead.o
+[71/220] Building C object secure_fw/partitions/crypto/CMakeFiles/tfm_psa_rot_partition_crypto.dir/crypto_alloc.o
+[72/220] Building C object secure_fw/partitions/crypto/CMakeFiles/tfm_psa_rot_partition_crypto.dir/crypto_key_derivation.o
+[73/220] Building C object secure_fw/partitions/crypto/CMakeFiles/tfm_psa_rot_partition_crypto.dir/crypto_asymmetric.o
+[74/220] Building C object secure_fw/partitions/crypto/CMakeFiles/tfm_psa_rot_partition_crypto.dir/crypto_library.o
+[75/220] Building C object secure_fw/spm/CMakeFiles/tfm_spm.dir/__/__/platform/ext/target/nordic_nrf/common/core/target_cfg.o
+[76/220] Building C object secure_fw/partitions/crypto/CMakeFiles/tfm_psa_rot_partition_crypto.dir/crypto_key_management.o
+[77/220] Building C object secure_fw/partitions/crypto/CMakeFiles/tfm_psa_rot_partition_crypto.dir/__/__/__/generated/secure_fw/partitions/crypto/auto_generated/intermedia_tfm_crypto.o
+[78/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/aesce.o
+[79/220] Building C object secure_fw/partitions/crypto/CMakeFiles/tfm_psa_rot_partition_crypto.dir/psa_driver_api/tfm_builtin_key_loader.o
+[80/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/aria.o
+[81/220] Building C object secure_fw/partitions/crypto/CMakeFiles/tfm_psa_rot_partition_crypto.dir/crypto_rng.o
+[82/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/bignum_mod.o
+[83/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/base64.o
+[84/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/aesni.o
+[85/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/block_cipher.o
+[86/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/asn1parse.o
+[87/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/bignum_mod_raw.o
+[88/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/asn1write.o
+[89/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/camellia.o
+[90/220] Building C object secure_fw/partitions/lib/runtime/CMakeFiles/tfm_sprt.dir/__/__/__/__/interface/src/tfm_crypto_api.o
+[91/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/constant_time.o
+[92/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/chachapoly.o
+[93/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/chacha20.o
+[94/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/des.o
+[95/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/bignum_core.o
+[96/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/dhm.o
+[97/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/ctr_drbg.o
+[98/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/aes.o
+[99/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/cipher_wrap.o
+[100/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/ecjpake.o
+[101/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/ecp_curves_new.o
+[102/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/ccm.o
+[103/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/ecdsa.o
+[104/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/entropy.o
+[105/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/ecdh.o
+[106/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/cmac.o
+[107/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/error.o
+[108/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/entropy_poll.o
+[109/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/hkdf.o
+[110/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/lmots.o
+[111/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/nist_kw.o
+[112/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/cipher.o
+[113/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/lms.o
+[114/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/hmac_drbg.o
+[115/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/padlock.o
+[116/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/md5.o
+[117/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/pem.o
+[118/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/bignum.o
+[119/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/ecp_curves.o
+[120/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/pk_wrap.o
+[121/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/pkcs12.o
+[122/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/pk.o
+[123/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/md.o
+[124/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/gcm.o
+[125/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/memory_buffer_alloc.o
+[126/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/pkparse.o
+[127/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/pk_ecc.o
+[128/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/pkcs5.o
+[129/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/pkwrite.o
+[130/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/oid.o
+[131/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/platform_util.o
+[132/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/poly1305.o
+[133/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/platform.o
+[134/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/psa_crypto_driver_wrappers_no_static.o
+[135/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/psa_crypto_aead.o
+[136/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/psa_crypto_client.o
+[137/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/psa_crypto_ffdh.o
+[138/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/ecp.o
+[139/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/psa_crypto_pake.o
+[140/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/psa_its_file.o
+[141/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/psa_crypto_se.o
+[142/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/psa_crypto_hash.o
+[143/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/psa_crypto_cipher.o
+[144/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/psa_crypto_mac.o
+[145/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/psa_crypto_ecp.o
+[146/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/ripemd160.o
+[147/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/threading.o
+[148/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/sha1.o
+[149/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/rsa_alt_helpers.o
+[150/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/psa_util.o
+[151/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/timing.o
+[152/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/sha3.o
+[153/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/version_features.o
+[154/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/psa_crypto_storage.o
+[155/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/psa_crypto_slot_management.o
+[156/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/home/user/zephyrproject/modules/tee/tf-m/trusted-firmware-m/secure_fw/partitions/crypto/tfm_mbedcrypto_alt.o
+[157/220] Building C object secure_fw/partitions/internal_trusted_storage/CMakeFiles/tfm_psa_rot_partition_its.dir/tfm_its_req_mngr.o
+[158/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/version.o
+[159/220] Building C object secure_fw/partitions/internal_trusted_storage/CMakeFiles/tfm_psa_rot_partition_its.dir/tfm_internal_trusted_storage.o
+[160/220] Building C object secure_fw/partitions/internal_trusted_storage/CMakeFiles/tfm_psa_rot_partition_its.dir/its_utils.o
+[161/220] Building C object secure_fw/partitions/internal_trusted_storage/CMakeFiles/tfm_psa_rot_partition_its.dir/flash/its_flash.o
+[162/220] Building C object secure_fw/partitions/internal_trusted_storage/CMakeFiles/tfm_psa_rot_partition_its.dir/flash/its_flash_nand.o
+[163/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/sha256.o
+[164/220] Building C object secure_fw/partitions/internal_trusted_storage/CMakeFiles/tfm_psa_rot_partition_its.dir/flash_fs/its_flash_fs_dblock.o
+[165/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/sha512.o
+[166/220] Building C object secure_fw/partitions/internal_trusted_storage/CMakeFiles/tfm_psa_rot_partition_its.dir/flash/its_flash_ram.o
+[167/220] Building C object secure_fw/partitions/internal_trusted_storage/CMakeFiles/tfm_psa_rot_partition_its.dir/__/__/__/generated/secure_fw/partitions/internal_trusted_storage/auto_generated/intermedia_tfm_internal_trusted_storage.o
+[168/220] Building C object secure_fw/partitions/internal_trusted_storage/CMakeFiles/tfm_psa_rot_partition_its.dir/flash/its_flash_nor.o
+[169/220] Building C object secure_fw/partitions/internal_trusted_storage/CMakeFiles/tfm_psa_rot_partition_its.dir/flash_fs/its_flash_fs.o
+[170/220] Building C object secure_fw/partitions/internal_trusted_storage/CMakeFiles/tfm_psa_rot_partition_its.dir/__/__/__/platform/ext/common/syscalls_stub.o
+[171/220] Building C object secure_fw/partitions/partitions/partition_1/CMakeFiles/tfm_app_rot_partition_dp.dir/home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/source/subject/replayer_template/replayer_common.o
+[172/220] Building C object secure_fw/partitions/partitions/partition_1/CMakeFiles/tfm_app_rot_partition_dp.dir/home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/source/subject/mpu6050.o
+[173/220] Building C object secure_fw/partitions/partitions/partition_1/CMakeFiles/tfm_app_rot_partition_dp.dir/home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/source/subject/replayer_template/replayer_i2c_riot.o
+[174/220] Building C object secure_fw/partitions/partitions/partition_1/CMakeFiles/tfm_app_rot_partition_dp.dir/home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/source/subject/replayer_template/replayer_gpio.o
+/home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/source/subject/replayer_template/replayer_gpio.c: In function 'replayer_pin_read':
+/home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/source/subject/replayer_template/replayer_gpio.c:67:84: warning: passing argument 4 of 'replayer_read32' from incompatible pointer type [-Wincompatible-pointer-types]
+   67 |     replayer_read32(REPLAYER_GPIO_BASE_ADDR, REPLAYER_GPIO_IN, REPLAYER_GPIO_NAME, &value);
+      |                                                                                    ^~~~~~
+      |                                                                                    |
+      |                                                                                    int *
+In file included from /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/source/subject/replayer_template/replayer_gpio.c:2:
+/home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/source/subject/replayer_template/replayer_common.h:9:79: note: expected 'uint32_t *' {aka 'long unsigned int *'} but argument is of type 'int *'
+    9 | int replayer_read32(uint32_t base_addr, uint32_t addr, char name[], uint32_t *value);
+      |                                                                     ~~~~~~~~~~^~~~~
+[175/220] Building C object secure_fw/partitions/partitions/partition_1/CMakeFiles/tfm_app_rot_partition_dp.dir/home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/source/subject/replayer_template/replayer_gpio_riot.o
+[176/220] Building C object secure_fw/partitions/partitions/partition_1/CMakeFiles/tfm_app_rot_partition_dp.dir/home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/source/subject/replayer_template/replayer_rtc_riot.o
+[177/220] Building C object secure_fw/partitions/partitions/partition_1/CMakeFiles/tfm_app_rot_partition_dp.dir/__/__/__/__/dummy_partition/auto_generated/intermedia_tfm_dummy_partition.o
+[178/220] Building C object secure_fw/partitions/partitions/partition_1/CMakeFiles/tfm_app_rot_partition_dp.dir/home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/source/subject/replayer_template/replayer_rtc.o
+/home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/source/subject/replayer_template/replayer_rtc.c: In function 'replayer_rtc_now':
+/home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/source/subject/replayer_template/replayer_rtc.c:133:14: warning: unused variable 'value' [-Wunused-variable]
+  133 |     uint32_t value;
+      |              ^~~~~
+[179/220] Building C object secure_fw/partitions/partitions/partition_1/CMakeFiles/tfm_app_rot_partition_dp.dir/test_canary.o
+[180/220] Building C object secure_fw/partitions/internal_trusted_storage/CMakeFiles/tfm_psa_rot_partition_its.dir/flash_fs/its_flash_fs_mblock.o
+[181/220] Building C object secure_fw/partitions/partitions/partition_1/CMakeFiles/tfm_app_rot_partition_dp.dir/home/user/zephyrproject/modules/tee/tf-m/trusted-firmware-m/platform/ext/common/syscalls_stub.o
+[182/220] Building C object secure_fw/partitions/partitions/partition_1/CMakeFiles/tfm_app_rot_partition_dp.dir/home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/source/subject/dummy_partition.o
+[183/220] Building C object platform/CMakeFiles/platform_s.dir/ext/target/nordic_nrf/common/core/native_drivers/mpu_armv8m_drv.o
+[184/220] Building C object platform/CMakeFiles/platform_s.dir/ext/target/nordic_nrf/common/core/nrfx_glue.o
+[185/220] Building C object secure_fw/partitions/partitions/partition_1/CMakeFiles/tfm_app_rot_partition_dp.dir/home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/source/subject/replayer_template/replayer_i2c.o
+[186/220] Building C object platform/CMakeFiles/platform_s.dir/ext/target/nordic_nrf/common/core/cmsis_drivers/Driver_Flash.o
+[187/220] Building C object platform/CMakeFiles/platform_s.dir/ext/common/tfm_hal_its.o
+[188/220] Building C object platform/CMakeFiles/platform_s.dir/home/user/zephyrproject/modules/hal/nordic/nrfx/drivers/src/nrfx_nvmc.o
+[189/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/rsa.o
+[190/220] Building C object platform/CMakeFiles/platform_s.dir/ext/common/template/crypto_nv_seed.o
+[191/220] Building C object platform/CMakeFiles/platform_s.dir/ext/target/nordic_nrf/common/core/nrf_exception_info.o
+[192/220] Building C object platform/CMakeFiles/platform_s.dir/home/user/zephyrproject/modules/hal/nordic/nrfx/mdk/system_nrf5340_application.o
+[193/220] Building C object platform/CMakeFiles/platform_s.dir/ext/common/template/tfm_rotpk.o
+[194/220] Building C object platform/CMakeFiles/platform_s.dir/ext/common/uart_stdout.o
+[195/220] Building C object platform/CMakeFiles/platform_s.dir/ext/common/tfm_hal_reset_halt.o
+[196/220] Building C object platform/CMakeFiles/platform_s.dir/ext/common/exception_info.o
+[197/220] Building C object platform/CMakeFiles/platform_s.dir/ext/common/template/nv_counters.o
+[198/220] Building C object platform/CMakeFiles/platform_s.dir/ext/common/template/attest_hal.o
+[199/220] Building C object platform/CMakeFiles/platform_s.dir/ext/common/template/otp_flash.o
+[200/220] Building C object platform/CMakeFiles/platform_s.dir/ext/common/syscalls_stub.o
+[201/220] Building C object platform/CMakeFiles/platform_s.dir/ext/target/nordic_nrf/common/core/native_drivers/spu.o
+[202/220] Building C object platform/CMakeFiles/platform_s.dir/ext/common/tfm_fatal_error.o
+[203/220] Building C object platform/CMakeFiles/platform_crypto_keys.dir/ext/common/template/crypto_keys.o
+[204/220] Linking C static library platform/libplatform_crypto_keys.a
+[205/220] Building C object platform/CMakeFiles/platform_s.dir/ext/common/provisioning.o
+[206/220] Building C object platform/CMakeFiles/platform_s.dir/ext/common/template/flash_otp_nv_counters_backend.o
+[207/220] Linking C static library platform/libplatform_s.a
+[208/220] Linking C static library secure_fw/partitions/partitions/partition_1/libtfm_app_rot_partition_dp.a
+[209/220] Linking C static library secure_fw/partitions/internal_trusted_storage/libtfm_psa_rot_partition_its.a
+[210/220] Building C object secure_fw/partitions/crypto/mbedcrypto/library/CMakeFiles/crypto_service_mbedcrypto.dir/psa_crypto.o
+[211/220] Linking C static library secure_fw/partitions/crypto/mbedcrypto/library/libmbedcrypto.a
+[212/220] Linking C static library secure_fw/partitions/crypto/libtfm_psa_rot_partition_crypto.a
+[213/220] Linking C static library secure_fw/partitions/lib/runtime/libtfm_sp_log.a
+[214/220] Linking C static library secure_fw/partitions/lib/runtime/libtfm_sprt.a
+[215/220] Linking C static library secure_fw/spm/libtfm_spm.a
+[216/220] Linking C executable bin/tfm_s.axf
+Memory region         Used Size  Region Size  %age Used
+           FLASH:      113924 B       256 KB     43.46%
+             RAM:       47028 B       256 KB     17.94%
+[217/220] Generating ../bin/tfm_s.bin
+[218/220] Generating ../bin/tfm_s.elf
+[219/220] Generating ../bin/tfm_s.hex
+[220/220] Linking C static library secure_fw/libtfm_s_veneers.a
+[15/247] Performing install step for 'tfm'
+-- Install configuration: "MinSizeRel"
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/common/core/config_nordic_nrf_spe.cmake
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/ext/driver/Driver_Common.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/ext/driver/Driver_Flash.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/ext/driver/Driver_USART.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/common/core/startup.c
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/common/core/startup_nrf5340.c
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/common/core/nrfx_glue.c
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/common/core/pal_plat_test.c
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/common/core/pal_plat_test.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/common/core/startup.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/common/core/target_cfg.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/common/core/nrfx_config.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/common/core/CMakeLists.txt
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/common/core/config.cmake
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/common/core/native_drivers
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/common/core/native_drivers/spu.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/common/core/native_drivers/mpu_armv8m_drv.c
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/common/core/native_drivers/mpu_armv8m_drv.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/common/core/native_drivers/spu.c
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/common/core/cmsis_drivers
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/common/core/cmsis_drivers/Driver_Flash.c
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/common/core/cmsis_drivers/Driver_USART.c
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/common/core/common
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/common/core/common/tfm_hal_platform_common.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/common/core/common/nrfx_glue.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/common/core/common/nrfx_log.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/common/core/common/nrf-pinctrl.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/common/core/common/cmsis.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/common/core/nrfx
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/common/core/nrfx/nrfx.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/common/core/services
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/common/core/services/include
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/common/core/services/include/tfm_platform_hal_ioctl.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/common/core/services/include/tfm_ioctl_core_api.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/common/core/services/src
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/common/core/services/src/tfm_ioctl_core_ns_api.c
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/common/core/services/src/tfm_ioctl_core_s_api.c
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/common/core/services/src/tfm_platform_hal_ioctl.c
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/common/core/tests
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/common/core/tests/tfm_tests_config.cmake
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/linker_scripts/tfm_common_ns.ld
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/common/nrf5340/nrfx_config_nrf5340_application.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/common/nrf5340/CMakeLists.txt
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/common/nrf5340/config.cmake
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/common/nrf5340/cpuarch.cmake
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/common/nrf5340/tests
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/common/nrf5340/tests/psa_arch_tests_config.cmake
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/common/nrf5340/partition
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/common/nrf5340/partition/flash_layout.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/common/nrf5340/partition/region_defs.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/CMakeLists.txt
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/cpuarch.cmake
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/config.cmake
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/tests
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/tests/tfm_tests_config.cmake
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/tests/psa_arch_tests_config.cmake
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/bin
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/bin/tfm_s.hex
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/bin/tfm_s.elf
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/bin/tfm_s.axf
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/bin/tfm_s.map
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/bin/tfm_s.bin
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/lib/s_veneers.o
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/psa/client.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/psa/error.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/psa_manifest/sid.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/config_impl.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/tfm_veneers.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/tfm_ns_interface.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/tfm_ns_client_ext.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/config_tfm.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/config_base.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/tfm_psa_call_pack.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/psa/framework_feature.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/psa/internal_trusted_storage.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/psa/storage_common.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/tfm_its_defs.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/psa/README.rst
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/psa/build_info.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/psa/crypto.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/psa/crypto_adjust_auto_enabled.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/psa/crypto_adjust_config_key_pair_types.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/psa/crypto_adjust_config_synonyms.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/psa/crypto_builtin_composites.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/psa/crypto_builtin_key_derivation.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/psa/crypto_builtin_primitives.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/psa/crypto_compat.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/psa/crypto_driver_common.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/psa/crypto_driver_contexts_composites.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/psa/crypto_driver_contexts_key_derivation.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/psa/crypto_driver_contexts_primitives.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/psa/crypto_extra.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/psa/crypto_legacy.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/psa/crypto_platform.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/psa/crypto_se_driver.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/psa/crypto_sizes.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/psa/crypto_struct.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/psa/crypto_types.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/psa/crypto_values.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/tfm_crypto_defs.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/sha256.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/hkdf.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/platform.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/config_adjust_psa_from_legacy.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/check_config.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/x509_crl.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/chachapoly.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/ssl_cookie.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/camellia.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/pkcs5.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/ssl.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/config_adjust_ssl.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/debug.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/pkcs7.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/pk.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/sha3.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/error.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/chacha20.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/oid.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/ctr_drbg.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/ecp.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/poly1305.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/sha1.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/gcm.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/constant_time.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/platform_time.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/base64.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/pem.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/x509.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/ecdsa.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/config_psa.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/config_adjust_psa_superset_legacy.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/des.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/rsa.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/nist_kw.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/config_adjust_x509.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/asn1write.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/bignum.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/dhm.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/ripemd160.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/hmac_drbg.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/timing.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/threading.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/ecjpake.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/aes.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/ecdh.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/cmac.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/config_adjust_legacy_crypto.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/md5.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/version.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/compat-2.x.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/ssl_ciphersuites.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/md.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/asn1.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/ssl_ticket.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/x509_crt.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/build_info.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/ccm.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/private_access.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/platform_util.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/psa_util.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/memory_buffer_alloc.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/lms.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/sha512.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/x509_csr.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/ssl_cache.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/block_cipher.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/aria.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/entropy.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/pkcs12.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/README.rst
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/config_adjust_legacy_from_psa.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/net_sockets.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/mbedtls/cipher.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/crypto_keys
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/crypto_keys/tfm_builtin_key_ids.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/src/tfm_tz_psa_ns_api.c
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/os_wrapper
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/os_wrapper/common.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/include/os_wrapper/mutex.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/src/os_wrapper
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/src/os_wrapper/tfm_ns_interface_rtos.c
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/src/os_wrapper/tfm_ns_interface_bare_metal.c
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/src/tfm_its_api.c
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/interface/src/tfm_crypto_api.c
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/config/cp_check.cmake
+----- Installing platform NS -----
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/ext/cmsis/Include
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/ext/cmsis/Include/core_starmc1.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/ext/cmsis/Include/cmsis_compiler.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/ext/cmsis/Include/core_cm7.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/ext/cmsis/Include/cmsis_version.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/ext/cmsis/Include/m-profile
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/ext/cmsis/Include/m-profile/armv7m_cachel1.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/ext/cmsis/Include/m-profile/cmsis_armclang_m.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/ext/cmsis/Include/m-profile/cmsis_iccarm_m.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/ext/cmsis/Include/m-profile/cmsis_gcc_m.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/ext/cmsis/Include/m-profile/cmsis_clang_m.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/ext/cmsis/Include/m-profile/cmsis_tiarmclang_m.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/ext/cmsis/Include/m-profile/armv8m_mpu.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/ext/cmsis/Include/m-profile/armv81m_pac.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/ext/cmsis/Include/m-profile/armv7m_mpu.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/ext/cmsis/Include/m-profile/armv8m_pmu.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/ext/cmsis/Include/core_sc000.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/ext/cmsis/Include/core_cm23.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/ext/cmsis/Include/core_cm85.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/ext/cmsis/Include/core_sc300.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/ext/cmsis/Include/tz_context.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/ext/cmsis/Include/core_cm0plus.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/ext/cmsis/Include/core_cm33.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/ext/cmsis/Include/core_cm1.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/ext/cmsis/Include/core_ca.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/ext/cmsis/Include/core_cm35p.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/ext/cmsis/Include/core_cm55.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/ext/cmsis/Include/core_cm4.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/ext/cmsis/Include/a-profile
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/ext/cmsis/Include/a-profile/cmsis_iccarm_a.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/ext/cmsis/Include/a-profile/irq_ctrl.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/ext/cmsis/Include/a-profile/cmsis_gcc_a.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/ext/cmsis/Include/a-profile/cmsis_armclang_a.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/ext/cmsis/Include/a-profile/cmsis_clang_a.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/ext/cmsis/Include/a-profile/cmsis_cp15.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/ext/cmsis/Include/core_cm52.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/ext/cmsis/Include/core_cm0.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/ext/cmsis/Include/core_cm3.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/ext/common/uart_stdout.c
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/ext/common/uart_stdout.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/include
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/include/tfm_hal_its.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/include/cmsis_override.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/include/tfm_plat_test.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/include/tfm_plat_crypto_keys.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/include/tfm_hal_mailbox.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/include/tfm_attest_hal.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/include/tfm_platform_system.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/include/tfm_plat_crypto_nv_seed.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/include/tfm_hal_interrupt.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/include/tfm_plat_provisioning.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/include/boot_hal.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/include/tfm_plat_boot_seed.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/include/tfm_hal_multi_core.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/include/exception_info.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/include/region.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/include/tfm_plat_otp.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/include/mbedtls_entropy_nv_seed_config.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/include/tfm_plat_defs.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/include/tfm_plat_ns.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/include/tfm_plat_rotpk.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/include/tfm_hal_isolation.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/include/tfm_hal_defs.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/include/tfm_hal_ps.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/include/tfm_plat_config.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/include/tfm_plat_device_id.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/include/tfm_plat_nv_counters.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/include/tfm_hal_platform.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/include/fatal_error.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/include/tfm_hal_device_header.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/include/tfm_hal_its_encryption.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/CMakeLists.txt
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/cmake/toolchain_ns_GNUARM.cmake
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/cmake/toolchain_ns_ARMCLANG.cmake
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/cmake/toolchain_ns_IARARM.cmake
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/platform/include/fih.h
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/cmake/spe_export.cmake
+-- Installing: /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/tfm/api_ns/cmake/set_extensions.cmake
+[16/247] Completed 'tfm'
+[17/247] Building C object zephyr/CMakeFiles/offsets.dir/arch/arm/core/offsets/offsets.c.obj
+[18/247] Generating include/generated/zephyr/offsets.h
+[19/247] Building C object zephyr/CMakeFiles/zephyr.dir/lib/os/printk.c.obj
+[20/247] Building C object CMakeFiles/app.dir/src/main.c.obj
+[21/247] Linking C static library app/libapp.a
+[22/247] Building C object zephyr/CMakeFiles/zephyr.dir/lib/heap/heap.c.obj
+[23/247] Building C object zephyr/CMakeFiles/zephyr.dir/lib/os/cbprintf_packaged.c.obj
+[24/247] Building C object zephyr/CMakeFiles/zephyr.dir/lib/os/sem.c.obj
+[25/247] Building C object zephyr/CMakeFiles/zephyr.dir/lib/os/thread_entry.c.obj
+[26/247] Building C object zephyr/CMakeFiles/zephyr.dir/lib/utils/dec.c.obj
+[27/247] Building C object zephyr/CMakeFiles/zephyr.dir/lib/os/assert.c.obj
+[28/247] Building C object zephyr/CMakeFiles/zephyr.dir/lib/utils/hex.c.obj
+[29/247] Building C object zephyr/CMakeFiles/zephyr.dir/lib/os/cbprintf_complete.c.obj
+[30/247] Building C object zephyr/CMakeFiles/zephyr.dir/lib/utils/timeutil.c.obj
+[31/247] Building C object zephyr/CMakeFiles/zephyr.dir/lib/utils/notify.c.obj
+[32/247] Building C object zephyr/CMakeFiles/zephyr.dir/lib/utils/rb.c.obj
+[33/247] Building C object zephyr/CMakeFiles/zephyr.dir/misc/generated/configs.c.obj
+[34/247] Building C object zephyr/CMakeFiles/zephyr.dir/lib/utils/bitarray.c.obj
+[35/247] Building C object zephyr/CMakeFiles/zephyr.dir/lib/utils/onoff.c.obj
+[36/247] Building C object zephyr/CMakeFiles/zephyr.dir/subsys/tracing/tracing_none.c.obj
+[37/247] Generating linker_zephyr_pre0.cmd
+[38/247] Building C object zephyr/CMakeFiles/zephyr_pre0.dir/misc/empty_file.c.obj
+[39/247] Building C object zephyr/arch/common/CMakeFiles/isr_tables.dir/isr_tables.c.obj
+[40/247] Building C object zephyr/arch/common/CMakeFiles/arch__common.dir/sw_isr_common.c.obj
+[41/247] Building C object zephyr/CMakeFiles/zephyr.dir/subsys/mem_mgmt/mem_attr.c.obj
+[42/247] Linking C static library zephyr/arch/common/libisr_tables.a
+[43/247] Linking C static library zephyr/arch/common/libarch__common.a
+[44/247] Linking C static library zephyr/libzephyr.a
+[45/247] Building ASM object zephyr/arch/arch/arm/core/CMakeFiles/arch__arm__core.dir/nmi_on_reset.S.obj
+[46/247] Building C object zephyr/arch/arch/arm/core/CMakeFiles/arch__arm__core.dir/fatal.c.obj
+[47/247] Building C object zephyr/arch/arch/arm/core/CMakeFiles/arch__arm__core.dir/nmi.c.obj
+[48/247] Building ASM object zephyr/arch/arch/arm/core/cortex_m/CMakeFiles/arch__arm__core__cortex_m.dir/fault_s.S.obj
+[49/247] Building C object zephyr/arch/arch/arm/core/CMakeFiles/arch__arm__core.dir/tls.c.obj
+[50/247] Building C object zephyr/arch/arch/arm/core/cortex_m/CMakeFiles/arch__arm__core__cortex_m.dir/exc_exit.c.obj
+[51/247] Linking C static library zephyr/arch/arch/arm/core/libarch__arm__core.a
+[52/247] Building ASM object zephyr/arch/arch/arm/core/cortex_m/CMakeFiles/arch__arm__core__cortex_m.dir/reset.S.obj
+[53/247] Building C object zephyr/arch/arch/arm/core/cortex_m/CMakeFiles/arch__arm__core__cortex_m.dir/fpu.c.obj
+[54/247] Building C object zephyr/arch/arch/arm/core/cortex_m/CMakeFiles/arch__arm__core__cortex_m.dir/fault.c.obj
+[55/247] Building C object zephyr/arch/arch/arm/core/cortex_m/CMakeFiles/arch__arm__core__cortex_m.dir/scb.c.obj
+[56/247] Building ASM object zephyr/arch/arch/arm/core/cortex_m/CMakeFiles/arch__arm__core__cortex_m.dir/vector_table.S.obj
+[57/247] Building ASM object zephyr/arch/arch/arm/core/cortex_m/CMakeFiles/arch__arm__core__cortex_m.dir/swap_helper.S.obj
+[58/247] Building C object zephyr/arch/arch/arm/core/cortex_m/CMakeFiles/arch__arm__core__cortex_m.dir/thread_abort.c.obj
+[59/247] Building C object zephyr/arch/arch/arm/core/cortex_m/CMakeFiles/arch__arm__core__cortex_m.dir/swap.c.obj
+[60/247] Building C object zephyr/arch/arch/arm/core/cortex_m/CMakeFiles/arch__arm__core__cortex_m.dir/irq_manage.c.obj
+[61/247] Building C object zephyr/arch/arch/arm/core/cortex_m/CMakeFiles/arch__arm__core__cortex_m.dir/prep_c.c.obj
+[62/247] Building C object zephyr/arch/arch/arm/core/cortex_m/CMakeFiles/arch__arm__core__cortex_m.dir/thread.c.obj
+[63/247] Building ASM object zephyr/arch/arch/arm/core/cortex_m/CMakeFiles/arch__arm__core__cortex_m.dir/__aeabi_read_tp.S.obj
+[64/247] Building C object zephyr/arch/arch/arm/core/cortex_m/CMakeFiles/arch__arm__core__cortex_m.dir/cpu_idle.c.obj
+[65/247] Building C object zephyr/arch/arch/arm/core/cortex_m/CMakeFiles/arch__arm__core__cortex_m.dir/irq_init.c.obj
+[66/247] Building C object zephyr/arch/arch/arm/core/cortex_m/CMakeFiles/arch__arm__core__cortex_m.dir/isr_wrapper.c.obj
+[67/247] Linking C static library zephyr/arch/arch/arm/core/cortex_m/libarch__arm__core__cortex_m.a
+[68/247] Building C object zephyr/arch/arch/arm/core/cortex_m/cmse/CMakeFiles/arch__arm__core__cortex_m__cmse.dir/arm_core_cmse.c.obj
+[69/247] Linking C static library zephyr/arch/arch/arm/core/cortex_m/cmse/libarch__arm__core__cortex_m__cmse.a
+[70/247] Building C object zephyr/arch/arch/arm/core/mpu/CMakeFiles/arch__arm__core__mpu.dir/arm_core_mpu.c.obj
+[71/247] Building C object zephyr/arch/arch/arm/core/mpu/CMakeFiles/arch__arm__core__mpu.dir/arm_mpu.c.obj
+[72/247] Building C object zephyr/arch/arch/arm/core/mpu/CMakeFiles/arch__arm__core__mpu.dir/arm_mpu_regions.c.obj
+[73/247] Linking C static library zephyr/arch/arch/arm/core/mpu/libarch__arm__core__mpu.a
+[74/247] Building C object zephyr/lib/libc/common/CMakeFiles/lib__libc__common.dir/source/stdlib/abort.c.obj
+[75/247] Building C object zephyr/lib/libc/picolibc/CMakeFiles/lib__libc__picolibc.dir/libc-hooks.c.obj
+[76/247] Linking C static library zephyr/lib/libc/picolibc/liblib__libc__picolibc.a
+[77/247] Building C object zephyr/lib/libc/common/CMakeFiles/lib__libc__common.dir/source/stdlib/malloc.c.obj
+[78/247] Building C object zephyr/soc/soc/nrf5340/CMakeFiles/soc__nordic.dir/validate_binding_headers.c.obj
+[79/247] Linking C static library zephyr/lib/libc/common/liblib__libc__common.a
+[80/247] Building C object zephyr/soc/soc/nrf5340/CMakeFiles/soc__nordic.dir/validate_base_addresses.c.obj
+[81/247] Building C object zephyr/soc/soc/nrf5340/CMakeFiles/soc__nordic.dir/validate_enabled_instances.c.obj
+[82/247] Building C object zephyr/soc/soc/nrf5340/CMakeFiles/soc__nordic.dir/nrf53/nrf53_cpunet_mgmt.c.obj
+[83/247] Building C object zephyr/drivers/clock_control/CMakeFiles/drivers__clock_control.dir/clock_control_nrf.c.obj
+[84/247] Linking C static library zephyr/drivers/clock_control/libdrivers__clock_control.a
+[85/247] Building C object zephyr/drivers/console/CMakeFiles/drivers__console.dir/uart_console.c.obj
+[86/247] Linking C static library zephyr/drivers/console/libdrivers__console.a
+[87/247] Building C object zephyr/drivers/pinctrl/CMakeFiles/drivers__pinctrl.dir/common.c.obj
+[88/247] Building C object zephyr/drivers/gpio/CMakeFiles/drivers__gpio.dir/gpio_nrfx.c.obj
+[89/247] Building C object zephyr/drivers/pinctrl/CMakeFiles/drivers__pinctrl.dir/pinctrl_nrf.c.obj
+[90/247] Linking C static library zephyr/drivers/gpio/libdrivers__gpio.a
+[91/247] Linking C static library zephyr/drivers/pinctrl/libdrivers__pinctrl.a
+[92/247] Building C object zephyr/soc/soc/nrf5340/CMakeFiles/soc__nordic.dir/nrf53/soc.c.obj
+[93/247] Linking C static library zephyr/soc/soc/nrf5340/libsoc__nordic.a
+[94/247] Building C object zephyr/drivers/timer/CMakeFiles/drivers__timer.dir/sys_clock_init.c.obj
+[95/247] Building C object modules/hal_nordic/nrfx/CMakeFiles/modules__hal_nordic__nrfx.dir/home/user/zephyrproject/modules/hal/nordic/nrfx/mdk/system_nrf5340_application.c.obj
+[96/247] Building C object zephyr/drivers/timer/CMakeFiles/drivers__timer.dir/nrf_rtc_timer.c.obj
+[97/247] Linking C static library zephyr/drivers/timer/libdrivers__timer.a
+[98/247] Building C object modules/hal_nordic/nrfx/CMakeFiles/modules__hal_nordic__nrfx.dir/nrfx_glue.c.obj
+[99/247] Building C object modules/hal_nordic/nrfx/CMakeFiles/modules__hal_nordic__nrfx.dir/home/user/zephyrproject/modules/hal/nordic/nrfx/helpers/nrfx_flag32_allocator.c.obj
+[100/247] Building C object modules/hal_nordic/nrfx/CMakeFiles/modules__hal_nordic__nrfx.dir/home/user/zephyrproject/modules/hal/nordic/nrfx/drivers/src/nrfx_clock.c.obj
+[101/247] Building C object modules/hal_nordic/nrfx/CMakeFiles/modules__hal_nordic__nrfx.dir/home/user/zephyrproject/modules/hal/nordic/nrfx/helpers/nrfx_gppi_dppi.c.obj
+[102/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/aes.c.obj
+[103/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/aesni.c.obj
+[104/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/aria.c.obj
+[105/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/asn1parse.c.obj
+[106/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/asn1write.c.obj
+[107/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/base64.c.obj
+[108/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/bignum_core.c.obj
+[109/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/bignum_mod_raw.c.obj
+[110/247] Building C object modules/hal_nordic/nrfx/CMakeFiles/modules__hal_nordic__nrfx.dir/home/user/zephyrproject/modules/hal/nordic/nrfx/drivers/src/nrfx_dppi.c.obj
+[111/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/bignum_mod.c.obj
+[112/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/bignum.c.obj
+[113/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/camellia.c.obj
+[114/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/block_cipher.c.obj
+[115/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/ccm.c.obj
+[116/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/chacha20.c.obj
+[117/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/cipher_wrap.c.obj
+[118/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/chachapoly.c.obj
+[119/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/cipher.c.obj
+[120/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/cmac.c.obj
+[121/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/ctr_drbg.c.obj
+[122/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/constant_time.c.obj
+[123/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/des.c.obj
+[124/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/debug.c.obj
+[125/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/dhm.c.obj
+[126/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/ecdh.c.obj
+[127/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/ecp_curves_new.c.obj
+[128/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/ecdsa.c.obj
+[129/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/ecjpake.c.obj
+[130/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/ecp_curves.c.obj
+[131/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/ecp.c.obj
+[132/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/entropy_poll.c.obj
+[133/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/error.c.obj
+[134/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/entropy.c.obj
+[135/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/gcm.c.obj
+[136/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/hkdf.c.obj
+[137/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/hmac_drbg.c.obj
+[138/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/lmots.c.obj
+[139/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/lms.c.obj
+[140/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/md.c.obj
+[141/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/md5.c.obj
+[142/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/mps_reader.c.obj
+[143/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/memory_buffer_alloc.c.obj
+[144/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/mps_trace.c.obj
+[145/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/nist_kw.c.obj
+[146/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/oid.c.obj
+[147/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/padlock.c.obj
+[148/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/platform_util.c.obj
+[149/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/platform.c.obj
+[150/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/poly1305.c.obj
+[151/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/ripemd160.c.obj
+[152/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/psa_util.c.obj
+[153/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/rsa_alt_helpers.c.obj
+[154/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/rsa.c.obj
+[155/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/sha1.c.obj
+[156/247] Building C object modules/hal_nordic/nrfx/CMakeFiles/modules__hal_nordic__nrfx.dir/home/user/zephyrproject/modules/hal/nordic/nrfx/drivers/src/nrfx_gpiote.c.obj
+[157/247] Linking C static library modules/hal_nordic/nrfx/libmodules__hal_nordic__nrfx.a
+[158/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/sha512.c.obj
+[159/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/sha256.c.obj
+[160/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/sha3.c.obj
+[161/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/threading.c.obj
+[162/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/timing.c.obj
+[163/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/version_features.c.obj
+[164/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/version.c.obj
+[165/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSCrypto.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/pkcs12.c.obj
+[166/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSCrypto.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/pem.c.obj
+[167/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSCrypto.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/pkcs5.c.obj
+[168/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSCrypto.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/pkparse.c.obj
+[169/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSCrypto.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/pkwrite.c.obj
+[170/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/zephyr_entropy.c.obj
+[171/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSBase.dir/zephyr_init.c.obj
+[172/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSCrypto.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/pk.c.obj
+[173/247] Linking C static library modules/mbedtls/libmbedTLSBase.a
+[174/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSCrypto.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/pk_ecc.c.obj
+[175/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSCrypto.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/pk_wrap.c.obj
+[176/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSX509.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/x509_create.c.obj
+[177/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSX509.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/x509.c.obj
+[178/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSX509.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/x509_crl.c.obj
+[179/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSX509.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/x509_crt.c.obj
+[180/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSX509.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/x509_csr.c.obj
+[181/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSX509.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/x509write_crt.c.obj
+[182/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSX509.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/x509write_csr.c.obj
+[183/247] Building C object modules/mbedtls/CMakeFiles/mbedTLSX509.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/x509write.c.obj
+[184/247] Building C object modules/mbedtls/CMakeFiles/modules__mbedtls.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/net_sockets.c.obj
+[185/247] Linking C static library modules/mbedtls/libmbedTLSX509.a
+[186/247] Building C object modules/mbedtls/CMakeFiles/modules__mbedtls.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/ssl_cache.c.obj
+[187/247] Building C object modules/mbedtls/CMakeFiles/modules__mbedtls.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/ssl_ciphersuites.c.obj
+[188/247] Building C object modules/mbedtls/CMakeFiles/modules__mbedtls.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/ssl_client.c.obj
+[189/247] Building C object modules/mbedtls/CMakeFiles/modules__mbedtls.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/ssl_cookie.c.obj
+[190/247] Building C object modules/mbedtls/CMakeFiles/modules__mbedtls.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/ssl_debug_helpers_generated.c.obj
+[191/247] Building C object modules/mbedtls/CMakeFiles/modules__mbedtls.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/ssl_msg.c.obj
+[192/247] Building C object modules/mbedtls/CMakeFiles/modules__mbedtls.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/ssl_ticket.c.obj
+[193/247] Building C object modules/mbedtls/CMakeFiles/modules__mbedtls.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/ssl_tls12_client.c.obj
+[194/247] Building C object modules/mbedtls/CMakeFiles/modules__mbedtls.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/ssl_tls12_server.c.obj
+[195/247] Building C object modules/mbedtls/CMakeFiles/modules__mbedtls.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/ssl_tls13_client.c.obj
+[196/247] Building C object modules/mbedtls/CMakeFiles/modules__mbedtls.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/ssl_tls13_generic.c.obj
+[197/247] Building C object modules/mbedtls/CMakeFiles/modules__mbedtls.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/ssl_tls13_server.c.obj
+[198/247] Building C object modules/mbedtls/CMakeFiles/modules__mbedtls.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/ssl_tls13_keys.c.obj
+[199/247] Building C object modules/mbedtls/CMakeFiles/modules__mbedtls.dir/home/user/zephyrproject/modules/crypto/mbedtls/library/ssl_tls.c.obj
+[200/247] Building C object modules/trusted-firmware-m/CMakeFiles/tfm_api.dir/src/zephyr_tfm_log.c.obj
+[201/247] Building C object modules/trusted-firmware-m/CMakeFiles/tfm_api.dir/__/__/tfm/api_ns/interface/src/tfm_its_api.c.obj
+[202/247] Building C object modules/trusted-firmware-m/CMakeFiles/tfm_api.dir/__/__/tfm/api_ns/interface/src/tfm_tz_psa_ns_api.c.obj
+[203/247] Building C object modules/trusted-firmware-m/CMakeFiles/tfm_api.dir/interface/interface.c.obj
+[204/247] Building C object zephyr/drivers/serial/CMakeFiles/drivers__serial.dir/uart_nrfx_uarte.c.obj
+[205/247] Linking C static library zephyr/drivers/serial/libdrivers__serial.a
+[206/247] Building C object zephyr/kernel/CMakeFiles/kernel.dir/main_weak.c.obj
+[207/247] Building C object modules/trusted-firmware-m/CMakeFiles/tfm_api.dir/__/__/tfm/api_ns/interface/src/tfm_crypto_api.c.obj
+[208/247] Linking C static library modules/trusted-firmware-m/libtfm_api.a
+[209/247] Linking C static library modules/mbedtls/libmbedTLSCrypto.a
+[210/247] Linking C static library modules/mbedtls/libmodules__mbedtls.a
+[211/247] Building C object zephyr/kernel/CMakeFiles/kernel.dir/banner.c.obj
+[212/247] Building C object zephyr/kernel/CMakeFiles/kernel.dir/device.c.obj
+[213/247] Building C object zephyr/kernel/CMakeFiles/kernel.dir/busy_wait.c.obj
+[214/247] Building C object zephyr/kernel/CMakeFiles/kernel.dir/init_static.c.obj
+[215/247] Building C object zephyr/kernel/CMakeFiles/kernel.dir/errno.c.obj
+[216/247] Building C object zephyr/kernel/CMakeFiles/kernel.dir/fatal.c.obj
+[217/247] Building C object zephyr/kernel/CMakeFiles/kernel.dir/init.c.obj
+[218/247] Building C object zephyr/kernel/CMakeFiles/kernel.dir/version.c.obj
+[219/247] Building C object zephyr/kernel/CMakeFiles/kernel.dir/kheap.c.obj
+[220/247] Building C object zephyr/kernel/CMakeFiles/kernel.dir/float.c.obj
+[221/247] Building C object zephyr/kernel/CMakeFiles/kernel.dir/mem_slab.c.obj
+[222/247] Building C object zephyr/kernel/CMakeFiles/kernel.dir/idle.c.obj
+[223/247] Building C object zephyr/kernel/CMakeFiles/kernel.dir/mailbox.c.obj
+[224/247] Building C object zephyr/kernel/CMakeFiles/kernel.dir/mutex.c.obj
+[225/247] Building C object zephyr/kernel/CMakeFiles/kernel.dir/msg_q.c.obj
+[226/247] Building C object zephyr/kernel/CMakeFiles/kernel.dir/queue.c.obj
+[227/247] Building C object zephyr/kernel/CMakeFiles/kernel.dir/sem.c.obj
+[228/247] Building C object zephyr/kernel/CMakeFiles/kernel.dir/system_work_q.c.obj
+[229/247] Building C object zephyr/kernel/CMakeFiles/kernel.dir/stack.c.obj
+[230/247] Building C object zephyr/kernel/CMakeFiles/kernel.dir/condvar.c.obj
+[231/247] Building C object zephyr/kernel/CMakeFiles/kernel.dir/priority_queues.c.obj
+[232/247] Building C object zephyr/kernel/CMakeFiles/kernel.dir/work.c.obj
+[233/247] Building C object zephyr/kernel/CMakeFiles/kernel.dir/thread.c.obj
+[234/247] Building C object zephyr/kernel/CMakeFiles/kernel.dir/timeslicing.c.obj
+[235/247] Building C object zephyr/kernel/CMakeFiles/kernel.dir/xip.c.obj
+[236/247] Building C object zephyr/kernel/CMakeFiles/kernel.dir/timeout.c.obj
+[237/247] Building C object zephyr/kernel/CMakeFiles/kernel.dir/timer.c.obj
+[238/247] Building C object zephyr/kernel/CMakeFiles/kernel.dir/sched.c.obj
+[239/247] Building C object zephyr/kernel/CMakeFiles/kernel.dir/mempool.c.obj
+[240/247] Building C object zephyr/kernel/CMakeFiles/kernel.dir/dynamic_disabled.c.obj
+[241/247] Linking C static library zephyr/kernel/libkernel.a
+[242/247] Linking C executable zephyr/zephyr_pre0.elf
+[243/247] Generating linker.cmd
+[244/247] Generating isr_tables.c, isr_tables_vt.ld, isr_tables_swi.ld
+[245/247] Building C object zephyr/CMakeFiles/zephyr_final.dir/misc/empty_file.c.obj
+[246/247] Building C object zephyr/CMakeFiles/zephyr_final.dir/isr_tables.c.obj
+[247/247] Linking C executable zephyr/zephyr.elf
+Memory region         Used Size  Region Size  %age Used
+           FLASH:       21356 B       192 KB     10.86%
+             RAM:        7816 B       192 KB      3.98%
+        IDT_LIST:          0 GB        32 KB      0.00%
+Generating files from /home/user/trustdrive_ext_20261016T191120Z_onchip_dma_attacks_stop/build/zephyr/zephyr.elf for board: nrf5340dk

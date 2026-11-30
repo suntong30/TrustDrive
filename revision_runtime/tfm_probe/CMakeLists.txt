@@ -1,0 +1,38 @@
+cmake_minimum_required(VERSION 3.20.0)
+find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
+get_target_property(TFM_BINARY_DIR tfm TFM_BINARY_DIR)
+configure_file(dummy_partition/tfm_manifest_list.yaml.in
+  ${CMAKE_CURRENT_BINARY_DIR}/dummy_partition/tfm_manifest_list.yaml)
+option(TD_MPU_SAMPLE_PROBE "Revision test: MPU6050 14-byte samples" OFF)
+option(TD_POINTER_PROBE "Revision test: invalid PSA buffer and vector addresses" OFF)
+if(TD_POINTER_PROBE)
+  target_sources(app PRIVATE src/pointer_probe.c)
+  target_compile_definitions(app PRIVATE TD_POINTER_PROBE=1)
+endif()
+set(TD_GENERATED_MPU_DIR "" CACHE PATH "Optional capture-derived bounded polling wrapper")
+if(TD_GENERATED_MPU_DIR)
+  if(NOT TD_MPU_SAMPLE_PROBE)
+    message(FATAL_ERROR "TD_GENERATED_MPU_DIR requires TD_MPU_SAMPLE_PROBE")
+  endif()
+  foreach(name generated_mpu.c generated_mpu.h generation.json)
+    if(NOT EXISTS "${TD_GENERATED_MPU_DIR}/${name}")
+      message(FATAL_ERROR "Missing generated MPU artifact: ${name}")
+    endif()
+  endforeach()
+  set_property(TARGET zephyr_property_target APPEND PROPERTY TFM_CMAKE_OPTIONS
+    -DTD_GENERATED_MPU_DIR=${TD_GENERATED_MPU_DIR})
+endif()
+if(TD_MPU_SAMPLE_PROBE)
+  set(TD_PROBE_TFM_CONFIG ${CMAKE_CURRENT_LIST_DIR}/tfm_mpu_config.cmake)
+  target_compile_definitions(app PRIVATE TD_MPU_SAMPLE_PROBE=1)
+else()
+  set(TD_PROBE_TFM_CONFIG ${CMAKE_CURRENT_LIST_DIR}/tfm_config.cmake)
+endif()
+set_property(TARGET zephyr_property_target APPEND PROPERTY TFM_CMAKE_OPTIONS
+  -DTFM_EXTRA_MANIFEST_LIST_FILES=${CMAKE_CURRENT_BINARY_DIR}/dummy_partition/tfm_manifest_list.yaml
+  -DTFM_EXTRA_PARTITION_PATHS=${CMAKE_CURRENT_LIST_DIR}/dummy_partition
+  -DTFM_EXTRA_CONFIG_PATH=${TD_PROBE_TFM_CONFIG})
+project(trustdrive_revision_probe)
+target_sources(app PRIVATE src/main.c)
+target_include_directories(app PRIVATE ${CMAKE_CURRENT_LIST_DIR}
+  $<TARGET_PROPERTY:tfm,TFM_BINARY_DIR>/api_ns/interface/include)

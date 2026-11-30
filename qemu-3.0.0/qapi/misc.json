@@ -1357,6 +1357,35 @@
 { 'command': 'active-irqs', 'returns': 'ActiveIRQs' }
 
 ##
+# @MProfileSCSValue:
+#
+# @value: System register readback.
+# @secure: Security bank used for the access.
+#
+# Since: 3.0
+##
+{ 'struct': 'MProfileSCSValue',
+  'data': { 'value': 'uint32', 'secure': 'bool' } }
+
+##
+# @m-profile-scs:
+#
+# Access the stopped Cortex-M CPU's current-bank system registers. This
+# opt-in recorder hook avoids the ROM-only writes and unspecified security
+# attributes of the legacy GDB memory interface.
+#
+# @offset: Aligned offset in the NVIC system register region.
+# @value: Optional value to write before readback.
+#
+# Returns: Register value and current security bank.
+#
+# Since: 3.0
+##
+{ 'command': 'm-profile-scs',
+  'data': { 'offset': 'uint32', '*value': 'uint32' },
+  'returns': 'MProfileSCSValue' }
+
+##
 # @set-vtor:
 #
 # Set vector table offset register.

@@ -1,0 +1,96 @@
+SEGGER J-Link Commander V8.22 (Compiled Mar 19 2025 15:52:30)
+DLL version V8.22, compiled Mar 19 2025 15:51:26
+
+Connecting to J-Link via USB...O.K.
+Firmware: J-Link OB-nRF5340-NordicSemi compiled Jul  8 2025 10:15:34
+Hardware version: V1.00
+J-Link uptime (since boot): 25d 22h 41m 17s
+S/N: 1050037842
+License(s): RDI, FlashBP, FlashDL, JFlash, GDB
+USB speed mode: Full speed (12 MBit/s)
+VTref=3.300V
+Device "NRF5340_XXAA_APP" selected.
+
+
+Connecting to target via SWD
+ConfigTargetSettings() start
+ConfigTargetSettings() end - Took 294us
+InitTarget() start
+InitTarget() end - Took 10.5ms
+Found SW-DP with ID 0x6BA02477
+DPIDR: 0x6BA02477
+CoreSight SoC-400 or earlier
+AP map detection skipped. Manually configured AP map found.
+AP[0]: AHB-AP (IDR: Not set, ADDR: 0x00000000)
+AP[1]: AHB-AP (IDR: Not set, ADDR: 0x00000000)
+AP[2]: MEM-AP (IDR: Not set, ADDR: 0x00000000)
+AP[3]: MEM-AP (IDR: Not set, ADDR: 0x00000000)
+AP[0]: Core found
+AP[0]: AHB-AP ROM base: 0xE00FE000
+CPUID register: 0x410FD214. Implementer code: 0x41 (ARM)
+Feature set: Mainline
+Cache: No cache
+Found Cortex-M33 r0p4, Little endian.
+FPUnit: 8 code (BP) slots and 0 literal slots
+Security extension: implemented
+Secure debug: enabled
+CoreSight components:
+ROMTbl[0] @ E00FE000
+[0][0]: E00FF000 CID B105100D PID 000BB4C9 ROM Table
+ROMTbl[1] @ E00FF000
+[1][0]: E000E000 CID B105900D PID 000BBD21 DEVARCH 47702A04 DEVTYPE 00 Cortex-M33
+[1][1]: E0001000 CID B105900D PID 000BBD21 DEVARCH 47701A02 DEVTYPE 00 DWT
+[1][2]: E0002000 CID B105900D PID 000BBD21 DEVARCH 47701A03 DEVTYPE 00 FPB
+[1][3]: E0000000 CID B105900D PID 000BBD21 DEVARCH 47701A01 DEVTYPE 43 ITM
+[1][5]: E0041000 CID B105900D PID 002BBD21 DEVARCH 47724A13 DEVTYPE 13 ETM
+[1][6]: E0042000 CID B105900D PID 000BBD21 DEVARCH 47701A14 DEVTYPE 14 CSS600-CTI
+[0][1]: E0040000 CID B105900D PID 000BBD21 DEVARCH 00000000 DEVTYPE 11 TPIU
+Memory zones:
+  Zone: "Default" Description: Default access mode
+Cortex-M33 identified.
+PC = 00006648, CycleCnt = 049D3185
+R0 = 00000001, R1 = 00000000, R2 = 00000000, R3 = 00000000
+R4 = 00000020, R5 = 0000704B, R6 = 20000410, R7 = 00000000
+R8 = 00000000, R9 = 00000008, R10= 00000000, R11= 00000000
+R12= 200000D8
+SP(R13)= 20000D98, MSP= 20000C80, PSP= 20000D98, R14(LR) = 00006C03
+XPSR = 21000000: APSR = nzCvq, EPSR = 01000000, IPSR = 000 (NoException)
+CFBP = 02000001, CONTROL = 02, FAULTMASK = 00, BASEPRI = 00, PRIMASK = 01
+MSPLIM = 20000480
+PSPLIM = 20000C80
+
+Security extension regs:
+MSP_S = 20000C80, MSP_NS = 00000000
+MSPLIM_S = 20000480, MSPLIM_NS = 00000000
+PSP_S = 20000D98, PSP_NS = FFFFFFFC
+PSPLIM_S = 20000C80, PSPLIM_NS = 00000000
+CONTROL_S  = 02, FAULTMASK_S  = 00, BASEPRI_S  = 00, PRIMASK_S  = 01
+CONTROL_NS = 00, FAULTMASK_NS = 00, BASEPRI_NS = 00, PRIMASK_NS = 00
+
+FPS0 = 00000000, FPS1 = 00000000, FPS2 = 00000000, FPS3 = 00000000
+FPS4 = 00000000, FPS5 = 00000000, FPS6 = 00000000, FPS7 = 00000000
+FPS8 = 00000000, FPS9 = 00000000, FPS10= 00000000, FPS11= 00000000
+FPS12= 00000000, FPS13= 00000000, FPS14= 00000000, FPS15= 00000000
+FPS16= 00000000, FPS17= 00000000, FPS18= 00000000, FPS19= 00000000
+FPS20= 00000000, FPS21= 00000000, FPS22= 00000000, FPS23= 00000000
+FPS24= 00000000, FPS25= 00000000, FPS26= 00000000, FPS27= 00000000
+FPS28= 00000000, FPS29= 00000000, FPS30= 00000000, FPS31= 00000000
+FPSCR= 00000000
+'loadbin': Performing implicit reset & halt of MCU.
+Reset type: NORMAL (https://wiki.segger.com/J-Link_Reset_Strategies)
+Reset: ARMv8M core with Security Extension enabled detected. Switch to secure domain.
+Reset: Halt core after reset via DEMCR.VC_CORERESET.
+Reset: Reset device via AIRCR.SYSRESETREQ.
+Downloading file [/home/user/avatar2/Laelaps/revision_artifacts/mpu_sda_recovery/20261017T082839Z/original_flash.bin]...
+Comparing flash   [000%]000%]005%]005%]010%]010%]015%]015%]025%]025%]030%]030%]035%]035%]040%]040%]050%]050%]055%]055%]060%]060%]065%]065%]075%]075%]080%]080%]085%]085%]090%]090%]100%] Done.
+J-Link: Flash download: Bank 2 @ 0x00000000: Skipped. Contents already match
+O.K.
+Loading binary file /home/user/avatar2/Laelaps/revision_artifacts/mpu_sda_recovery/20261017T082839Z/original_flash.bin
+Reading 1048576 bytes data from target memory @ 0x00000000.
+Verify successful.
+Reset delay: 0 ms
+Reset type: NORMAL (https://wiki.segger.com/J-Link_Reset_Strategies)
+Reset: ARMv8M core with Security Extension enabled detected. Switch to secure domain.
+Reset: Halt core after reset via DEMCR.VC_CORERESET.
+Reset: Reset device via AIRCR.SYSRESETREQ.
+Memory map 'after startup completion point' is active

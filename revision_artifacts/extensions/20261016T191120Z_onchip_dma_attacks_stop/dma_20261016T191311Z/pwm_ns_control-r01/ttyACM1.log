@@ -1,0 +1,9 @@
+rc1 ***
+Configured for one-shot polling sample.
+[0:00:00.489]:27 Cel
+  accel -0.738612 -0.209493 9.646238 m/s/s
+  gyro  -0.053425 0.004796 0.019451 rad/s
+FINISH polling sample: 0
+*** Booting Zephyr OS build v4.0.0-rc1 ***
+TD_PWM_ROUND,0,count=7,failu*** Booting Zephyr OS build v4.0.0-rc1 ***
+TD_DMA_END,case=0,phase=50

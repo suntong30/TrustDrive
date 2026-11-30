@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "elf_sha256": "069cff06c11895c4141b0821f9a9a51c0152696144ec6cec7b19810fb37febed",
+  "scope_sha256": "5d0254fc16fc1bd1e9d632bd49ad7e3f6e4662279c9ed18c65ac108c15d4e6e8",
+  "contract_id": "fixed_P0.28_configure_serialized_valid_nrfx_state",
+  "method": "Post-capture manual binary audit with mechanically checked ELF, scope, literals, symbols, edge inventory and observation contradictions. This is not an automated whole-program proof or a hardware infeasibility oracle.",
+  "assumptions": [
+    "Original entry/exit and callee closure are unchanged; flags vary at the backend callback, not the public API.",
+    "The device is 0x4fa0, its read-only configuration is 0x529c, and the pin is P0.28.",
+    "Driver state is valid state produced by this firmware's NRFX APIs, not corrupted RAM or fabricated resource bookkeeping.",
+    "The configuration transaction is serialized against other clients that modify its pin/resource state; stack objects and read-only configuration are not concurrently modified.",
+    "This analysis does not prove that generated secure services enforce these assumptions, handle every interrupt interleaving, or provide availability."
+  ],
+  "required_symbols": {
+    "gpio_nrfx_pin_configure": "0x1b04",
+    "gpio_nrfx_p0_cfg": "0x529c",
+    "nrfx_gpiote_input_configure": "0x2a9c",
+    "nrfx_gpiote_output_configure": "0x2c14",
+    "CONFIG_NRFX_GPIOTE_NUM_OF_EVT_HANDLERS": "0x1"
+  },
+  "required_words": {
+    "0x4fa4": "0x529c",
+    "0x52ac": "0x5000d000",
+    "0x2db0": "0x2000001c"
+  },
+  "rules": [
+    {
+      "id": "fixed_gpiote_instance",
+      "kind": "read_only_configuration",
+      "reason": "The device configuration's GPIOTE register pointer is nonzero. The no-GPIOTE fallback and both port-selection branches inside that fallback cannot execute.",
+      "evidence_pcs": ["0x1b0c", "0x1b7a", "0x1b7c", "0x1b84", "0x1b88"],
+      "edges": [["0x1b7c", "0x1b7e"], ["0x1b84", "0x1b86"], ["0x1b84", "0x1bdc"], ["0x1b88", "0x1b8a"], ["0x1b88", "0x1c7a"]]
+    },
+    {
+      "id": "fixed_port_zero",
+      "kind": "fixed_pin_argument",
+      "reason": "The callback constructs absolute pin 28 using the read-only zero port index. Every in-scope GPIO decode call receives that pin, including sense cleanup; pin >> 5 is zero.",
+      "evidence_pcs": ["0x1b14", "0x1b22", "0x1b2c", "0x2868", "0x286e", "0x2872", "0x2a66", "0x2a68", "0x4bf4", "0x4bfc"],
+      "edges": [["0x2872", "0x2874"]]
+    },
+    {
+      "id": "null_input_event_channel",
+      "kind": "constant_call_argument",
+      "reason": "At 0x1c28 the trigger object contains trigger=0 and p_in_channel=NULL. At 0x1c74 there is no trigger object. Thus input_configure never takes a non-NULL event-channel path in this transaction, including its polarity checks.",
+      "evidence_pcs": ["0x1c10", "0x1c20", "0x1c28", "0x1c64", "0x1c74", "0x2b00", "0x2b08", "0x2b24", "0x2b28", "0x2b3c"],
+      "edges": [["0x2b08", "0x2b0a"], ["0x2b24", "0x2b26"], ["0x2b28", "0x2b0a"], ["0x2b28", "0x2b2a"], ["0x2b3c", "0x2b3e"], ["0x2b3c", "0x2b68"]]
+    },
+    {
+      "id": "null_input_handler_configuration",
+      "kind": "constant_call_argument",
+      "reason": "Both input_configure callsites pass p_handler_config=NULL. The handler-set path, its handler search and allocation-status test cannot execute. Existing handlers can still be released by disconnect; those release paths are NOT excluded by this rule.",
+      "evidence_pcs": ["0x1c1c", "0x1c28", "0x1c64", "0x1c74", "0x2b5c", "0x2b5e", "0x2bbc", "0x2bc6", "0x2bca", "0x2bd6", "0x2bde"],
+      "edges": [["0x2b5e", "0x2bb0"], ["0x2bbc", "0x2b60"], ["0x2bbc", "0x2bbe"], ["0x2bc6", "0x2bc8"], ["0x2bc6", "0x2bd0"], ["0x2bca", "0x2bcc"], ["0x2bca", "0x2bd0"], ["0x2bde", "0x2b62"], ["0x2bde", "0x2be0"]]
+    },
+    {
+      "id": "no_in_transaction_handler_allocation",
+      "kind": "unreachable_callee",
+      "reason": "The only in-scope direct caller of nrfx_flag32_alloc is 0x2bd6 in the NULL-handler-pruned path. Allocations during state preparation or a different transaction do not count as observations in configure.",
+      "depends_on": ["null_input_handler_configuration"],
+      "evidence_pcs": ["0x2bd6", "0x260c", "0x2626", "0x2630", "0x2632"],
+      "edges": [["0x260c", "0x260e"], ["0x260c", "0x263a"], ["0x2626", "0x2628"], ["0x2626", "0x2632"], ["0x2630", "0x2620"], ["0x2630", "0x2632"], ["0x2632", "0x260a"], ["0x2632", "0x2634"]]
+    },
+    {
+      "id": "nonnull_output_configuration",
+      "kind": "constant_call_argument",
+      "reason": "The sole output_configure call at 0x1c58 passes the address of a live stack configuration object, never NULL.",
+      "evidence_pcs": ["0x1c4e", "0x1c58", "0x2c20", "0x2c2a"],
+      "edges": [["0x2c2a", "0x2c78"]]
+    },
+    {
+      "id": "null_output_task_configuration",
+      "kind": "constant_call_argument",
+      "reason": "The sole output_configure call passes r3=NULL. Its optional task-configuration block and task polarity checks cannot execute in configure. A task may still have existed before entry; its cleanup/error paths are retained.",
+      "evidence_pcs": ["0x1c10", "0x1c4a", "0x1c58", "0x2c22", "0x2c7a", "0x2c82", "0x2cbe"],
+      "edges": [["0x2c7a", "0x2c7c"], ["0x2c82", "0x2c84"], ["0x2c82", "0x2c8c"], ["0x2cbe", "0x2cc0"], ["0x2cbe", "0x2d06"]]
+    },
+    {
+      "id": "trigger_clear_call_cannot_fail",
+      "kind": "serialized_call_sequence",
+      "reason": "The first input_configure call has no pull or handler configuration, trigger=NONE, and no event channel. All its error routes require a pull request on task output, a non-NULL channel, or handler allocation. Those conditions are absent, so this call returns NRFX_SUCCESS for either prior input/output state.",
+      "depends_on": ["null_input_event_channel", "null_input_handler_configuration"],
+      "evidence_pcs": ["0x1c20", "0x1c24", "0x1c28", "0x1c30", "0x2ab2", "0x2b08", "0x2b24", "0x2b60"],
+      "edges": [["0x1c30", "0x1b44"]]
+    },
+    {
+      "id": "output_checks_after_trigger_clear",
+      "kind": "serialized_call_sequence",
+      "reason": "The first call always clears trigger-mode bits. If the pin was input it also clears TE_USED; if it was output it stays output. Before output_configure, therefore, !(input && TE_USED) and trigger==NONE. Its event-conflict return and trigger/input-disconnect check cannot execute without a concurrent state writer. The later input-on-task-output error at 0x1c60 is NOT excluded.",
+      "depends_on": ["trigger_clear_call_cannot_fail"],
+      "evidence_pcs": ["0x1c28", "0x1c58", "0x2b06", "0x2b18", "0x2b4c", "0x2b50", "0x2b54", "0x2b58", "0x2c32", "0x2c3a", "0x2c4a", "0x2c50"],
+      "edges": [["0x2c3a", "0x2c84"], ["0x2c4a", "0x2c4c"], ["0x2c50", "0x2c52"], ["0x2c50", "0x2c84"]]
+    },
+    {
+      "id": "single_valid_handler_identifier",
+      "kind": "compiled_configuration_and_valid_state",
+      "reason": "This ELF has one per-pin handler slot; nrfx_gpiote_init writes available-handler mask 1 at 0x2d8c/0x2d94. In valid NRFX-managed state every present per-pin handler has ID 0. At 0x2998 both the released handler and another present handler consequently have the same ID. The different-ID edge requires invalid bookkeeping or another build. Both no-other-handler and shared-handler histories remain retained.",
+      "evidence_pcs": ["0x2d5a", "0x2d8c", "0x2d94", "0x2976", "0x2992", "0x2996", "0x2998", "0x2bcc", "0x2bd6", "0x2be0", "0x2bf4"],
+      "edges": [["0x2998", "0x299a"]]
+    }
+  ]
+}

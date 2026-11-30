@@ -1,0 +1,17 @@
+name,exit_code,elapsed_s,log
+compiler,0,0.002888542000164307,logs/compiler.log
+portable-python-tests,0,0.26810680100015816,logs/portable-python-tests.log
+placement,0,0.0345799070000794,logs/placement.log
+generate-mpu,0,0.0675502660001257,logs/generate-mpu.log
+generate-extensions,0,0.06758212700015065,logs/generate-extensions.log
+generate-irq,0,0.06727460999991308,logs/generate-irq.log
+compile-bounded-i2c,0,0.16784374200005914,logs/compile-bounded-i2c.log
+test-bounded-i2c,0,0.018363533999945503,logs/test-bounded-i2c.log
+compile-generated-mpu,0,0.1175323219999882,logs/compile-generated-mpu.log
+test-generated-mpu,0,0.01845186599985027,logs/test-generated-mpu.log
+compile-extension-io,0,0.06645251899999494,logs/compile-extension-io.log
+test-extension-io,0,0.01828079799997795,logs/test-extension-io.log
+compile-emitted-extensions,0,0.01753217699979359,logs/compile-emitted-extensions.log
+compile-emitted-irq,0,0.017839943999661045,logs/compile-emitted-irq.log
+dac-exhaustive,0,2.0836802260000695,logs/dac-exhaustive.log
+audit-dac,0,0.31846279199999117,logs/audit-dac.log

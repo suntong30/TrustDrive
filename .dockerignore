@@ -1,0 +1,9 @@
+.git
+.venv*
+.artifact-deps*
+artifact-results*
+__pycache__
+**/__pycache__
+**/original_flash.bin
+build
+gcc-arm-none-eabi-*

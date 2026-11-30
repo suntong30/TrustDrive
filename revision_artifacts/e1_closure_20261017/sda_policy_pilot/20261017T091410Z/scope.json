@@ -1,0 +1,35 @@
+{
+  "elf_sha256": "f9e5ec67c958f1a537ba4b36b83b6cfeaae4e1ffb8dc6b48559ea600843985f4",
+  "frozen_before_campaign": true,
+  "indirect_notes": "Two callback targets resolved from this ELF/config. Remaining indirect sites are reported, not removed.",
+  "metric": "binary conditional branch outcomes, not all CFG paths",
+  "transactions": [
+    {
+      "entry": "0x69b8",
+      "excluded_functions": {},
+      "exits": [
+        "0x6a18"
+      ],
+      "functions": [
+        "mpu6050_sample_fetch",
+        "nrfx_twim_1_irq_handler"
+      ],
+      "indirect_targets": {
+        "0x41b0": [
+          "event_handler@0x23d8"
+        ],
+        "0x69b2": [
+          "i2c_nrfx_twim_transfer"
+        ]
+      },
+      "limitations": "Includes direct RTOS callees, not asynchronous system-tick/exception execution. No contract edge exclusions.",
+      "name": "mpu6050_sample_fetch_with_driver_callees",
+      "trace_window": {
+        "end_reasons": [
+          "transaction_exit_0x6a18"
+        ],
+        "start_reason": "transaction_entry_0x69b8"
+      }
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "case": "short_rx",
+  "coverage_file": "short_rx-r03/coverage.json",
+  "driver_completion_matches": true,
+  "native": {
+    "after": "0000000000000e0000000000000000001e050000",
+    "before": "0000000000000e0000000000000000001e050000",
+    "binary_sha256": "3220c02bcdcb14165f5eed69f42a31102f95b7e2ea90ead98e87f3a5de3223e5",
+    "branch_witnesses": [
+      [
+        "0x23e4",
+        "0x23e6"
+      ],
+      [
+        "0x6ec6",
+        "0x6ec8"
+      ],
+      [
+        "0x23e4",
+        "0x23fa"
+      ]
+    ],
+    "case": "short_rx",
+    "complete": true,
+    "cpuid": 1091555860,
+    "driver_result": 195887105,
+    "elf_sha256": "f9e5ec67c958f1a537ba4b36b83b6cfeaae4e1ffb8dc6b48559ea600843985f4",
+    "fault_setup": {
+      "after": {
+        "dppi_channels": 3221274624,
+        "timer2_compare_event": 0,
+        "timer2_compare_ticks": 300,
+        "timer2_publish_compare": 2147483662,
+        "timer2_subscribe_start": 2147483663,
+        "twim_publish_error": 0,
+        "twim_publish_rxstarted": 2147483663,
+        "twim_subscribe_stop": 2147483662
+      },
+      "before": {
+        "dppi_channels": 3221225472,
+        "timer2_compare_event": 0,
+        "timer2_compare_ticks": 0,
+        "timer2_publish_compare": 0,
+        "timer2_subscribe_start": 0,
+        "twim_publish_error": 0,
+        "twim_publish_rxstarted": 0,
+        "twim_subscribe_stop": 0
+      },
+      "case": "short_rx",
+      "method": "Real RXSTARTED -> DPPI15 -> TIMER2 300us -> DPPI14 -> TWIM STOP; no fabricated RX count.",
+      "writes": [
+        [
+          "0x50011004",
+          1
+        ],
+        [
+          "0x5001100c",
+          1
+        ],
+        [
+          "0x50011504",
+          0
+        ],
+        [
+          "0x50011508",
+          3
+        ],
+        [
+          "0x50011510",
+          4
+        ],
+        [
+          "0x50011200",
+          256
+        ],
+        [
+          "0x50011140",
+          0
+        ],
+        [
+          "0x50011540",
+          300
+        ],
+        [
+          "0x5000914c",
+          0
+        ],
+        [
+          "0x500111c0",
+          2147483662
+        ],
+        [
+          "0x50011080",
+          2147483663
+        ],
+        [
+          "0x500091cc",
+          2147483663
+        ],
+        [
+          "0x50009094",
+          2147483662
+        ],
+        [
+          "0x50017504",
+          49152
+        ]
+      ]
+    },
+    "hardware_events": [
+      {
+        "address": 104,
+        "dppi_channels": 3221274624,
+        "enable": 6,
+        "error_event": 0,
+        "errorsrc": 0,
+        "lastrx": 0,
+        "lasttx": 1,
+        "rx_amount": 1,
+        "rx_maxcnt": 1,
+        "rx_pointer": 536875319,
+        "shorts": 256,
+        "stopped": 0,
+        "suspended": 1,
+        "timer2_compare_event": 0,
+        "timer2_compare_ticks": 300,
+        "timer2_publish_compare": 2147483662,
+        "timer2_subscribe_start": 2147483663,
+        "twim_publish_error": 0,
+        "twim_publish_rxstarted": 2147483663,
+        "twim_subscribe_stop": 2147483662,
+        "tx_amount": 1,
+        "txstarted": 1
+      },
+      {
+        "address": 104,
+        "dppi_channels": 3221274624,
+        "enable": 6,
+        "error_event": 0,
+        "errorsrc": 0,
+        "lastrx": 0,
+        "lasttx": 0,
+        "rx_amount": 3,
+        "rx_maxcnt": 14,
+        "rx_pointer": 536875216,
+        "shorts": 4096,
+        "stopped": 1,
+        "suspended": 0,
+        "timer2_compare_event": 1,
+        "timer2_compare_ticks": 300,
+        "timer2_publish_compare": 2147483662,
+        "timer2_subscribe_start": 2147483663,
+        "twim_publish_error": 0,
+        "twim_publish_rxstarted": 2147483663,
+        "twim_subscribe_stop": 2147483662,
+        "tx_amount": 1,
+        "txstarted": 1
+      }
+    ],
+    "hardware_image_verified": true,
+    "instrumented_host_elapsed_s": 3.1205196576192975,
+    "message_preparations": [],
+    "method": "Native CPU/IRQs with boundary/ISR stops and selected conditional single-steps; not native-speed timing or a full edge trace.",
+    "oracle": {
+      "address_nack_observed": false,
+      "expected_return": -5,
+      "output_unchanged": true,
+      "passed": true,
+      "payload_matches_output": false,
+      "real_partial_rx_observed": true,
+      "return_matches": true
+    },
+    "payloads": [],
+    "request": {
+      "case": "short_rx",
+      "injected_address": 104,
+      "method": "Change request address before real I2C; no status/data register fabrication.",
+      "original_address": 104,
+      "pc": "0x69d4",
+      "read_length": 14,
+      "register_byte": "3b"
+    },
+    "return_value": -5
+  },
+  "passed": true,
+  "recorder": {
+    "control_flow_coverage": "not_yet_measured",
+    "directory": "/home/user/avatar2/Laelaps/revision_artifacts/mpu6050_campaign/20261016T063229Z/short_rx-r03/recorder",
+    "evidence_class": "hardware_backed_recording",
+    "exit_code": 0,
+    "host_elapsed_s": 37.17572622280568,
+    "identity_verified": true,
+    "normal_recording_observed": false,
+    "raw_sensor_buffers": [
+      "fbe8fd009e7e0000767e00006411"
+    ],
+    "recording_complete": true,
+    "recording_failures": 0,
+    "return_value": 4294967291,
+    "sensor_buffer_readbacks": 1,
+    "synthesis_status": "not_tested",
+    "trace_sha256": "af9b1815fee3517f938f1527295ea85677f1867f533d45558f20b21e9abbc1f6"
+  },
+  "recorder_oracle": {
+    "driver_result": 195887105,
+    "oracle": {
+      "address_nack_observed": false,
+      "expected_return": -5,
+      "output_unchanged": true,
+      "passed": true,
+      "payload_matches_output": false,
+      "real_partial_rx_observed": true,
+      "return_matches": true
+    },
+    "payloads": [
+      "fbe8fd009e7e0000767e00006411"
+    ],
+    "return_value": -5,
+    "state_preparation": null
+  },
+  "repeat": 3
+}

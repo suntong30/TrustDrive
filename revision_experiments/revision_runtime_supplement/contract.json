@@ -1,0 +1,19 @@
+{
+  "scope": "New manual revision-only DAC and typed advisory helper service. No original helper mediation claim; model does not cover analog output. Helper returns tested through real nonsecure->secure IPC; only advisory scheduling, never device data/time.",
+  "failure_semantics": "Four accepted not-ready hints exhaust budget; malformed helper reply cancels transaction; withholding calls can still stall caller. Session sequence is freshness token, not authentication.",
+  "source_hashes": {
+    "dac/mcp47xx.c": "2e3351119a9fdf148996941abb25a2d8ae5f1f6648e7cad89d112fcbd0709bc8",
+    "dac/LICENSE": "20c17d8b8c48a600800dfd14f95d5cb9ff47066a9641ddeab48dc54aec96e331",
+    "dac/model.c": "80c08d3e8aa3988e4bf47ceb14118008c96d6771e10dfc54117a3f5d239771b4",
+    "dac/generated_dac.c": "fed40b0f9a78dc08afc9efa125bfbdfad59730ce834c0a2ae4a425bc1cb74330",
+    "dac/mcp47xx.h": "899b19fc5c47c86707149baa17d5de190f4a59fc66dfabc9c0d899b45e31cce7",
+    "dac/shim/kernel_defines.h": "8352cb51f0a0cc340cf0ed2926019b5fbd7f3ccaf43b3626c194b4ddd412b0e3",
+    "dac/shim/debug.h": "3de90b79cf90a58b33eec8e492a25797d9d7f8ce044cc65c6d4ea19a84011123",
+    "dac/shim/irq.h": "4bc9f75f8ee9ca2ce89377519eff9eb918b2a85824d9df8fed9fc7c90baf7363",
+    "dac/shim/log.h": "1ecd3b1c0db010fe13e2560fad2507a265cf5f4eb30aaa6c75a67d1fc18cbc66",
+    "dac/shim/periph/gpio.h": "d74ed92e3a295607c81d1f5a1f226c54bb4218a3f8ad738aee3f06d7b9f33824",
+    "dac/shim/periph/i2c.h": "79727d7872ec09d8993988f933ce357c9b61764e27ee21c190a2fe1246daa27f",
+    "dac/shim/periph/dac.h": "3300d72691be90ff5a29d20efee3c54f793250080f519f996d80f7ff7318bee3"
+  },
+  "trusted_fixture_setup": "Debugger writes rev_fixture_ready in secure RAM before starting the helper transaction; REE begin/return fields cannot set it. No physical controller claim."
+}

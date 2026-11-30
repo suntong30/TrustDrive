@@ -1,0 +1,62 @@
+{
+  "build_sha256": "4506e3d4abd2cd9167b53f61a3f9243d48c5d2527e0018317069efbadede4249",
+  "evidence_class": "paired_native_and_hardware_backed_recording_not_synthesis",
+  "operations": [
+    1,
+    0,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "original_flash_sha256": "546bc2569cf1375ff024051a854a2877c6f68ce07cd11a6b74151403702a2cef",
+  "repeats": 1,
+  "restored": true,
+  "runs": [
+    {
+      "directory": "/home/user/avatar2/Laelaps/revision_artifacts/extensions/20261016T060245Z_native_extensions/recording_20261016T061617Z/repeat-01-op-1",
+      "operation": 1,
+      "passed": true
+    },
+    {
+      "directory": "/home/user/avatar2/Laelaps/revision_artifacts/extensions/20261016T060245Z_native_extensions/recording_20261016T061617Z/repeat-01-op-0",
+      "operation": 0,
+      "passed": true
+    },
+    {
+      "directory": "/home/user/avatar2/Laelaps/revision_artifacts/extensions/20261016T060245Z_native_extensions/recording_20261016T061617Z/repeat-01-op-2",
+      "operation": 2,
+      "passed": true
+    },
+    {
+      "directory": "/home/user/avatar2/Laelaps/revision_artifacts/extensions/20261016T060245Z_native_extensions/recording_20261016T061617Z/repeat-01-op-3",
+      "operation": 3,
+      "passed": true
+    },
+    {
+      "directory": "/home/user/avatar2/Laelaps/revision_artifacts/extensions/20261016T060245Z_native_extensions/recording_20261016T061617Z/repeat-01-op-4",
+      "operation": 4,
+      "passed": true
+    },
+    {
+      "directory": "/home/user/avatar2/Laelaps/revision_artifacts/extensions/20261016T060245Z_native_extensions/recording_20261016T061617Z/repeat-01-op-5",
+      "operation": 5,
+      "passed": true
+    },
+    {
+      "directory": "/home/user/avatar2/Laelaps/revision_artifacts/extensions/20261016T060245Z_native_extensions/recording_20261016T061617Z/repeat-01-op-6",
+      "operation": 6,
+      "passed": true
+    }
+  ],
+  "sources": {
+    "concolic__concolic__capture_evidence.py": "4c8325df5e37ba7a9de32eb4882fa473b12a6495a515ddac57ed63a732ff80af",
+    "concolic__concolic__peripheral.py": "c2c257a6653ef370618d3f3b8036783469fea739bbde6692a0861d0a84530e68",
+    "concolic__concolic__placement.py": "f91f0169758723a1861f047ee75de52b28e98424108d07610e86c34858c9f334",
+    "proj__nrf5340dk__mpu6050_trustdrive__driver.py": "b50d7931dd15ccfb3848bdfa6610dd507a12df989b2967a3c71e59a3d5d6e1df",
+    "proj__nrf5340dk__mpu6050_trustdrive__placement_policy.py": "3f115e5a2dab6c7ce661d779ff8f796c8e1c085df6eee2104618040156826d54",
+    "revision_runtime__native_extensions__placement_policy.py": "63eaec773957c2bebc38086c6f9bb274a006a55eca85da7197002ab755b25e87",
+    "tools__record_extension_transactions.py": "febd6a826a7354bf2ae8382f204927b59c9606e6fd93bc6e6f2084f09be25ec5"
+  }
+}

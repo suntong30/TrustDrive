@@ -21,7 +21,6 @@ Example:
 
 ```sh
 python3 -m trustdrive_next \
-  --trace proj/nrf5340dk/gpio_led_button/logfiles/trustdrive_trace.jsonl \
-  --policy-py proj/nrf5340dk/gpio_led_button/placement_policy.py \
-  --out-dir proj/nrf5340dk/gpio_led_button/trustdrive_next_out
+  --trace trustdrive_next/examples/i2c_transaction.jsonl \
+  --out-dir artifact-results-placement
 ```

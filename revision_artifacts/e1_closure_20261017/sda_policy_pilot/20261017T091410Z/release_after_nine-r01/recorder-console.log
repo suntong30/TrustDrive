@@ -1,0 +1,158 @@
+/home/user/.local/lib/python3.6/site-packages/cffi/cparser.py:165: UserWarning: Global variable 'r' in cdef(): for consistency with C it should have a storage class specifier (usually 'extern')
+  "(usually 'extern')" % (decl.name,))
+INFO    | 2026-10-17 09:14:33,294 | [33mavatar[0m | [33mInitialized Avatar. Output directory is /home/user/avatar2/Laelaps/revision_artifacts/e1_closure_20261017/sda_policy_pilot/20261017T091410Z/release_after_nine-r01/recorder[0m
+INFO    | 2026-10-17 09:14:36,656 | [37mpylink.jlink[0m | [37mDevice "NRF5340_XXAA_APP" selected.[0m
+INFO    | 2026-10-17 09:14:36,662 | [37mpylink.jlink[0m | [37mConfigTargetSettings() start[0m
+INFO    | 2026-10-17 09:14:36,798 | [37mpylink.jlink[0m | [37mConfigTargetSettings() end - Took 135ms[0m
+INFO    | 2026-10-17 09:14:36,798 | [37mpylink.jlink[0m | [37mInitTarget() start[0m
+INFO    | 2026-10-17 09:14:36,810 | [37mpylink.jlink[0m | [37mInitTarget() end - Took 11.8ms[0m
+INFO    | 2026-10-17 09:14:36,814 | [37mpylink.jlink[0m | [37mFound SW-DP with ID 0x6BA02477[0m
+INFO    | 2026-10-17 09:14:36,828 | [37mpylink.jlink[0m | [37mDPIDR: 0x6BA02477[0m
+INFO    | 2026-10-17 09:14:36,829 | [37mpylink.jlink[0m | [37mCoreSight SoC-400 or earlier[0m
+INFO    | 2026-10-17 09:14:36,829 | [37mpylink.jlink[0m | [37mAP map detection skipped. Manually configured AP map found.[0m
+INFO    | 2026-10-17 09:14:36,829 | [37mpylink.jlink[0m | [37mAP[0]: AHB-AP (IDR: Not set, ADDR: 0x00000000)[0m
+INFO    | 2026-10-17 09:14:36,829 | [37mpylink.jlink[0m | [37mAP[1]: AHB-AP (IDR: Not set, ADDR: 0x00000000)[0m
+INFO    | 2026-10-17 09:14:36,829 | [37mpylink.jlink[0m | [37mAP[2]: MEM-AP (IDR: Not set, ADDR: 0x00000000)[0m
+INFO    | 2026-10-17 09:14:36,829 | [37mpylink.jlink[0m | [37mAP[3]: MEM-AP (IDR: Not set, ADDR: 0x00000000)[0m
+INFO    | 2026-10-17 09:14:36,834 | [37mpylink.jlink[0m | [37mAP[0]: Core found[0m
+INFO    | 2026-10-17 09:14:36,835 | [37mpylink.jlink[0m | [37mAP[0]: AHB-AP ROM base: 0xE00FE000[0m
+INFO    | 2026-10-17 09:14:36,874 | [37mpylink.jlink[0m | [37mCPUID register: 0x410FD214. Implementer code: 0x41 (ARM)[0m
+INFO    | 2026-10-17 09:14:36,874 | [37mpylink.jlink[0m | [37mFeature set: Mainline[0m
+INFO    | 2026-10-17 09:14:36,878 | [37mpylink.jlink[0m | [37mCache: No cache[0m
+INFO    | 2026-10-17 09:14:36,878 | [37mpylink.jlink[0m | [37mFound Cortex-M33 r0p4, Little endian.[0m
+INFO    | 2026-10-17 09:14:36,911 | [37mpylink.jlink[0m | [37mFPUnit: 8 code (BP) slots and 0 literal slots[0m
+INFO    | 2026-10-17 09:14:36,962 | [37mpylink.jlink[0m | [37mSecurity extension: implemented[0m
+INFO    | 2026-10-17 09:14:36,962 | [37mpylink.jlink[0m | [37mSecure debug: enabled[0m
+INFO    | 2026-10-17 09:14:36,962 | [37mpylink.jlink[0m | [37mCoreSight components:[0m
+INFO    | 2026-10-17 09:14:36,962 | [37mpylink.jlink[0m | [37mROMTbl[0] @ E00FE000[0m
+INFO    | 2026-10-17 09:14:36,979 | [37mpylink.jlink[0m | [37m[0][0]: E00FF000 CID B105100D PID 000BB4C9 ROM Table[0m
+INFO    | 2026-10-17 09:14:36,979 | [37mpylink.jlink[0m | [37mROMTbl[1] @ E00FF000[0m
+INFO    | 2026-10-17 09:14:36,998 | [37mpylink.jlink[0m | [37m[1][0]: E000E000 CID B105900D PID 000BBD21 DEVARCH 47702A04 DEVTYPE 00 Cortex-M33[0m
+INFO    | 2026-10-17 09:14:37,170 | [37mpylink.jlink[0m | [37m[1][1]: E0001000 CID B105900D PID 000BBD21 DEVARCH 47701A02 DEVTYPE 00 DWT[0m
+INFO    | 2026-10-17 09:14:37,183 | [37mpylink.jlink[0m | [37m[1][2]: E0002000 CID B105900D PID 000BBD21 DEVARCH 47701A03 DEVTYPE 00 FPB[0m
+INFO    | 2026-10-17 09:14:37,198 | [37mpylink.jlink[0m | [37m[1][3]: E0000000 CID B105900D PID 000BBD21 DEVARCH 47701A01 DEVTYPE 43 ITM[0m
+INFO    | 2026-10-17 09:14:37,209 | [37mpylink.jlink[0m | [37m[1][5]: E0041000 CID B105900D PID 002BBD21 DEVARCH 47724A13 DEVTYPE 13 ETM[0m
+INFO    | 2026-10-17 09:14:37,220 | [37mpylink.jlink[0m | [37m[1][6]: E0042000 CID B105900D PID 000BBD21 DEVARCH 47701A14 DEVTYPE 14 CSS600-CTI[0m
+INFO    | 2026-10-17 09:14:37,234 | [37mpylink.jlink[0m | [37m[0][1]: E0040000 CID B105900D PID 000BBD21 DEVARCH 00000000 DEVTYPE 11 TPIU[0m
+INFO    | 2026-10-17 09:14:37,383 | [37mpylink.jlink[0m | [37mCould not measure total IR len. TDO is constant high.[0m
+INFO    | 2026-10-17 09:14:37,387 | [34mavatar.targets.JLinkTarget0.JLinkProtocol[0m | [34mConnected to JLink target[0m
+INFO    | 2026-10-17 09:14:37,589 | [34mavatar.targets.qemu[0m | [34mQEMU process running[0m
+INFO    | 2026-10-17 09:14:37,905 | [34mavatar.targets.qemu[0m | [34mState changed to to TargetStates.STOPPED[0m
+INFO    | 2026-10-17 09:14:37,905 | [33mavatar[0m | [33mReceived state update of target qemu to TargetStates.STOPPED[0m
+INFO    | 2026-10-17 09:14:37,986 | [34mavatar.targets.qemu[0m | [34mConnected to remote target[0m
+INFO    | 2026-10-17 09:14:37,987 | [33mavatar.targets.qemu.RemoteMemoryProtocol[0m | [33mSuccessfully connected rmp[0m
+INFO    | 2026-10-17 09:14:37,988 | [34mangr.project[0m | [34mLoading binary ./zephyr.bin[0m
+CRITICAL | 2026-10-17 09:14:38,002 | [33mcle.backends[0m | [33mDeprecation warning: the custom_arch parameter has been renamed to arch[0m
+CRITICAL | 2026-10-17 09:14:38,002 | [33mcle.backends[0m | [33mDeprecation warning: the custom_base_addr parameter has been renamed to base_addr[0m
+CRITICAL | 2026-10-17 09:14:38,002 | [33mcle.backends[0m | [33mDeprecation warning: the custom_entry_point parameter has been renamed to entry_point[0m
+WARNING | 2026-10-17 09:14:38,006 | [34mcle.blob[0m | [34mNo base_addr was specified for blob /home/user/avatar2/Laelaps/proj/nrf5340dk/mpu6050_trustdrive/zephyr.bin, assuming 0[0m
+INFO    | 2026-10-17 09:14:38,007 | [36mcle.loader[0m | [36mMapping /home/user/avatar2/Laelaps/proj/nrf5340dk/mpu6050_trustdrive/zephyr.bin at 0x0[0m
+INFO    | 2026-10-17 09:14:38,007 | [36mcle.loader[0m | [36mRelocating /home/user/avatar2/Laelaps/proj/nrf5340dk/mpu6050_trustdrive/zephyr.bin[0m
+INFO    | 2026-10-17 09:14:38,008 | [36mcle.loader[0m | [36mMapping cle##externs at 0x1000000[0m
+INFO    | 2026-10-17 09:14:38,042 | [34mavatar.targets.JLinkTarget0.JLinkProtocol[0m | [34mResetting target[0m
+INFO    | 2026-10-17 09:14:38,216 | [37mpylink.jlink[0m | [37mReset type: NORMAL (https://wiki.segger.com/J-Link_Reset_Strategies)
+[0m
+INFO    | 2026-10-17 09:14:38,231 | [37mpylink.jlink[0m | [37mReset: ARMv8M core with Security Extension enabled detected. Switch to secure domain.[0m
+INFO    | 2026-10-17 09:14:38,237 | [37mpylink.jlink[0m | [37mReset: Halt core after reset via DEMCR.VC_CORERESET.[0m
+INFO    | 2026-10-17 09:14:38,243 | [37mpylink.jlink[0m | [37mReset: Reset device via AIRCR.SYSRESETREQ.[0m
+INFO    | 2026-10-17 09:14:38,514 | [34mavatar.targets.JLinkTarget0.JLinkProtocol[0m | [34mSetting breakpoint at 0x0069b8[0m
+INFO    | 2026-10-17 09:14:38,517 | [34mavatar.targets.JLinkTarget0.JLinkProtocol[0m | [34mGot BP ID 1[0m
+INFO    | 2026-10-17 09:14:38,517 | [34mavatar.targets.JLinkTarget0.JLinkProtocol[0m | [34mResuming target...[0m
+INFO    | 2026-10-17 09:14:38,540 | [37mpylink.jlink[0m | [37mMemory map 'after startup completion point' is active[0m
+INFO    | 2026-10-17 09:14:38,542 | [34mavatar.targets.JLinkTarget0.JLinkProtocol[0m | [34mAbout to resume target.[0m
+INFO    | 2026-10-17 09:14:38,548 | [35mavatar.targets.JLinkTarget0[0m | [35mState changed to to TargetStates.RUNNING[0m
+INFO    | 2026-10-17 09:14:38,548 | [33mavatar[0m | [33mReceived state update of target JLinkTarget0 to TargetStates.RUNNING[0m
+INFO    | 2026-10-17 09:14:39,028 | [35mavatar.targets.JLinkTarget0[0m | [35mState changed to to TargetStates.STOPPED[0m
+INFO    | 2026-10-17 09:14:39,028 | [33mavatar[0m | [33mReceived state update of target JLinkTarget0 to TargetStates.STOPPED[0m
+INFO    | 2026-10-17 09:14:39,047 | [33mavatar[0m | [33mBreakpoint hit for Target: JLinkTarget0[0m
+INFO    | 2026-10-17 09:14:39,047 | [33mavatar[0m | [33mReceived state update of target JLinkTarget0 to TargetStates.STOPPED[0m
+INFO    | 2026-10-17 09:14:39,878 | [33mavatar[0m | [33mSynchronized Registers[0m
+INFO    | 2026-10-17 09:15:05,885 | [33mavatar[0m | [33mSynchronized Memory Range: ram[0m
+INFO    | 2026-10-17 09:15:05,961 | [34mavatar.targets.qemu[0m | [34mState changed to to TargetStates.RUNNING[0m
+INFO    | 2026-10-17 09:15:05,962 | [33mavatar[0m | [33mReceived state update of target qemu to TargetStates.RUNNING[0m
+INFO    | 2026-10-17 09:15:06,003 | [34mavatar.targets.qemu[0m | [34mState changed to to TargetStates.STOPPED[0m
+INFO    | 2026-10-17 09:15:06,003 | [33mavatar[0m | [33mBreakpoint hit for Target: qemu[0m
+INFO    | 2026-10-17 09:15:06,003 | [33mavatar[0m | [33mReceived state update of target qemu to TargetStates.STOPPED[0m
+INFO    | 2026-10-17 09:15:06,182 | [34mavatar.targets.qemu[0m | [34mState changed to to TargetStates.RUNNING[0m
+INFO    | 2026-10-17 09:15:06,182 | [34mavatar.targets.qemu[0m | [34mState changed to to TargetStates.STOPPED[0m
+INFO    | 2026-10-17 09:15:06,182 | [33mavatar[0m | [33mReceived state update of target qemu to TargetStates.RUNNING[0m
+INFO    | 2026-10-17 09:15:06,182 | [33mavatar[0m | [33mBreakpoint hit for Target: qemu[0m
+INFO    | 2026-10-17 09:15:06,182 | [33mavatar[0m | [33mReceived state update of target qemu to TargetStates.STOPPED[0m
+INFO    | 2026-10-17 09:15:06,212 | [34mavatar.targets.qemu[0m | [34mState changed to to TargetStates.RUNNING[0m
+INFO    | 2026-10-17 09:15:06,212 | [33mavatar[0m | [33mReceived state update of target qemu to TargetStates.RUNNING[0m
+INFO    | 2026-10-17 09:15:06,266 | [34mavatar.targets.qemu[0m | [34mState changed to to TargetStates.STOPPED[0m
+INFO    | 2026-10-17 09:15:06,267 | [33mavatar[0m | [33mReceived state update of target qemu to TargetStates.STOPPED[0m
+INFO    | 2026-10-17 09:15:06,332 | [34mavatar.targets.qemu[0m | [34mState changed to to TargetStates.RUNNING[0m
+INFO    | 2026-10-17 09:15:06,333 | [33mavatar[0m | [33mReceived state update of target qemu to TargetStates.RUNNING[0m
+INFO    | 2026-10-17 09:15:06,391 | [34mavatar.targets.qemu[0m | [34mState changed to to TargetStates.STOPPED[0m
+INFO    | 2026-10-17 09:15:06,392 | [33mavatar[0m | [33mReceived state update of target qemu to TargetStates.STOPPED[0m
+INFO    | 2026-10-17 09:15:06,463 | [34mavatar.targets.qemu[0m | [34mState changed to to TargetStates.RUNNING[0m
+INFO    | 2026-10-17 09:15:06,470 | [33mavatar[0m | [33mReceived state update of target qemu to TargetStates.RUNNING[0m
+INFO    | 2026-10-17 09:15:06,553 | [34mavatar.targets.qemu[0m | [34mState changed to to TargetStates.STOPPED[0m
+INFO    | 2026-10-17 09:15:06,554 | [33mavatar[0m | [33mReceived state update of target qemu to TargetStates.STOPPED[0m
+INFO    | 2026-10-17 09:15:06,617 | [34mavatar.targets.qemu[0m | [34mState changed to to TargetStates.RUNNING[0m
+INFO    | 2026-10-17 09:15:06,617 | [33mavatar[0m | [33mReceived state update of target qemu to TargetStates.RUNNING[0m
+INFO    | 2026-10-17 09:15:06,814 | [34mavatar.targets.qemu[0m | [34mState changed to to TargetStates.STOPPED[0m
+INFO    | 2026-10-17 09:15:06,815 | [33mavatar[0m | [33mReceived state update of target qemu to TargetStates.STOPPED[0m
+INFO    | 2026-10-17 09:15:06,859 | [34mavatar.targets.qemu[0m | [34mState changed to to TargetStates.RUNNING[0m
+INFO    | 2026-10-17 09:15:06,860 | [33mavatar[0m | [33mReceived state update of target qemu to TargetStates.RUNNING[0m
+INFO    | 2026-10-17 09:15:07,018 | [34mavatar.targets.qemu[0m | [34mState changed to to TargetStates.STOPPED[0m
+INFO    | 2026-10-17 09:15:07,019 | [33mavatar[0m | [33mReceived state update of target qemu to TargetStates.STOPPED[0m
+INFO    | 2026-10-17 09:15:07,071 | [34mavatar.targets.qemu[0m | [34mState changed to to TargetStates.RUNNING[0m
+INFO    | 2026-10-17 09:15:07,072 | [33mavatar[0m | [33mReceived state update of target qemu to TargetStates.RUNNING[0m
+INFO    | 2026-10-17 09:15:07,132 | [34mavatar.targets.qemu[0m | [34mState changed to to TargetStates.STOPPED[0m
+INFO    | 2026-10-17 09:15:07,133 | [33mavatar[0m | [33mBreakpoint hit for Target: qemu[0m
+INFO    | 2026-10-17 09:15:07,133 | [33mavatar[0m | [33mReceived state update of target qemu to TargetStates.STOPPED[0m
+INFO    | 2026-10-17 09:15:07,159 | [34mavatar.targets.qemu[0m | [34mState changed to to TargetStates.RUNNING[0m
+INFO    | 2026-10-17 09:15:07,159 | [33mavatar[0m | [33mReceived state update of target qemu to TargetStates.RUNNING[0m
+INFO    | 2026-10-17 09:15:07,218 | [34mavatar.targets.qemu[0m | [34mState changed to to TargetStates.STOPPED[0m
+INFO    | 2026-10-17 09:15:07,218 | [33mavatar[0m | [33mReceived state update of target qemu to TargetStates.STOPPED[0m
+INFO    | 2026-10-17 09:15:07,471 | [34mavatar.targets.qemu[0m | [34mState changed to to TargetStates.RUNNING[0m
+INFO    | 2026-10-17 09:15:07,472 | [33mavatar[0m | [33mReceived state update of target qemu to TargetStates.RUNNING[0m
+INFO    | 2026-10-17 09:15:07,510 | [34mavatar.targets.qemu[0m | [34mState changed to to TargetStates.STOPPED[0m
+INFO    | 2026-10-17 09:15:07,510 | [33mavatar[0m | [33mReceived state update of target qemu to TargetStates.STOPPED[0m
+INFO    | 2026-10-17 09:15:07,553 | [34mavatar.targets.qemu[0m | [34mState changed to to TargetStates.RUNNING[0m
+INFO    | 2026-10-17 09:15:07,553 | [33mavatar[0m | [33mReceived state update of target qemu to TargetStates.RUNNING[0m
+INFO    | 2026-10-17 09:15:07,586 | [34mavatar.targets.qemu[0m | [34mState changed to to TargetStates.STOPPED[0m
+INFO    | 2026-10-17 09:15:07,586 | [33mavatar[0m | [33mReceived state update of target qemu to TargetStates.STOPPED[0m
+INFO    | 2026-10-17 09:15:07,652 | [34mavatar.targets.qemu[0m | [34mState changed to to TargetStates.RUNNING[0m
+INFO    | 2026-10-17 09:15:07,653 | [33mavatar[0m | [33mReceived state update of target qemu to TargetStates.RUNNING[0m
+INFO    | 2026-10-17 09:15:07,691 | [34mavatar.targets.qemu[0m | [34mState changed to to TargetStates.STOPPED[0m
+INFO    | 2026-10-17 09:15:07,691 | [33mavatar[0m | [33mReceived state update of target qemu to TargetStates.STOPPED[0m
+INFO    | 2026-10-17 09:15:07,752 | [34mavatar.targets.qemu[0m | [34mState changed to to TargetStates.RUNNING[0m
+INFO    | 2026-10-17 09:15:07,752 | [33mavatar[0m | [33mReceived state update of target qemu to TargetStates.RUNNING[0m
+INFO    | 2026-10-17 09:15:08,053 | [34mavatar.targets.qemu[0m | [34mState changed to to TargetStates.STOPPED[0m
+INFO    | 2026-10-17 09:15:08,054 | [33mavatar[0m | [33mBreakpoint hit for Target: qemu[0m
+INFO    | 2026-10-17 09:15:08,054 | [33mavatar[0m | [33mReceived state update of target qemu to TargetStates.STOPPED[0m
+INFO    | 2026-10-17 09:15:08,119 | [34mavatar.targets.qemu[0m | [34mState changed to to TargetStates.RUNNING[0m
+INFO    | 2026-10-17 09:15:08,120 | [33mavatar[0m | [33mReceived state update of target qemu to TargetStates.RUNNING[0m
+INFO    | 2026-10-17 09:15:08,158 | [34mavatar.targets.qemu[0m | [34mState changed to to TargetStates.STOPPED[0m
+INFO    | 2026-10-17 09:15:08,158 | [33mavatar[0m | [33mReceived state update of target qemu to TargetStates.STOPPED[0m
+INFO    | 2026-10-17 09:15:08,222 | [34mavatar.targets.qemu[0m | [34mState changed to to TargetStates.RUNNING[0m
+INFO    | 2026-10-17 09:15:08,245 | [33mavatar[0m | [33mReceived state update of target qemu to TargetStates.RUNNING[0m
+INFO    | 2026-10-17 09:15:08,309 | [34mavatar.targets.qemu[0m | [34mState changed to to TargetStates.STOPPED[0m
+INFO    | 2026-10-17 09:15:08,312 | [33mavatar[0m | [33mReceived state update of target qemu to TargetStates.STOPPED[0m
+INFO    | 2026-10-17 09:15:08,411 | [34mavatar.targets.qemu[0m | [34mState changed to to TargetStates.RUNNING[0m
+INFO    | 2026-10-17 09:15:08,412 | [33mavatar[0m | [33mReceived state update of target qemu to TargetStates.RUNNING[0m
+INFO    | 2026-10-17 09:15:08,721 | [34mavatar.targets.qemu[0m | [34mState changed to to TargetStates.STOPPED[0m
+INFO    | 2026-10-17 09:15:08,721 | [33mavatar[0m | [33mReceived state update of target qemu to TargetStates.STOPPED[0m
+INFO    | 2026-10-17 09:15:08,766 | [34mavatar.targets.qemu[0m | [34mState changed to to TargetStates.RUNNING[0m
+INFO    | 2026-10-17 09:15:08,768 | [33mavatar[0m | [33mReceived state update of target qemu to TargetStates.RUNNING[0m
+INFO    | 2026-10-17 09:15:09,479 | [34mavatar.targets.qemu[0m | [34mState changed to to TargetStates.STOPPED[0m
+INFO    | 2026-10-17 09:15:09,480 | [33mavatar[0m | [33mReceived state update of target qemu to TargetStates.STOPPED[0m
+INFO    | 2026-10-17 09:15:09,541 | [34mavatar.targets.qemu[0m | [34mState changed to to TargetStates.RUNNING[0m
+INFO    | 2026-10-17 09:15:09,546 | [33mavatar[0m | [33mReceived state update of target qemu to TargetStates.RUNNING[0m
+INFO    | 2026-10-17 09:15:09,646 | [34mavatar.targets.qemu[0m | [34mState changed to to TargetStates.STOPPED[0m
+INFO    | 2026-10-17 09:15:09,647 | [33mavatar[0m | [33mReceived state update of target qemu to TargetStates.STOPPED[0m
+INFO    | 2026-10-17 09:15:09,707 | [34mavatar.targets.qemu[0m | [34mState changed to to TargetStates.RUNNING[0m
+INFO    | 2026-10-17 09:15:09,928 | [33mavatar[0m | [33mReceived state update of target qemu to TargetStates.RUNNING[0m
+INFO    | 2026-10-17 09:15:09,993 | [34mavatar.targets.qemu[0m | [34mState changed to to TargetStates.STOPPED[0m
+INFO    | 2026-10-17 09:15:09,993 | [33mavatar[0m | [33mReceived state update of target qemu to TargetStates.STOPPED[0m
+INFO    | 2026-10-17 09:15:10,047 | [34mavatar.targets.qemu[0m | [34mState changed to to TargetStates.RUNNING[0m
+INFO    | 2026-10-17 09:15:10,048 | [33mavatar[0m | [33mReceived state update of target qemu to TargetStates.RUNNING[0m
+INFO    | 2026-10-17 09:15:10,066 | [34mavatar.targets.qemu[0m | [34mState changed to to TargetStates.STOPPED[0m
+INFO    | 2026-10-17 09:15:10,067 | [33mavatar[0m | [33mBreakpoint hit for Target: qemu[0m
+INFO    | 2026-10-17 09:15:10,067 | [33mavatar[0m | [33mReceived state update of target qemu to TargetStates.STOPPED[0m
+INFO    | 2026-10-17 09:15:10,116 | [34mavatar.targets.JLinkTarget0.JLinkProtocol[0m | [34mJLink target exiting[0m
+cmdline:
+/home/user/avatar2/Laelaps/build/arm-softmmu/qemu-system-arm -machine flex-m33 -singlestep -d unimp,in_asm,exec,nochain -kernel /home/user/avatar2/Laelaps/revision_artifacts/e1_closure_20261017/sda_policy_pilot/20261017T091410Z/release_after_nine-r01/recorder/conf.json -gdb tcp::1246 -S -nographic -qmp tcp:127.0.0.1:33460,server,nowait

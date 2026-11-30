@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "evidence_class": "new_manually_engineered_capture_adapter_with_software_DVP_fixture",
+  "source_format": "RGB565_big_endian_160x120",
+  "output_mode": "center_crop_not_native_sensor_resolution",
+  "profiles": [
+    {"side": 48, "max_samples": 500000, "timeout_us": 400000},
+    {"side": 64, "max_samples": 500000, "timeout_us": 400000}
+  ]
+}

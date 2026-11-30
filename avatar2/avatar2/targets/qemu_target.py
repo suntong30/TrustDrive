@@ -1,4 +1,6 @@
 import json
+import os
+import re
 from subprocess import Popen
 from os.path import isfile, exists
 
@@ -28,6 +30,7 @@ class QemuTarget(Target):
                  entry_address=None,
                  raw = False,
                  interval = 0.5,
+                 machine=None,
                  **kwargs):
         super(QemuTarget, self).__init__(avatar, **kwargs)
 
@@ -46,6 +49,7 @@ class QemuTarget(Target):
         else:
             self.entry_address = 0
         self.additional_args = additional_args if additional_args else []
+        self.machine = machine
 
         # gdb parameters
         self.gdb_executable = (gdb_executable if gdb_executable is not None
@@ -78,12 +82,18 @@ class QemuTarget(Target):
                                                                  self.executable)
                             )
 
-        if self.name == 'panda':
+        if self.machine is not None:
+            machine = ["-machine", self.machine]
+        elif self.name == 'panda':
             machine = ["-machine", "configurable"]
         else:
             machine = ["-machine", "flex"]
         # no spacegti
         debug_log = ["-d", "unimp,in_asm"]
+        if os.environ.get("TRUSTDRIVE_EDGE_TRACE") == "1":
+            # One instruction per TB, with chaining disabled, for edge evidence.
+            # These instrumented runs must not be used for latency measurements.
+            debug_log = ["-singlestep", "-d", "unimp,in_asm,exec,nochain"]
         # debug_log = ["-d", "nochain,in_asm"]
         kernel = ["-kernel", "%s/%s" %
                   (self.avatar.output_directory, self.QEMU_CONFIG_FILE)]
@@ -180,9 +190,23 @@ class QemuTarget(Target):
     def interrupt_injection(self, qmp, interval):
         #should run exclusively with RMP
         print("START")
-        sleep(10)
+        while self.state not in (TargetStates.RUNNING, TargetStates.EXITED):
+            sleep(0.01)
+        if self.state == TargetStates.EXITED:
+            return
+        initial_delay = float(os.environ.get("LAELAPS_QEMU_IRQ_INITIAL_DELAY_S", interval))
+        if initial_delay > 0:
+            sleep(initial_delay)
         # i = 0
+        selected_irqs = []
+        irq_spec = os.environ.get("LAELAPS_QEMU_IRQS", "").strip()
+        if irq_spec:
+            for item in re.split(r"[\s,;:]+", irq_spec):
+                if item:
+                    selected_irqs.append(int(item, 0))
         while True:
+            if self.state == TargetStates.EXITED:
+                return
             # self.mutex.acquire()
             # print("lock acquired by int")
 
@@ -196,11 +220,16 @@ class QemuTarget(Target):
                     if peri.busy:
                         cont = True
                 if cont:
+                    sleep(interval)
                     continue
                 # for _i in range(10, 69):
                 #     qmp.inject_interruption(_i)
 
-                qmp.inject_interruption_all()
+                if selected_irqs:
+                    for irq in selected_irqs:
+                        qmp.inject_interruption(irq)
+                else:
+                    qmp.inject_interruption_all()
 
                 # i += 1
                 # if i == 26:
@@ -339,7 +368,7 @@ class QemuTarget(Target):
         # Save a vm snapshot and get register values
         # thread = Thread(target=self.saveVMSnapshot, args=(qmp,gdb,))
 
-        if self.interval == 10:
+        if self.interval and self.interval > 0:
             # start a mutually exclusive thread with RMP
             thread = Thread(target=self.interrupt_injection, args=(qmp,self.interval))
 

@@ -1,0 +1,114 @@
+{
+  "after": "0000000000000e0000000000000000001e050000",
+  "before": "0000000000000e0000000000000000001e050000",
+  "binary_sha256": "3220c02bcdcb14165f5eed69f42a31102f95b7e2ea90ead98e87f3a5de3223e5",
+  "branch_witnesses": [
+    [
+      "0x24e6",
+      "0x24e8"
+    ]
+  ],
+  "case": "irq_timeout",
+  "complete": true,
+  "cpu_context": {
+    "raw_jlink_registers": {
+      "BASEPRI": 0,
+      "CONTROL": 33554432,
+      "FAULTMASK": 0,
+      "MSP": 536874112,
+      "PRIMASK": 0,
+      "PSP": 536875240
+    },
+    "registers": {
+      "BASEPRI": 0,
+      "CONTROL": 2,
+      "FAULTMASK": 0,
+      "MSP": 536874112,
+      "PRIMASK": 0,
+      "PSP": 536875240
+    },
+    "scope": "MSP/PSP/CONTROL/masks, VTOR, priorities and enabled IRQs; not MPU/security-state equivalence.",
+    "system": {
+      "0xe000e100": 2105632,
+      "0xe000e104": 0,
+      "0xe000e380": 0,
+      "0xe000e384": 0,
+      "0xe000e400": 536870944,
+      "0xe000e404": 16384,
+      "0xe000e408": 538984512,
+      "0xe000e40c": 539017248,
+      "0xe000e410": 8224,
+      "0xe000e414": 16416,
+      "0xe000e418": 538976288,
+      "0xe000e41c": 538976288,
+      "0xe000e420": 538976288,
+      "0xe000e424": 2097184,
+      "0xe000e428": 538968096,
+      "0xe000e42c": 536879104,
+      "0xe000e430": 536870912,
+      "0xe000e434": 538968096,
+      "0xe000e438": 8192,
+      "0xe000e43c": 0,
+      "0xe000ed08": 0,
+      "0xe000ed14": 1553,
+      "0xe000ed18": 0,
+      "0xe000ed1c": 0,
+      "0xe000ed20": 14680064,
+      "0xe000ed24": 458752,
+      "0xe000ed88": 0
+    }
+  },
+  "cpuid": 1091555860,
+  "driver_result": 195887104,
+  "elf_sha256": "f9e5ec67c958f1a537ba4b36b83b6cfeaae4e1ffb8dc6b48559ea600843985f4",
+  "fault_setup": {
+    "after_nvic_enable": 2105632,
+    "before_nvic_enable": 2106144,
+    "case": "irq_timeout",
+    "method": "Mask physical SERIAL1 IRQ9; preserve RTC IRQ21 and native timeout machinery."
+  },
+  "hardware_events": [
+    {
+      "address": 104,
+      "boundary_pc": "0x24e6",
+      "enable": 6,
+      "error_event": 0,
+      "errorsrc": 0,
+      "lastrx": 0,
+      "lasttx": 1,
+      "rx_amount": 1,
+      "rx_maxcnt": 1,
+      "rx_pointer": 536875319,
+      "shorts": 256,
+      "stopped": 0,
+      "suspended": 1,
+      "tx_amount": 1,
+      "txstarted": 1,
+      "wait_return": -11
+    }
+  ],
+  "hardware_image_verified": true,
+  "instrumented_host_elapsed_s": 3.1714900261722505,
+  "message_preparations": [],
+  "method": "Native CPU/IRQs with boundary/ISR stops and selected conditional single-steps; not native-speed timing or a full edge trace.",
+  "oracle": {
+    "address_nack_observed": false,
+    "expected_return": -5,
+    "native_wait_timed_out": true,
+    "output_unchanged": true,
+    "passed": true,
+    "payload_matches_output": false,
+    "return_matches": true
+  },
+  "payloads": [],
+  "request": {
+    "case": "irq_timeout",
+    "injected_address": 104,
+    "method": "Change request address before real I2C; no status/data register fabrication.",
+    "original_address": 104,
+    "pc": "0x69d4",
+    "read_length": 14,
+    "register_byte": "3b"
+  },
+  "return_value": -5
+}

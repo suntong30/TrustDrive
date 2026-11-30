@@ -1,0 +1,11 @@
+{
+  "psa_framework_version": 1.1, "name": "TFM_SP_DP", "type": "APPLICATION-ROT",
+  "priority": "NORMAL", "model": "IPC", "entry_point": "tfm_dp_req_mngr_init",
+  "stack_size": "0x800",
+  "services": [{"name": "TFM_DP_REVISION", "sid": "0xFFFFF071",
+    "non_secure_clients": true, "connection_based": true,
+    "version": 1, "version_policy": "STRICT"}],
+  "mmio_regions": [
+    {"name": "TFM_PERIPHERAL_TWIM1", "permission": "READ-WRITE"}
+  ]
+}

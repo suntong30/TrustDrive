@@ -1,0 +1,287 @@
+{
+  "dac": {
+    "counts": {
+      "generated_set_get": 65536,
+      "power_cycles": 65536,
+      "source_set_get": 65536,
+      "trace_matches": 65536,
+      "values": 65536
+    },
+    "scope": "host_digital_model"
+  },
+  "elapsed_s": 3.436459035000098,
+  "evidence_class": "host_tests_and_archived_capture_reprocessing",
+  "fresh_hardware_validation": false,
+  "input_manifest_sha256": "bf232b52de6529026d0e679104287f2f368c0e67b4d49d288591b17d4b6e8c7f",
+  "passed": true,
+  "platform": "Linux-4.15.0-213-generic-x86_64-with-Ubuntu-18.04-bionic",
+  "profile": "portable_host",
+  "python": "3.6.9 (default, Mar 10 2023, 16:46:00) \n[GCC 8.4.0]",
+  "sanitizers": true,
+  "schema": 1,
+  "source_sha256": {
+    "concolic/concolic/peripheral.py": "468ed08331868f4b2ebcb9e7a54bcb4bdcf8feb8e68a08eece703029fd37e60b",
+    "concolic/concolic/placement.py": "f91f0169758723a1861f047ee75de52b28e98424108d07610e86c34858c9f334",
+    "revision_runtime/bounded_i2c.c": "897bc8a95f57e5eeb06a5fdc2fd4eedac7cd18b7e76b15e66d05f5cd978fff46",
+    "revision_runtime/extension_io.c": "ba975bbe13f79063461f3c40a197b98be3eef6c99ab7011c199cafd2e7ac524f",
+    "tools/generate_extension_wrappers.py": "ebe977ffdf73ce40aabde45a3319520589eea70a66c629e61a404595fa3d050f",
+    "tools/generate_guarded_mpu.py": "7de79d39d91b99f9e6dc7a7ba08df75395b0ab25431fc4eb464a39982e899e36",
+    "tools/generate_mpu_irq_tokens.py": "cb457e669f7a9919044181f5ae12f9d73fd94ebd4aae5c271ad3d62a9ce8ace2",
+    "trustdrive_next/solver.py": "4950660c289bd0d08284ed61e56c0dc2e05d58b98ef5b2557747fc3798ddb881"
+  },
+  "steps": [
+    {
+      "command": [
+        "/usr/bin/gcc",
+        "--version"
+      ],
+      "elapsed_s": 0.002888542000164307,
+      "exit_code": 0,
+      "log": "logs/compiler.log",
+      "name": "compiler"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-I",
+        "-S",
+        "-c",
+        "import runpy,sys; sys.path[:0]=['/tmp/trustdrive-clean-checkout with spaces','/tmp/trustdrive-clean-checkout with spaces/tools','/tmp/trustdrive-clean-checkout with spaces/concolic']; sys.argv=['/tmp/trustdrive-clean-checkout with spaces/artifact/run_portable_tests.py']; runpy.run_path('/tmp/trustdrive-clean-checkout with spaces/artifact/run_portable_tests.py',run_name=\"__main__\")"
+      ],
+      "elapsed_s": 0.26810680100015816,
+      "exit_code": 0,
+      "log": "logs/portable-python-tests.log",
+      "name": "portable-python-tests"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-I",
+        "-S",
+        "-c",
+        "import runpy,sys; sys.path[:0]=['/tmp/trustdrive-clean-checkout with spaces','/tmp/trustdrive-clean-checkout with spaces/tools','/tmp/trustdrive-clean-checkout with spaces/concolic']; sys.argv=['/tmp/trustdrive-clean-checkout with spaces/artifact/run_placement.py', '--trace', '/tmp/trustdrive-clean-checkout with spaces/trustdrive_next/examples/i2c_transaction.jsonl', '--out-dir', '/tmp/trustdrive-clean-checkout with spaces/artifact-results/placement']; runpy.run_path('/tmp/trustdrive-clean-checkout with spaces/artifact/run_placement.py',run_name=\"__main__\")"
+      ],
+      "elapsed_s": 0.0345799070000794,
+      "exit_code": 0,
+      "log": "logs/placement.log",
+      "name": "placement"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-I",
+        "-S",
+        "-c",
+        "import runpy,sys; sys.path[:0]=['/tmp/trustdrive-clean-checkout with spaces','/tmp/trustdrive-clean-checkout with spaces/tools','/tmp/trustdrive-clean-checkout with spaces/concolic']; sys.argv=['/tmp/trustdrive-clean-checkout with spaces/tools/generate_guarded_mpu.py', '--case-dir', '/tmp/trustdrive-clean-checkout with spaces/revision_artifacts/mpu6050_campaign/20260915T082135Z/normal-r01', '--output-dir', '/tmp/trustdrive-clean-checkout with spaces/artifact-results/generated-mpu']; runpy.run_path('/tmp/trustdrive-clean-checkout with spaces/tools/generate_guarded_mpu.py',run_name=\"__main__\")"
+      ],
+      "elapsed_s": 0.0675502660001257,
+      "exit_code": 0,
+      "log": "logs/generate-mpu.log",
+      "name": "generate-mpu"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-I",
+        "-S",
+        "-c",
+        "import runpy,sys; sys.path[:0]=['/tmp/trustdrive-clean-checkout with spaces','/tmp/trustdrive-clean-checkout with spaces/tools','/tmp/trustdrive-clean-checkout with spaces/concolic']; sys.argv=['/tmp/trustdrive-clean-checkout with spaces/tools/generate_extension_wrappers.py', '/tmp/trustdrive-clean-checkout with spaces/revision_artifacts/extensions/20261016T060245Z_native_extensions/recording_20261016T061617Z', '--output', '/tmp/trustdrive-clean-checkout with spaces/artifact-results/generated-extensions']; runpy.run_path('/tmp/trustdrive-clean-checkout with spaces/tools/generate_extension_wrappers.py',run_name=\"__main__\")"
+      ],
+      "elapsed_s": 0.06758212700015065,
+      "exit_code": 0,
+      "log": "logs/generate-extensions.log",
+      "name": "generate-extensions"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-I",
+        "-S",
+        "-c",
+        "import runpy,sys; sys.path[:0]=['/tmp/trustdrive-clean-checkout with spaces','/tmp/trustdrive-clean-checkout with spaces/tools','/tmp/trustdrive-clean-checkout with spaces/concolic']; sys.argv=['/tmp/trustdrive-clean-checkout with spaces/tools/generate_mpu_irq_tokens.py', '/tmp/trustdrive-clean-checkout with spaces/revision_artifacts/mpu6050_campaign/20261016T063229Z/normal-r01', '--output', '/tmp/trustdrive-clean-checkout with spaces/artifact-results/generated-irq']; runpy.run_path('/tmp/trustdrive-clean-checkout with spaces/tools/generate_mpu_irq_tokens.py',run_name=\"__main__\")"
+      ],
+      "elapsed_s": 0.06727460999991308,
+      "exit_code": 0,
+      "log": "logs/generate-irq.log",
+      "name": "generate-irq"
+    },
+    {
+      "command": [
+        "/usr/bin/gcc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-g",
+        "-fno-pie",
+        "-no-pie",
+        "-DTD_I2C_MAX_POLLS=8",
+        "-DTD_EXTENSION_MAX_POLLS=8",
+        "-I/tmp/trustdrive-clean-checkout with spaces/revision_runtime",
+        "-fsanitize=address,undefined",
+        "/tmp/trustdrive-clean-checkout with spaces/revision_runtime/bounded_i2c.c",
+        "/tmp/trustdrive-clean-checkout with spaces/revision_runtime/tests/test_bounded_i2c.c",
+        "-o",
+        "/tmp/trustdrive-clean-checkout with spaces/artifact-results/bounded-i2c-test"
+      ],
+      "elapsed_s": 0.16784374200005914,
+      "exit_code": 0,
+      "log": "logs/compile-bounded-i2c.log",
+      "name": "compile-bounded-i2c"
+    },
+    {
+      "command": [
+        "/tmp/trustdrive-clean-checkout with spaces/artifact-results/bounded-i2c-test"
+      ],
+      "elapsed_s": 0.018363533999945503,
+      "exit_code": 0,
+      "log": "logs/test-bounded-i2c.log",
+      "name": "test-bounded-i2c"
+    },
+    {
+      "command": [
+        "/usr/bin/gcc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-g",
+        "-fno-pie",
+        "-no-pie",
+        "-DTD_I2C_MAX_POLLS=8",
+        "-DTD_EXTENSION_MAX_POLLS=8",
+        "-I/tmp/trustdrive-clean-checkout with spaces/revision_runtime",
+        "-fsanitize=address,undefined",
+        "-I/tmp/trustdrive-clean-checkout with spaces/artifact-results/generated-mpu",
+        "/tmp/trustdrive-clean-checkout with spaces/revision_runtime/bounded_i2c.c",
+        "/tmp/trustdrive-clean-checkout with spaces/artifact-results/generated-mpu/generated_mpu.c",
+        "/tmp/trustdrive-clean-checkout with spaces/revision_runtime/tests/test_generated_mpu.c",
+        "-o",
+        "/tmp/trustdrive-clean-checkout with spaces/artifact-results/generated-mpu-test"
+      ],
+      "elapsed_s": 0.1175323219999882,
+      "exit_code": 0,
+      "log": "logs/compile-generated-mpu.log",
+      "name": "compile-generated-mpu"
+    },
+    {
+      "command": [
+        "/tmp/trustdrive-clean-checkout with spaces/artifact-results/generated-mpu-test"
+      ],
+      "elapsed_s": 0.01845186599985027,
+      "exit_code": 0,
+      "log": "logs/test-generated-mpu.log",
+      "name": "test-generated-mpu"
+    },
+    {
+      "command": [
+        "/usr/bin/gcc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-g",
+        "-fno-pie",
+        "-no-pie",
+        "-DTD_I2C_MAX_POLLS=8",
+        "-DTD_EXTENSION_MAX_POLLS=8",
+        "-I/tmp/trustdrive-clean-checkout with spaces/revision_runtime",
+        "-fsanitize=address,undefined",
+        "/tmp/trustdrive-clean-checkout with spaces/revision_runtime/extension_io.c",
+        "/tmp/trustdrive-clean-checkout with spaces/revision_runtime/tests/test_extension_io.c",
+        "-o",
+        "/tmp/trustdrive-clean-checkout with spaces/artifact-results/extension-io-test"
+      ],
+      "elapsed_s": 0.06645251899999494,
+      "exit_code": 0,
+      "log": "logs/compile-extension-io.log",
+      "name": "compile-extension-io"
+    },
+    {
+      "command": [
+        "/tmp/trustdrive-clean-checkout with spaces/artifact-results/extension-io-test"
+      ],
+      "elapsed_s": 0.01828079799997795,
+      "exit_code": 0,
+      "log": "logs/test-extension-io.log",
+      "name": "test-extension-io"
+    },
+    {
+      "command": [
+        "/usr/bin/gcc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-g",
+        "-fno-pie",
+        "-no-pie",
+        "-DTD_I2C_MAX_POLLS=8",
+        "-DTD_EXTENSION_MAX_POLLS=8",
+        "-I/tmp/trustdrive-clean-checkout with spaces/revision_runtime",
+        "-fsanitize=address,undefined",
+        "-I/tmp/trustdrive-clean-checkout with spaces/artifact-results/generated-extensions",
+        "-c",
+        "/tmp/trustdrive-clean-checkout with spaces/artifact-results/generated-extensions/generated_extensions.c",
+        "-o",
+        "/tmp/trustdrive-clean-checkout with spaces/artifact-results/generated-extensions/generated_extensions.c.o"
+      ],
+      "elapsed_s": 0.01753217699979359,
+      "exit_code": 0,
+      "log": "logs/compile-emitted-extensions.log",
+      "name": "compile-emitted-extensions"
+    },
+    {
+      "command": [
+        "/usr/bin/gcc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-g",
+        "-fno-pie",
+        "-no-pie",
+        "-DTD_I2C_MAX_POLLS=8",
+        "-DTD_EXTENSION_MAX_POLLS=8",
+        "-I/tmp/trustdrive-clean-checkout with spaces/revision_runtime",
+        "-fsanitize=address,undefined",
+        "-I/tmp/trustdrive-clean-checkout with spaces/artifact-results/generated-irq",
+        "-c",
+        "/tmp/trustdrive-clean-checkout with spaces/artifact-results/generated-irq/generated_mpu_irq.c",
+        "-o",
+        "/tmp/trustdrive-clean-checkout with spaces/artifact-results/generated-irq/generated_mpu_irq.c.o"
+      ],
+      "elapsed_s": 0.017839943999661045,
+      "exit_code": 0,
+      "log": "logs/compile-emitted-irq.log",
+      "name": "compile-emitted-irq"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-I",
+        "-S",
+        "-c",
+        "import runpy,sys; sys.path[:0]=['/tmp/trustdrive-clean-checkout with spaces','/tmp/trustdrive-clean-checkout with spaces/tools','/tmp/trustdrive-clean-checkout with spaces/concolic']; sys.argv=['/tmp/trustdrive-clean-checkout with spaces/tools/run_revision_dac_model.py', '--output', '/tmp/trustdrive-clean-checkout with spaces/artifact-results/dac']; runpy.run_path('/tmp/trustdrive-clean-checkout with spaces/tools/run_revision_dac_model.py',run_name=\"__main__\")"
+      ],
+      "elapsed_s": 2.0836802260000695,
+      "exit_code": 0,
+      "log": "logs/dac-exhaustive.log",
+      "name": "dac-exhaustive"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-I",
+        "-S",
+        "-c",
+        "import runpy,sys; sys.path[:0]=['/tmp/trustdrive-clean-checkout with spaces','/tmp/trustdrive-clean-checkout with spaces/tools','/tmp/trustdrive-clean-checkout with spaces/concolic']; sys.argv=['/tmp/trustdrive-clean-checkout with spaces/tools/audit_revision_dac_model.py', '/tmp/trustdrive-clean-checkout with spaces/artifact-results/dac']; runpy.run_path('/tmp/trustdrive-clean-checkout with spaces/tools/audit_revision_dac_model.py',run_name=\"__main__\")"
+      ],
+      "elapsed_s": 0.31846279199999117,
+      "exit_code": 0,
+      "log": "logs/audit-dac.log",
+      "name": "audit-dac"
+    }
+  ],
+  "verified_input_files": 1372
+}

@@ -1,0 +1,14 @@
+{
+  "evidence_class": "new_manually_engineered_capture_adapter_with_software_DVP_fixture",
+  "generation": "Contract header emission; capture algorithm and fixtures are manually engineered.",
+  "generator_sha256": "20a739aea1362d01677fef98ed95465a35c9f245fcca45bd3f5ccbef490f5d3d",
+  "input_sha256": "8e6a089c27f9f6e995935c5b215ceac96c8a6730646deea73ef6a4b8c6739419",
+  "manual_sources": {
+    "capture.c": "392588c699f2bafe178b6e9335f4373999e7b3f9fd53fee1002af8d382f1fdd9",
+    "capture.h": "4636d6fbd7a3d089d467b35b438609d800b6ff35a70eddd14f7b5d8e5e8a6679",
+    "fixture.c": "9a9397d91c5e576abc5e1b470c9debc120be8b2ffd266ddbf39fca5802ed42aa",
+    "fixture.h": "363a8f9ced248badd340ab506d5a2d476d3ec1e372311c74e6c29dc5e334644f"
+  },
+  "original_recorder_lineage": false,
+  "output_sha256": "7b13b9501be5f591ca7767e3b21fcba1d1e3993a1f90ceb70b63c6497cb61fbb"
+}

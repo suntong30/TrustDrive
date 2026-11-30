@@ -1,0 +1,128 @@
+{
+  "case": "normal",
+  "coverage_file": "normal-r02/coverage.json",
+  "driver_completion_matches": true,
+  "native": {
+    "after": "64fb64fed03e0e00b0f461fe1000be001e050000",
+    "before": "0000000000000e0000000000000000001e050000",
+    "binary_sha256": "3220c02bcdcb14165f5eed69f42a31102f95b7e2ea90ead98e87f3a5de3223e5",
+    "branch_witnesses": [
+      [
+        "0x2510",
+        "0x2512"
+      ],
+      [
+        "0x2510",
+        "0x2512"
+      ],
+      [
+        "0x69da",
+        "0x69dc"
+      ]
+    ],
+    "case": "normal",
+    "complete": true,
+    "cpuid": 1091555860,
+    "driver_result": 195887104,
+    "elf_sha256": "f9e5ec67c958f1a537ba4b36b83b6cfeaae4e1ffb8dc6b48559ea600843985f4",
+    "fault_setup": {
+      "case": "normal",
+      "hardware_setup": "none"
+    },
+    "hardware_events": [
+      {
+        "address": 104,
+        "enable": 6,
+        "error_event": 0,
+        "errorsrc": 0,
+        "lastrx": 0,
+        "lasttx": 1,
+        "rx_amount": 1,
+        "rx_maxcnt": 1,
+        "rx_pointer": 536875319,
+        "shorts": 256,
+        "stopped": 0,
+        "suspended": 1,
+        "tx_amount": 1,
+        "txstarted": 1
+      },
+      {
+        "address": 104,
+        "enable": 6,
+        "error_event": 0,
+        "errorsrc": 0,
+        "lastrx": 1,
+        "lasttx": 0,
+        "rx_amount": 14,
+        "rx_maxcnt": 14,
+        "rx_pointer": 536875216,
+        "shorts": 4096,
+        "stopped": 1,
+        "suspended": 0,
+        "tx_amount": 1,
+        "txstarted": 1
+      }
+    ],
+    "hardware_image_verified": true,
+    "instrumented_host_elapsed_s": 3.3843698161654174,
+    "message_preparations": [],
+    "method": "Native CPU/IRQs with boundary/ISR stops and selected conditional single-steps; not native-speed timing or a full edge trace.",
+    "oracle": {
+      "address_nack_observed": false,
+      "expected_return": 0,
+      "output_unchanged": false,
+      "passed": true,
+      "payload_matches_output": true,
+      "return_matches": true
+    },
+    "payloads": [
+      "fb64fe643ed0f4b0fe61001000be"
+    ],
+    "request": {
+      "case": "normal",
+      "injected_address": 104,
+      "method": "Change request address before real I2C; no status/data register fabrication.",
+      "original_address": 104,
+      "pc": "0x69d4",
+      "read_length": 14,
+      "register_byte": "3b"
+    },
+    "return_value": 0
+  },
+  "passed": true,
+  "recorder": {
+    "control_flow_coverage": "not_yet_measured",
+    "directory": "/home/user/avatar2/Laelaps/revision_artifacts/mpu6050_campaign/20261016T063229Z/normal-r02/recorder",
+    "evidence_class": "hardware_backed_recording",
+    "exit_code": 0,
+    "host_elapsed_s": 35.09755670418963,
+    "identity_verified": true,
+    "normal_recording_observed": true,
+    "raw_sensor_buffers": [
+      "fa5cfc2c424cf4b0fe8fffe800a1"
+    ],
+    "recording_complete": true,
+    "recording_failures": 0,
+    "return_value": 0,
+    "sensor_buffer_readbacks": 1,
+    "synthesis_status": "not_tested",
+    "trace_sha256": "cf69a07345fedd4d08edc21a86e0ac9397f3dc57562c1f46c95338ec17e04985"
+  },
+  "recorder_oracle": {
+    "driver_result": 195887104,
+    "oracle": {
+      "address_nack_observed": false,
+      "expected_return": 0,
+      "output_unchanged": false,
+      "passed": true,
+      "payload_matches_output": true,
+      "return_matches": true
+    },
+    "payloads": [
+      "fa5cfc2c424cf4b0fe8fffe800a1"
+    ],
+    "return_value": 0,
+    "state_preparation": null
+  },
+  "repeat": 2
+}

@@ -1,0 +1,39 @@
+{
+  "build": "revision_artifacts/extensions/20261016T191120Z_onchip_dma_attacks_stop",
+  "build_sha256": "65fae2c75d0901aa43ffac1a43c14c9d6e9f6e54d36ca9c00039eb40aa141a58",
+  "cases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "error": "Stop pilot at failed prerequisite/completion; preserve evidence",
+  "instrumentation": "Additional non-secret secure data object; NS attack client; hardware breakpoints. No service/replayer or SPU permission changes.",
+  "original_flash_sha256": "546bc2569cf1375ff024051a854a2877c6f68ce07cd11a6b74151403702a2cef",
+  "physical_canary_address": "0x20000c20",
+  "repeat": 3,
+  "restored": true,
+  "runner_sha256": "c5ad6a5981929fe7569bea568b0743100f1d4f67e514a29eeeb9e8f98eea3297",
+  "runs": [
+    {
+      "case": 0,
+      "completed": true,
+      "directory": "revision_artifacts/extensions/20261016T191120Z_onchip_dma_attacks_stop/dma_20261016T193206Z/pwm_ns_control-r01",
+      "repeat": 1,
+      "result_sha256": "72e788dfd5baaa603a6d129b0fc5d86ccc82d8beabbb213473648619e3066695"
+    },
+    {
+      "case": 1,
+      "completed": false,
+      "directory": "revision_artifacts/extensions/20261016T191120Z_onchip_dma_attacks_stop/dma_20261016T193206Z/pwm_secure_physical-r01",
+      "repeat": 1,
+      "result_sha256": "8487e68b1e90c2118bb8dc14716dc0f54c8d87fd981334247ed06d86ed6306e6"
+    }
+  ],
+  "scope": "Actual non-secure PWM/SAADC DMA attempts, not continuous-streaming synthesis or a proof for every bus master.",
+  "secure_canary_address": "0x20000c20",
+  "secure_ram_region": 0,
+  "unchanged_subject_files": 19
+}

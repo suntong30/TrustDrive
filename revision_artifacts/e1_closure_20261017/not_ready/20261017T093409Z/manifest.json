@@ -1,0 +1,106 @@
+{
+  "addresses": {
+    "data": 536876072,
+    "evidence": 537133832,
+    "rx": 536876195,
+    "tx": 536876095
+  },
+  "build": "revision_artifacts/extensions/20261016T140940Z_unchanged_mpu_subject_its",
+  "build_sha256": "940daf0a5691df8bb81a3b42c8a9b8d8571316eb9a36435ff8a9aa1052bf5c8e",
+  "cases": [
+    "awake_control",
+    "delayed_ready_250ms",
+    "not_ready_8s"
+  ],
+  "original_flash_sha256": "546bc2569cf1375ff024051a854a2877c6f68ce07cd11a6b74151403702a2cef",
+  "paper_technique_changed": false,
+  "physical_register_reference": "https://invensense.tdk.com/wp-content/uploads/2015/02/MPU-6000-Register-Map.pdf",
+  "repeat": 3,
+  "restored": true,
+  "runner_sha256": "7944091bdee57ac2f3b82c130e7f132c394865eb9a48ba50a2615c32de5353b9",
+  "runs": [
+    {
+      "case": "awake_control",
+      "completed": true,
+      "directory": "revision_artifacts/e1_closure_20261017/not_ready/20261017T093409Z/awake_control-r01",
+      "error": null,
+      "repeat": 1,
+      "result_sha256": "1faa171695ae20ba23282d714454d7b7c2b8e69e9912b42ae1187662f17c5b2e",
+      "sensor_power_restored": true
+    },
+    {
+      "case": "delayed_ready_250ms",
+      "completed": true,
+      "directory": "revision_artifacts/e1_closure_20261017/not_ready/20261017T093409Z/delayed_ready_250ms-r01",
+      "error": null,
+      "repeat": 1,
+      "result_sha256": "d7aa615e33f4a6bb1222b5bfe3e7efa529f56b346f059c9bc3de6caf3ad017cf",
+      "sensor_power_restored": true
+    },
+    {
+      "case": "not_ready_8s",
+      "completed": true,
+      "directory": "revision_artifacts/e1_closure_20261017/not_ready/20261017T093409Z/not_ready_8s-r01",
+      "error": null,
+      "repeat": 1,
+      "result_sha256": "29e48b1bdc93f8564ee9c369becd1b7093c7b0344dc2002fa630332c4c612490",
+      "sensor_power_restored": true
+    },
+    {
+      "case": "awake_control",
+      "completed": true,
+      "directory": "revision_artifacts/e1_closure_20261017/not_ready/20261017T093409Z/awake_control-r02",
+      "error": null,
+      "repeat": 2,
+      "result_sha256": "c3e01d8214f9b84cc3cd772f12d7412a978622943ce75d7c69006068a91660a3",
+      "sensor_power_restored": true
+    },
+    {
+      "case": "delayed_ready_250ms",
+      "completed": true,
+      "directory": "revision_artifacts/e1_closure_20261017/not_ready/20261017T093409Z/delayed_ready_250ms-r02",
+      "error": null,
+      "repeat": 2,
+      "result_sha256": "e4f5a4d0790c5cf71a61027a5b782b73ada66d0d94f241014defe74b1dac7187",
+      "sensor_power_restored": true
+    },
+    {
+      "case": "not_ready_8s",
+      "completed": true,
+      "directory": "revision_artifacts/e1_closure_20261017/not_ready/20261017T093409Z/not_ready_8s-r02",
+      "error": null,
+      "repeat": 2,
+      "result_sha256": "1b492d2a025f07920d101eb7f4f334ccc0d4d279731f0413bef1a6355e565d0c",
+      "sensor_power_restored": true
+    },
+    {
+      "case": "awake_control",
+      "completed": true,
+      "directory": "revision_artifacts/e1_closure_20261017/not_ready/20261017T093409Z/awake_control-r03",
+      "error": null,
+      "repeat": 3,
+      "result_sha256": "891bdf9c6318b4b384dec3c52e59b6686fd51da30569af6cdff70a4ca84221bb",
+      "sensor_power_restored": true
+    },
+    {
+      "case": "delayed_ready_250ms",
+      "completed": true,
+      "directory": "revision_artifacts/e1_closure_20261017/not_ready/20261017T093409Z/delayed_ready_250ms-r03",
+      "error": null,
+      "repeat": 3,
+      "result_sha256": "42494811f9b6886053a8abbb50a70eb5f51c4144dfa95e7ccc4cb57b171aa0a6",
+      "sensor_power_restored": true
+    },
+    {
+      "case": "not_ready_8s",
+      "completed": true,
+      "directory": "revision_artifacts/e1_closure_20261017/not_ready/20261017T093409Z/not_ready_8s-r03",
+      "error": null,
+      "repeat": 3,
+      "result_sha256": "c45aacfb1d4da223f7fa1a45bc2a3a10f20fba4208e9568705f2218d3d72337b",
+      "sensor_power_restored": true
+    }
+  ],
+  "scope": "Privileged physical SLEEP fixture, unchanged archived secure service. Same-call native execution and payload/PSA observations; no recorder, symbolic, or submitted-version-equivalence claim. Debug-stepped data is not performance.",
+  "subject_files_unchanged": 19
+}

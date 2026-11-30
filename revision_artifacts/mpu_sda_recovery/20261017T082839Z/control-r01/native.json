@@ -1,0 +1,151 @@
+{
+  "after": "0000000000000e0000000000000000001e050000",
+  "before": "0000000000000e0000000000000000001e050000",
+  "binary_sha256": "3220c02bcdcb14165f5eed69f42a31102f95b7e2ea90ead98e87f3a5de3223e5",
+  "branch_witnesses": [
+    {
+      "next_pc": "0x42e4",
+      "pc": "0x42b8",
+      "r3": 2147483648,
+      "r5": 9,
+      "xpsr": 2835349504
+    }
+  ],
+  "bus_recovery_return": "0xbad0000",
+  "cache_disabled": true,
+  "case": "control",
+  "clock_levels": [],
+  "completed": true,
+  "elf_sha256": "f9e5ec67c958f1a537ba4b36b83b6cfeaae4e1ffb8dc6b48559ea600843985f4",
+  "entry_registers": {
+    "0": 30368,
+    "1": 60,
+    "10": 4294967295,
+    "11": 4294967295,
+    "12": 1,
+    "13": 536875240,
+    "14": 3193,
+    "15": 27064,
+    "2": 536871544,
+    "3": 27065,
+    "4": 1,
+    "5": 30368,
+    "6": 29073,
+    "7": 0,
+    "8": 0,
+    "9": 8
+  },
+  "fault_removed": {
+    "gpio_in": 12,
+    "nvic_enable": 2106144
+  },
+  "fault_setup": {
+    "after_nvic_enable": 2105632,
+    "before_nvic_enable": 2106144,
+    "case": "irq_timeout",
+    "method": "Mask physical SERIAL1 IRQ9; preserve RTC IRQ21 and native timeout machinery."
+  },
+  "hardware_image_verified": true,
+  "output_unchanged": true,
+  "post_fault": {
+    "after": "36fc3afd843e0e00f5ee83fe200090001e050000",
+    "before": "0000000000000e0000000000000000001e050000",
+    "hardware_events": [
+      {
+        "address": 104,
+        "enable": 6,
+        "error_event": 0,
+        "errorsrc": 0,
+        "lastrx": 0,
+        "lasttx": 1,
+        "rx_amount": 1,
+        "rx_maxcnt": 1,
+        "rx_pointer": 536875319,
+        "shorts": 256,
+        "stopped": 0,
+        "suspended": 1,
+        "tx_amount": 1,
+        "txstarted": 1
+      },
+      {
+        "address": 104,
+        "enable": 6,
+        "error_event": 0,
+        "errorsrc": 0,
+        "lastrx": 1,
+        "lasttx": 0,
+        "rx_amount": 14,
+        "rx_maxcnt": 14,
+        "rx_pointer": 536875216,
+        "shorts": 4096,
+        "stopped": 1,
+        "suspended": 0,
+        "tx_amount": 1,
+        "txstarted": 1
+      }
+    ],
+    "oracle": {
+      "address_nack_observed": false,
+      "expected_return": 0,
+      "output_unchanged": false,
+      "passed": true,
+      "payload_matches_output": true,
+      "return_matches": true
+    },
+    "payloads": [
+      "fc36fd3a3e84eef5fe8300200090"
+    ],
+    "return_value": 0,
+    "returned": true
+  },
+  "recovery_method": "Remove SDA/IRQ stimulus; re-invoke original API in the same boot, with original arguments and verified restored stack. No driver-state reset or register-status fabrication.",
+  "return_value": -5,
+  "stimulus": {
+    "case": "control",
+    "complete": true,
+    "events": [
+      {
+        "actual_gpio_load": 12,
+        "expected_sda": 1,
+        "pad_after_setup": 12,
+        "pad_before": 12,
+        "pc": "0x42b2",
+        "pin_configuration": 1549,
+        "stimulus_address": null,
+        "stimulus_value": null
+      },
+      {
+        "actual_gpio_load": 12,
+        "expected_sda": 1,
+        "pad_after_setup": 12,
+        "pad_before": 12,
+        "pc": "0x4310",
+        "pin_configuration": 1549,
+        "stimulus_address": null,
+        "stimulus_value": null
+      }
+    ],
+    "evidence_class": "physical_onchip_gpio_fault_stimulus",
+    "final_reads": 1,
+    "loop_reads": 1,
+    "scope": "Test fixture drives the real SDA pad through its already configured open-drain GPIO output. It does not emulate a faulty external sensor or write CPU MMIO results."
+  },
+  "timeout_observed": true,
+  "timeout_state": {
+    "address": 104,
+    "enable": 6,
+    "error_event": 0,
+    "errorsrc": 0,
+    "lastrx": 0,
+    "lasttx": 1,
+    "rx_amount": 1,
+    "rx_maxcnt": 1,
+    "rx_pointer": 536875319,
+    "shorts": 256,
+    "stopped": 0,
+    "suspended": 1,
+    "tx_amount": 1,
+    "txstarted": 1
+  },
+  "wait_return": -11
+}

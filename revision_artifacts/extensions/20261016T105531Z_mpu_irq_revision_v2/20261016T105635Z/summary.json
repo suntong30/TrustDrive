@@ -1,0 +1,32 @@
+{
+  "all_passed": true,
+  "boot_mean_us": {
+    "max": 1795.0666666666666,
+    "mean": 1795.0111111111112,
+    "mean_ci95": [
+      1794.8846250099866,
+      1795.1375972122357
+    ],
+    "median": 1795.0,
+    "min": 1794.9666666666667,
+    "n": 3,
+    "sample_sd": 0.05091750772168525,
+    "sample_variance": 0.0025925925925878767
+  },
+  "calls": 222,
+  "initial_normal_call_us": {
+    "max": 1796,
+    "mean": 1795.0111111111112,
+    "mean_ci95": null,
+    "median": 1795.0,
+    "min": 1794,
+    "n": 90,
+    "sample_sd": 0.28022641104683504,
+    "sample_variance": 0.07852684144818975
+  },
+  "limitation": "New revision two-phase IRQ-token backend; privileged fault injection is not demonstrated REE capability.",
+  "manifest_sha256": "2011e699b13bdd376c3913c2df7b9269e90a85ee30e15615b855eb974a119767",
+  "passed": 222,
+  "repeats": 3,
+  "restored": true
+}

@@ -1,0 +1,473 @@
+{
+  "application": "app",
+  "binaries": {
+    "tfm_merged.hex": {
+      "bytes": 367888,
+      "sha256": "a696e09920a4cd5fd344a04a4354003c99b01635d028e78761810580f8bb3221"
+    },
+    "tfm_s.elf": {
+      "bytes": 1727468,
+      "sha256": "81247fe36ca5bc619715d113e060e500da3f7bd7a01ccb16ba8b85848da66e6f"
+    },
+    "zephyr.bin": {
+      "bytes": 20756,
+      "sha256": "74a25d0fe65347248cecfc4f39da3976dc36ad3d94d42fbe8aecc53c73edfa7c"
+    },
+    "zephyr.config": {
+      "bytes": 48165,
+      "sha256": "ee528891c70eb1a82cf2f138d9875dab5e1d63b1c3c34323153dea98ac9201f8"
+    },
+    "zephyr.dts": {
+      "bytes": 22633,
+      "sha256": "befb9159b4bec1526e837abbf2b9732b02b757363424d4f1f8b5a3c7d008ec32"
+    },
+    "zephyr.elf": {
+      "bytes": 778272,
+      "sha256": "a1cb4172425c627cbe0a4b9ad7f415e68639dab1b3077f9cbffbc9d53666771f"
+    },
+    "zephyr.hex": {
+      "bytes": 58515,
+      "sha256": "339b6af7080f56212584efc80e0a086c1647d77541dc4d6a66b8fc4fec310e3b"
+    },
+    "zephyr.map": {
+      "bytes": 410558,
+      "sha256": "31a41e4d67c5a65df2ba90a5ef2e135a7095a05eaa09b0d2cb681b32afbee19c"
+    }
+  },
+  "board": "nrf5340dk/nrf5340/cpuapp/ns",
+  "build_status": "passed",
+  "builder_sha256": "e9d97768bea92db0774086db5e61dbd9bbd88ac40935f4e47cac274f8cf56796",
+  "evidence_class": "build_only_not_hardware_validation",
+  "finished_utc": "2026-10-17T11:56:54Z",
+  "remote_build": "/home/user/trustdrive_ext_20261017T115616Z_e1_current_mpu9250/build",
+  "remote_source": "/home/user/trustdrive_ext_20261017T115616Z_e1_current_mpu9250/source",
+  "sources": {
+    "app/CMakeLists.txt": "ea52d2fbba73f88124b37a1f1e11f85cdc5276bee5e7276dcd3448e412dac0b1",
+    "app/app.overlay": "f4c783dd32b6da05ee894595da825062938413288f3d0498675dde3c39ac8c5f",
+    "app/partition/CMakeLists.txt": "29c517987612739cec6f6e4f3397ff4471075dd260b9124faefb162717e79ade",
+    "app/partition/tfm_manifest_list.yaml.in": "6d21bf7e7791b638c64f7b3c8a73a9061ae1ce32ab9c649bb18c9e108b919b26",
+    "app/prj.conf": "f9329efc251ee980ce35fd566093205a2c59c425dd925558d802a393860414f5",
+    "app/src/main.c": "974c1c71413ad452ef44b699ec7159cab725cf4d42a116561374f66249f827da",
+    "app/tfm_config.cmake": "01509147c6f77d6b24000aaacf190d9534737c4c78a17da6eff6c135e240c4ae",
+    "subject/dummy_partition.c": "2ffeba7098427345aaf9212070247ee598d7936784184c9f8dabb8af608ca473",
+    "subject/mpu9x50.c": "f96a2e62bc71c4ddc8a9879e7b3304a87801a9a3769ad4d70d4b5f6741ca4890",
+    "subject/mpu9x50.h": "57bc69f4f16a46f9c97d67e7aefebc7f47abe900f780564c9e5ae2fd5f23d00b",
+    "subject/mpu9x50_internal.h": "909f724d0641ec330639628152d75533081cea2ee7af3d3497a240a09fa8ef62",
+    "subject/mpu9x50_params.h": "a8f8e91993076e8e34601f67a17f7aa230c3f84a007f1a5a962ed9cf347fb14e",
+    "subject/mpu9x50_regs.h": "5f33a841e282264b40efd9a8ccd9be01dce0be76899e147cef7b57de4efd192d",
+    "subject/replayer_template/irq_test.h": "1e6363cdfbfbc5674241878fc266a692bf75dee035f05f82a247ec495977dbf1",
+    "subject/replayer_template/replayer_common.c": "9ce455793ff7761d805ba471c19676e18f10b60c535865ad567f58a58395d1c5",
+    "subject/replayer_template/replayer_common.h": "f40ab678ad692e65a0ae1ccda41ffd0ac2d3fe1e13ec5c38af8d97652189a21b",
+    "subject/replayer_template/replayer_gpio.c": "0840d29f14eba893511827f4ec6d01171232681b3cb1016154fe565339173edf",
+    "subject/replayer_template/replayer_gpio.h": "fc8f45e1780de996068361e1cda818ef7997b873f866359cf00be4162db1f832",
+    "subject/replayer_template/replayer_gpio_riot.c": "ef61a48f445a7d677863ac2fcc0591d7ddf48fbc82c0caf30ef41478d34531b1",
+    "subject/replayer_template/replayer_gpio_riot.h": "3dc8ba39ae08769b5340c017d7f975816d2c88c45e7709f7f8dee3210465b5ac",
+    "subject/replayer_template/replayer_i2c.c": "a02599592892c142c7d8b4c4e94bd7e16f4a47f27371761a5c9b3cb3111fe0a4",
+    "subject/replayer_template/replayer_i2c.h": "eb49b4929ec1d651d536fe4a69da605fe9edcdf66223bdbbb952d42fe1d64b9b",
+    "subject/replayer_template/replayer_i2c_riot.c": "8a518e33d49819583b9856f898cc4e8a6c0a74de90f895c31af4d7ac67294b8d",
+    "subject/replayer_template/replayer_i2c_riot.h": "2ae03198303a114047b524286ca3e401d83b69c362fb46ef33c0cf3375b290b7",
+    "subject/replayer_template/replayer_rtc.c": "25da58647f827130755c62970038dabfccf286a37087196a1926cfbbd769b747",
+    "subject/replayer_template/replayer_rtc.h": "1e70f8531a087ea36319f29c9f8ef00c6a54b4b4aaa3811f929d41e90d1c2e41",
+    "subject/replayer_template/replayer_rtc_riot.c": "98d0aa7fcd0abaef0fb98f506b13e65df044a95568169cebfcad01ba8e27c0b8",
+    "subject/replayer_template/replayer_rtc_riot.h": "3cb18326a0632c9fd68b264fb70aa63cb0e047c8b4404bf7c019e5cd5b909022",
+    "subject/support/endian.h": "2012afb273704ff9cc73b71a1c54bb7de5860d7c72695f93c9550af9241e8bba",
+    "subject/support/phydat.h": "18707f8b7a9921c38115180d3113ae3f1e5e3971b58249eefcd219800da2a92c",
+    "subject/tfm_dummy_partition.yaml": "464d48c0f4eebf68738ab2dfe6f855459ee67cd1d7bcfbcdb812ab5d3f395c44",
+    "subject_identity.json": "e1fe416cb5a5b30d5f93cd113292a6eafd74fad95ce1ea6ead8be715a9567ec3"
+  },
+  "steps": [
+    {
+      "command": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=8",
+        "user@192.168.235.134",
+        "mkdir /home/user/trustdrive_ext_20261017T115616Z_e1_current_mpu9250"
+      ],
+      "elapsed_s": 0.34726846870034933,
+      "exit_code": 0,
+      "name": "mkdir"
+    },
+    {
+      "command": [
+        "rsync",
+        "-a",
+        "/home/user/avatar2/Laelaps/revision_artifacts/extensions/20261017T115616Z_e1_current_mpu9250/sources/",
+        "user@192.168.235.134:/home/user/trustdrive_ext_20261017T115616Z_e1_current_mpu9250/source/"
+      ],
+      "elapsed_s": 0.2878654822707176,
+      "exit_code": 0,
+      "name": "copy"
+    },
+    {
+      "command": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=8",
+        "user@192.168.235.134",
+        "git -C /home/user/zephyrproject/zephyr rev-parse HEAD"
+      ],
+      "elapsed_s": 0.222696830984205,
+      "exit_code": 0,
+      "name": "zephyr-version"
+    },
+    {
+      "command": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=8",
+        "user@192.168.235.134",
+        "git -C /home/user/zephyrproject/zephyr status --porcelain"
+      ],
+      "elapsed_s": 0.5199623052030802,
+      "exit_code": 0,
+      "name": "zephyr-dirty"
+    },
+    {
+      "command": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=8",
+        "user@192.168.235.134",
+        "git -C /home/user/zephyrproject/zephyr diff --binary"
+      ],
+      "elapsed_s": 0.29642654210329056,
+      "exit_code": 0,
+      "name": "zephyr-patch"
+    },
+    {
+      "command": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=8",
+        "user@192.168.235.134",
+        "git -C /home/user/zephyrproject/modules/tee/tf-m/trusted-firmware-m rev-parse HEAD"
+      ],
+      "elapsed_s": 0.3195779570378363,
+      "exit_code": 0,
+      "name": "tfm-version"
+    },
+    {
+      "command": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=8",
+        "user@192.168.235.134",
+        "git -C /home/user/zephyrproject/modules/tee/tf-m/trusted-firmware-m status --porcelain"
+      ],
+      "elapsed_s": 0.22316834283992648,
+      "exit_code": 0,
+      "name": "tfm-dirty"
+    },
+    {
+      "command": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=8",
+        "user@192.168.235.134",
+        "git -C /home/user/zephyrproject/modules/tee/tf-m/trusted-firmware-m diff --binary"
+      ],
+      "elapsed_s": 0.23690578108653426,
+      "exit_code": 0,
+      "name": "tfm-patch"
+    },
+    {
+      "command": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=8",
+        "user@192.168.235.134",
+        "git -C /home/user/zephyrproject/modules/hal/nordic rev-parse HEAD"
+      ],
+      "elapsed_s": 0.33384546218439937,
+      "exit_code": 0,
+      "name": "nordic-version"
+    },
+    {
+      "command": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=8",
+        "user@192.168.235.134",
+        "git -C /home/user/zephyrproject/modules/hal/nordic status --porcelain"
+      ],
+      "elapsed_s": 0.2433142401278019,
+      "exit_code": 0,
+      "name": "nordic-dirty"
+    },
+    {
+      "command": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=8",
+        "user@192.168.235.134",
+        "git -C /home/user/zephyrproject/modules/hal/nordic diff --binary"
+      ],
+      "elapsed_s": 0.22480655601248145,
+      "exit_code": 0,
+      "name": "nordic-patch"
+    },
+    {
+      "command": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=8",
+        "user@192.168.235.134",
+        "/home/user/zephyrproject/zephyr-sdk-0.17.0/arm-zephyr-eabi/bin/arm-zephyr-eabi-gcc --version"
+      ],
+      "elapsed_s": 0.1999185341410339,
+      "exit_code": 0,
+      "name": "compiler"
+    },
+    {
+      "command": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=8",
+        "user@192.168.235.134",
+        "env ZEPHYR_BASE=/home/user/zephyrproject/zephyr ZEPHYR_SDK_INSTALL_DIR=/home/user/zephyrproject/zephyr-sdk-0.17.0 cmake -S /home/user/trustdrive_ext_20261017T115616Z_e1_current_mpu9250/source/app -B /home/user/trustdrive_ext_20261017T115616Z_e1_current_mpu9250/build -GNinja -DBOARD=nrf5340dk/nrf5340/cpuapp/ns -DPython3_EXECUTABLE=/home/user/zephyrproject/.venv/bin/python3"
+      ],
+      "elapsed_s": 7.865934217348695,
+      "exit_code": 0,
+      "name": "configure"
+    },
+    {
+      "command": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=8",
+        "user@192.168.235.134",
+        "cmake --build /home/user/trustdrive_ext_20261017T115616Z_e1_current_mpu9250/build -j4"
+      ],
+      "elapsed_s": 21.77062189998105,
+      "exit_code": 0,
+      "name": "compile"
+    },
+    {
+      "command": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=8",
+        "user@192.168.235.134",
+        "test -f /home/user/trustdrive_ext_20261017T115616Z_e1_current_mpu9250/build/zephyr/zephyr.elf"
+      ],
+      "elapsed_s": 0.5089252153411508,
+      "exit_code": 0,
+      "name": "exists-zephyr.elf"
+    },
+    {
+      "command": [
+        "rsync",
+        "-a",
+        "user@192.168.235.134:/home/user/trustdrive_ext_20261017T115616Z_e1_current_mpu9250/build/zephyr/zephyr.elf",
+        "/home/user/avatar2/Laelaps/revision_artifacts/extensions/20261017T115616Z_e1_current_mpu9250/zephyr.elf"
+      ],
+      "elapsed_s": 0.25418904004618526,
+      "exit_code": 0,
+      "name": "fetch-zephyr.elf"
+    },
+    {
+      "command": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=8",
+        "user@192.168.235.134",
+        "test -f /home/user/trustdrive_ext_20261017T115616Z_e1_current_mpu9250/build/zephyr/zephyr.hex"
+      ],
+      "elapsed_s": 0.3581913090310991,
+      "exit_code": 0,
+      "name": "exists-zephyr.hex"
+    },
+    {
+      "command": [
+        "rsync",
+        "-a",
+        "user@192.168.235.134:/home/user/trustdrive_ext_20261017T115616Z_e1_current_mpu9250/build/zephyr/zephyr.hex",
+        "/home/user/avatar2/Laelaps/revision_artifacts/extensions/20261017T115616Z_e1_current_mpu9250/zephyr.hex"
+      ],
+      "elapsed_s": 0.22297223703935742,
+      "exit_code": 0,
+      "name": "fetch-zephyr.hex"
+    },
+    {
+      "command": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=8",
+        "user@192.168.235.134",
+        "test -f /home/user/trustdrive_ext_20261017T115616Z_e1_current_mpu9250/build/zephyr/zephyr.bin"
+      ],
+      "elapsed_s": 0.20177517225965858,
+      "exit_code": 0,
+      "name": "exists-zephyr.bin"
+    },
+    {
+      "command": [
+        "rsync",
+        "-a",
+        "user@192.168.235.134:/home/user/trustdrive_ext_20261017T115616Z_e1_current_mpu9250/build/zephyr/zephyr.bin",
+        "/home/user/avatar2/Laelaps/revision_artifacts/extensions/20261017T115616Z_e1_current_mpu9250/zephyr.bin"
+      ],
+      "elapsed_s": 0.4163827779702842,
+      "exit_code": 0,
+      "name": "fetch-zephyr.bin"
+    },
+    {
+      "command": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=8",
+        "user@192.168.235.134",
+        "test -f /home/user/trustdrive_ext_20261017T115616Z_e1_current_mpu9250/build/zephyr/zephyr.map"
+      ],
+      "elapsed_s": 0.21392157580703497,
+      "exit_code": 0,
+      "name": "exists-zephyr.map"
+    },
+    {
+      "command": [
+        "rsync",
+        "-a",
+        "user@192.168.235.134:/home/user/trustdrive_ext_20261017T115616Z_e1_current_mpu9250/build/zephyr/zephyr.map",
+        "/home/user/avatar2/Laelaps/revision_artifacts/extensions/20261017T115616Z_e1_current_mpu9250/zephyr.map"
+      ],
+      "elapsed_s": 0.19205069495365024,
+      "exit_code": 0,
+      "name": "fetch-zephyr.map"
+    },
+    {
+      "command": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=8",
+        "user@192.168.235.134",
+        "test -f /home/user/trustdrive_ext_20261017T115616Z_e1_current_mpu9250/build/zephyr/zephyr.dts"
+      ],
+      "elapsed_s": 0.18652716325595975,
+      "exit_code": 0,
+      "name": "exists-zephyr.dts"
+    },
+    {
+      "command": [
+        "rsync",
+        "-a",
+        "user@192.168.235.134:/home/user/trustdrive_ext_20261017T115616Z_e1_current_mpu9250/build/zephyr/zephyr.dts",
+        "/home/user/avatar2/Laelaps/revision_artifacts/extensions/20261017T115616Z_e1_current_mpu9250/zephyr.dts"
+      ],
+      "elapsed_s": 0.2290935111232102,
+      "exit_code": 0,
+      "name": "fetch-zephyr.dts"
+    },
+    {
+      "command": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=8",
+        "user@192.168.235.134",
+        "test -f /home/user/trustdrive_ext_20261017T115616Z_e1_current_mpu9250/build/zephyr/.config"
+      ],
+      "elapsed_s": 0.17707006121054292,
+      "exit_code": 0,
+      "name": "exists-zephyr.config"
+    },
+    {
+      "command": [
+        "rsync",
+        "-a",
+        "user@192.168.235.134:/home/user/trustdrive_ext_20261017T115616Z_e1_current_mpu9250/build/zephyr/.config",
+        "/home/user/avatar2/Laelaps/revision_artifacts/extensions/20261017T115616Z_e1_current_mpu9250/zephyr.config"
+      ],
+      "elapsed_s": 0.21605115197598934,
+      "exit_code": 0,
+      "name": "fetch-zephyr.config"
+    },
+    {
+      "command": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=8",
+        "user@192.168.235.134",
+        "test -f /home/user/trustdrive_ext_20261017T115616Z_e1_current_mpu9250/build/tfm/bin/tfm_s.elf"
+      ],
+      "elapsed_s": 0.374744342174381,
+      "exit_code": 0,
+      "name": "exists-tfm_s.elf"
+    },
+    {
+      "command": [
+        "rsync",
+        "-a",
+        "user@192.168.235.134:/home/user/trustdrive_ext_20261017T115616Z_e1_current_mpu9250/build/tfm/bin/tfm_s.elf",
+        "/home/user/avatar2/Laelaps/revision_artifacts/extensions/20261017T115616Z_e1_current_mpu9250/tfm_s.elf"
+      ],
+      "elapsed_s": 0.2416714858263731,
+      "exit_code": 0,
+      "name": "fetch-tfm_s.elf"
+    },
+    {
+      "command": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=8",
+        "user@192.168.235.134",
+        "test -f /home/user/trustdrive_ext_20261017T115616Z_e1_current_mpu9250/build/zephyr/tfm_merged.hex"
+      ],
+      "elapsed_s": 0.21761913178488612,
+      "exit_code": 0,
+      "name": "exists-tfm_merged.hex"
+    },
+    {
+      "command": [
+        "rsync",
+        "-a",
+        "user@192.168.235.134:/home/user/trustdrive_ext_20261017T115616Z_e1_current_mpu9250/build/zephyr/tfm_merged.hex",
+        "/home/user/avatar2/Laelaps/revision_artifacts/extensions/20261017T115616Z_e1_current_mpu9250/tfm_merged.hex"
+      ],
+      "elapsed_s": 0.20026209112256765,
+      "exit_code": 0,
+      "name": "fetch-tfm_merged.hex"
+    }
+  ]
+}

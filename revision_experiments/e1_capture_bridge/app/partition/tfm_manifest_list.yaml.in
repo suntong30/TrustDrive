@@ -1,0 +1,11 @@
+{
+  "description": "New bounded DVP capture adapter with software protocol fixture",
+  "type": "manifest_list", "version_major": 0, "version_minor": 1, "pid": 1000,
+  "manifest_list": [{
+    "description": "Explicitly synthetic camera input", "short_name": "TFM_E1CAPTURE",
+    "manifest": "${APPLICATION_SOURCE_DIR}/partition/tfm_e1capture_partition.yaml",
+    "output_path": "${TFM_BINARY_DIR}/partition", "tfm_partition_ipc": true,
+    "version_major": 0, "version_minor": 1,
+    "linker_pattern": {"library_list": ["*tfm_*partition_e1capture.*"]}
+  }]
+}

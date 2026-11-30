@@ -1,0 +1,8 @@
+ild v4.0.0-rc1 ***
+Configured for one-shot polling sample.
+[0:00:00.531]:23.2324 Cel
+  accel -0.602142 -0.304064 9.570821 m/s/s
+  gyro  -0.049562 0.005595 0.019185 rad/s
+FINISH polling sample: 0
+*** Booting Zephyr OS build v4.0.0-rc1 ***
+TD_DMA_END,case=0,phase=50

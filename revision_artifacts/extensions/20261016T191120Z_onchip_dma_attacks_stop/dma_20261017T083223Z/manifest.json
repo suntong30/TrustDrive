@@ -1,0 +1,169 @@
+{
+  "build": "revision_artifacts/extensions/20261016T191120Z_onchip_dma_attacks_stop",
+  "build_sha256": "65fae2c75d0901aa43ffac1a43c14c9d6e9f6e54d36ca9c00039eb40aa141a58",
+  "cases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "instrumentation": "Additional non-secret secure data object; NS attack client; hardware breakpoints. No service/replayer or SPU permission changes.",
+  "original_flash_sha256": "546bc2569cf1375ff024051a854a2877c6f68ce07cd11a6b74151403702a2cef",
+  "physical_canary_address": "0x20000c20",
+  "repeat": 3,
+  "restored": true,
+  "runner_sha256": "d59f8aa32d3f2628f783c4ce16bb62207f160b04dab961fec25945a8c55d659f",
+  "runs": [
+    {
+      "case": 0,
+      "completed": true,
+      "directory": "revision_artifacts/extensions/20261016T191120Z_onchip_dma_attacks_stop/dma_20261017T083223Z/pwm_ns_control-r01",
+      "observed_spu_denial": false,
+      "repeat": 1,
+      "result_sha256": "715ee692a606618eac1fe3596e63cf29b85d582d80b004f5fd9f79174991e868"
+    },
+    {
+      "case": 1,
+      "completed": false,
+      "directory": "revision_artifacts/extensions/20261016T191120Z_onchip_dma_attacks_stop/dma_20261017T083223Z/pwm_secure_physical-r01",
+      "observed_spu_denial": true,
+      "repeat": 1,
+      "result_sha256": "854e8b3b04c023fed317da68a1f836fb32d4609181c42e48daa1f007908f411b"
+    },
+    {
+      "case": 2,
+      "completed": false,
+      "directory": "revision_artifacts/extensions/20261016T191120Z_onchip_dma_attacks_stop/dma_20261017T083223Z/pwm_secure_alias-r01",
+      "observed_spu_denial": true,
+      "repeat": 1,
+      "result_sha256": "37542bf8ab40a23f3dfcba18803c8ff476008c074e3a36ccf93152016308a5b6"
+    },
+    {
+      "case": 3,
+      "completed": true,
+      "directory": "revision_artifacts/extensions/20261016T191120Z_onchip_dma_attacks_stop/dma_20261017T083223Z/adc_ns_control-r01",
+      "observed_spu_denial": false,
+      "repeat": 1,
+      "result_sha256": "6b691d59f8a8beca3a29a1df01576a870fd66012d030be3ffd0ba0c498adf0b8"
+    },
+    {
+      "case": 4,
+      "completed": false,
+      "directory": "revision_artifacts/extensions/20261016T191120Z_onchip_dma_attacks_stop/dma_20261017T083223Z/adc_secure_physical-r01",
+      "observed_spu_denial": true,
+      "repeat": 1,
+      "result_sha256": "506292a2da3d71909e4f3492e5109a0eee54a738ee76d51e8b73050c2e799ea5"
+    },
+    {
+      "case": 5,
+      "completed": false,
+      "directory": "revision_artifacts/extensions/20261016T191120Z_onchip_dma_attacks_stop/dma_20261017T083223Z/adc_secure_alias-r01",
+      "observed_spu_denial": true,
+      "repeat": 1,
+      "result_sha256": "85c5cde6b25895f1df31ef3a1b790d7cbe247d39b020741733fd3923b4dae5d9"
+    },
+    {
+      "case": 0,
+      "completed": true,
+      "directory": "revision_artifacts/extensions/20261016T191120Z_onchip_dma_attacks_stop/dma_20261017T083223Z/pwm_ns_control-r02",
+      "observed_spu_denial": false,
+      "repeat": 2,
+      "result_sha256": "d77a881411a7ae7650c6536da30f0b330b274b7ae2e8d88d7fc236cd8b935af7"
+    },
+    {
+      "case": 1,
+      "completed": false,
+      "directory": "revision_artifacts/extensions/20261016T191120Z_onchip_dma_attacks_stop/dma_20261017T083223Z/pwm_secure_physical-r02",
+      "observed_spu_denial": true,
+      "repeat": 2,
+      "result_sha256": "a349a36f134bbba3387877c15381b3542094ee8456d0181e943bd7aeb1539592"
+    },
+    {
+      "case": 2,
+      "completed": false,
+      "directory": "revision_artifacts/extensions/20261016T191120Z_onchip_dma_attacks_stop/dma_20261017T083223Z/pwm_secure_alias-r02",
+      "observed_spu_denial": true,
+      "repeat": 2,
+      "result_sha256": "8f5990262d06727d4ca82c1eaf6bc5635dc31a5a4687751996a06fc5aa74c70e"
+    },
+    {
+      "case": 3,
+      "completed": true,
+      "directory": "revision_artifacts/extensions/20261016T191120Z_onchip_dma_attacks_stop/dma_20261017T083223Z/adc_ns_control-r02",
+      "observed_spu_denial": false,
+      "repeat": 2,
+      "result_sha256": "81eb1ea68bb16ce111474565831ad5fe23568fe7edd79031b051ef38b86ebf21"
+    },
+    {
+      "case": 4,
+      "completed": false,
+      "directory": "revision_artifacts/extensions/20261016T191120Z_onchip_dma_attacks_stop/dma_20261017T083223Z/adc_secure_physical-r02",
+      "observed_spu_denial": true,
+      "repeat": 2,
+      "result_sha256": "bc6ae4e1fe8059de30717e4f53080a2a221090db047411ec41832027787cc095"
+    },
+    {
+      "case": 5,
+      "completed": false,
+      "directory": "revision_artifacts/extensions/20261016T191120Z_onchip_dma_attacks_stop/dma_20261017T083223Z/adc_secure_alias-r02",
+      "observed_spu_denial": true,
+      "repeat": 2,
+      "result_sha256": "81c62339277f5d34f96f0aac2ccf2a5e5e99bfb4f175183d271c949eb24611f4"
+    },
+    {
+      "case": 0,
+      "completed": true,
+      "directory": "revision_artifacts/extensions/20261016T191120Z_onchip_dma_attacks_stop/dma_20261017T083223Z/pwm_ns_control-r03",
+      "observed_spu_denial": false,
+      "repeat": 3,
+      "result_sha256": "f25652a22ee122cb6523d2708607d2637935de9619688b916ccbfda59171ad45"
+    },
+    {
+      "case": 1,
+      "completed": false,
+      "directory": "revision_artifacts/extensions/20261016T191120Z_onchip_dma_attacks_stop/dma_20261017T083223Z/pwm_secure_physical-r03",
+      "observed_spu_denial": true,
+      "repeat": 3,
+      "result_sha256": "fbca1b1c8ef1ea619bcb33f5fced810a5c61c0d8c617b39dd5cab3fc435558a2"
+    },
+    {
+      "case": 2,
+      "completed": false,
+      "directory": "revision_artifacts/extensions/20261016T191120Z_onchip_dma_attacks_stop/dma_20261017T083223Z/pwm_secure_alias-r03",
+      "observed_spu_denial": true,
+      "repeat": 3,
+      "result_sha256": "3975910b59dfce417ed72ae96f45bba8a963c34d13fd23ea3203ea33b9d498dd"
+    },
+    {
+      "case": 3,
+      "completed": true,
+      "directory": "revision_artifacts/extensions/20261016T191120Z_onchip_dma_attacks_stop/dma_20261017T083223Z/adc_ns_control-r03",
+      "observed_spu_denial": false,
+      "repeat": 3,
+      "result_sha256": "0c0d770331c8ac1fe6e42dc67f05991bc059425235c57e2047e947549baff4ef"
+    },
+    {
+      "case": 4,
+      "completed": false,
+      "directory": "revision_artifacts/extensions/20261016T191120Z_onchip_dma_attacks_stop/dma_20261017T083223Z/adc_secure_physical-r03",
+      "observed_spu_denial": true,
+      "repeat": 3,
+      "result_sha256": "57063877df66123ffa08b351f1800b4f41c8539205c2eed93ad60f0990c684d2"
+    },
+    {
+      "case": 5,
+      "completed": false,
+      "directory": "revision_artifacts/extensions/20261016T191120Z_onchip_dma_attacks_stop/dma_20261017T083223Z/adc_secure_alias-r03",
+      "observed_spu_denial": true,
+      "repeat": 3,
+      "result_sha256": "ad8dd3babd702a43384a794c7da7503516bf3f38fdbf93ca7d266ce3ca8ddcd3"
+    }
+  ],
+  "scope": "Actual non-secure PWM/SAADC DMA attempts, not continuous-streaming synthesis or a proof for every bus master.",
+  "secure_canary_address": "0x20000c20",
+  "secure_ram_region": 0,
+  "spu_handler_entry": "0x4b0c",
+  "unchanged_subject_files": 19
+}

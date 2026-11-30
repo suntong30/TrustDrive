@@ -1,0 +1,6 @@
+ M platform/ext/target/nordic_nrf/common/core/plat_test.c
+ M platform/ext/target/nordic_nrf/common/core/target_cfg.c
+ M platform/ext/target/nordic_nrf/common/nrf5340/tfm_interrupts.c
+ M platform/ext/target/nordic_nrf/common/nrf5340/tfm_peripherals_config_nrf5340_application.h
+ M platform/ext/target/nordic_nrf/common/nrf5340/tfm_peripherals_def.h
+ M platform/include/tfm_plat_test.h

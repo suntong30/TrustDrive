@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "elf_sha256": "f9e5ec67c958f1a537ba4b36b83b6cfeaae4e1ffb8dc6b48559ea600843985f4",
+  "scope_sha256": "6709688ae63e3f500ce536b72cb673e89016e189489b71fa1d9a217727b6b10e",
+  "contract_id": "fixed_sample_fetch_two_sram_messages_valid_nonblocking_nrfx_configuration",
+  "method": "Post-capture manual binary audit, with mechanically checked image, scope, literals, instruction anchors and observation contradictions. Not an automated reachability proof or a hardware infeasibility oracle.",
+  "assumptions": [
+    "The measured entry remains mpu6050_sample_fetch with its original direct/declared callback closure. No functions are removed from the raw scope.",
+    "The pinned caller constructs exactly two messages: one-byte TX and fourteen-byte RX, flags 0 and 7, using live stack buffers in SRAM. These arguments are unchanged except for the explicitly tested seven-bit address faults.",
+    "Driver configuration is the initialized configuration of this image: the non-NULL event_handler installed from the read-only configuration remains unchanged during the transaction.",
+    "Stack objects, descriptors, configuration and NRFX bookkeeping are not corrupted or concurrently rewritten by unrelated code. Hardware error/status/count values remain unconstrained by this audit.",
+    "Busy, timeout, hardware NACK, partial transfers and unobserved interrupt interleavings are retained. This audit does not prove enforcement by generated runtime guards.",
+    "The extended tests prepare held-busy state through the original NRFX HOLD_XFER API before the measured entry, coalesce physical ERROR/STOP through DPPI, or mask SERIAL1 while retaining RTC. Busy rejection precedes descriptor replacement and invokes no ISR; all submitted measured descriptors still have flags 0/32. No exclusion edges or ranges change for these extensions."
+  ],
+  "required_symbols": {
+    "mpu6050_sample_fetch": "0x69b8",
+    "i2c_nrfx_twim_transfer": "0x2410",
+    "i2c_nrfx_twim_msg_transfer": "0x2598",
+    "nrfx_twim_xfer": "0x3d58",
+    "nrfx_twim_1_irq_handler": "0x40a8",
+    "xfer_completeness_check": "0x6e96"
+  },
+  "required_words": {
+    "0x7cbc": "0x768c",
+    "0x7cc0": "0x68",
+    "0x7c58": "0x50009000",
+    "0x7c70": "0x23d9",
+    "0x7c80": "0x20000467",
+    "0x7c84": "0xffff",
+    "0x3e4a": "0x02629979",
+    "0x6ea4": "0x02192521"
+  },
+  "rules": [
+    {
+      "id": "fixed_message_flags",
+      "reason": "Both message flags have ten-bit-address bit clear. The only message with a successor is the first TX (flags=0, STOP clear). Its successor is RX with RESTART, so the concatenation condition is false.",
+      "evidence_pcs": ["0x6986", "0x6990", "0x6992", "0x6994", "0x6998", "0x69ae", "0x2458", "0x2464", "0x2468", "0x2476"],
+      "edges": [["0x245a", "0x2548"], ["0x2466", "0x247c"], ["0x247a", "0x248e"]]
+    },
+    {
+      "id": "direct_sram_buffers_without_concatenation",
+      "depends_on": ["fixed_message_flags"],
+      "reason": "The accumulator starts at zero and stays zero because neither message is concatenated and both original payload pointers are SRAM stack addresses. The bounce/concatenation block cannot execute, irrespective of hardware completion or failure.",
+      "evidence_pcs": ["0x69cc", "0x69d2", "0x6984", "0x6988", "0x243e", "0x244c", "0x247c", "0x247e", "0x2482", "0x2518"],
+      "edges": [["0x247c", "0x2488"], ["0x2486", "0x2488"], ["0x249e", "0x24a0"], ["0x249e", "0x254e"], ["0x24a2", "0x24a4"], ["0x24a2", "0x24b0"], ["0x24ba", "0x24bc"], ["0x24ba", "0x251a"], ["0x24bc", "0x24be"], ["0x24bc", "0x2504"]]
+    },
+    {
+      "id": "no_bounce_copyback",
+      "depends_on": ["direct_sram_buffers_without_concatenation"],
+      "reason": "The RX stack pointer differs from the fixed global concatenation buffer 0x20000467. Therefore copyback and its loop do not execute. Both in-scope memcpy callsites are inside the excluded bounce/copyback regions.",
+      "evidence_pcs": ["0x241c", "0x24aa", "0x24c2", "0x251e", "0x2520", "0x2536", "0x2544"],
+      "edges": [["0x2520", "0x2522"], ["0x2544", "0x2546"], ["0x2544", "0x2526"]],
+      "unreachable_functions": ["memcpy"]
+    },
+    {
+      "id": "fixed_message_lengths_within_maxcnt",
+      "reason": "The two fixed lengths, 1 and 14, are no greater than the read-only configured maximum 65535. This is a software request-size check, not a claim about the physical number of received bytes.",
+      "evidence_pcs": ["0x6986", "0x698c", "0x69ca", "0x69d0", "0x25c2", "0x25c6"],
+      "edges": [["0x25c8", "0x25f4"]]
+    },
+    {
+      "id": "positive_primary_length_in_sram",
+      "reason": "NRFX receives the same positive 1/14-byte primary lengths and SRAM stack buffers. The zero-length and non-SRAM request rejection paths are incompatible with these constructed arguments.",
+      "evidence_pcs": ["0x25bc", "0x25c4", "0x3d72", "0x3d76", "0x3d78", "0x3d7e", "0x3eba", "0x3ebe"],
+      "edges": [["0x3d76", "0x3d86"], ["0x3d82", "0x4090"], ["0x3ebe", "0x3ec0"], ["0x3ec2", "0x3ec6"], ["0x3ec2", "0x403c"]]
+    },
+    {
+      "id": "only_single_tx_or_rx_types",
+      "reason": "msg_transfer constructs NRFX type = flags & 1, so only type 0 or 1 is possible. Secondary-buffer checks, compound TXTX/TXRX dispatch arms and invalid-type dispatch cannot execute. Jump-table bytes are independently checked; physical single-transfer completeness checks are retained.",
+      "evidence_pcs": ["0x25b0", "0x25b4", "0x3d86", "0x3d88", "0x3d8a", "0x3e3e", "0x3e46", "0x3ea2", "0x6e96", "0x6ea0"],
+      "edges": [["0x3d8c", "0x3d8e"], ["0x3d98", "0x3d9c"], ["0x3d98", "0x4090"], ["0x3e42", "0x3f8e"], ["0x3e72", "0x3e74"], ["0x3e72", "0x3e66"], ["0x3ea6", "0x3eca"], ["0x6e9e", "0x6ef4"], ["0x6eac", "0x6eae"], ["0x6eac", "0x6eb8"], ["0x6eb6", "0x6eb8"], ["0x6eb6", "0x6ec8"], ["0x6ebc", "0x6ebe"], ["0x6ebc", "0x6ef4"], ["0x6ede", "0x6ee0"], ["0x6ede", "0x6ec8"]]
+    },
+    {
+      "id": "no_hold_or_suspend_flag",
+      "reason": "For a successfully submitted measured request, the NRFX flags computed from message STOP are exactly 32 or 0: HOLD bit 8 and SUSPEND bit 64 are clear, including in the ISR descriptor. The held-busy preparation has flag 8 but returns at the earlier retained busy edge, without reaching any flag test or ISR. Thus these exclusions do not remove busy rejection.",
+      "evidence_pcs": ["0x25ca", "0x25ce", "0x25d4", "0x3df2", "0x3e96", "0x3ee4", "0x4102", "0x4104"],
+      "edges": [["0x3ea0", "0x3eca"], ["0x3ee8", "0x3ef8"], ["0x4106", "0x411e"]]
+    },
+    {
+      "id": "nonblocking_handler_installed",
+      "reason": "The initialized non-NULL callback from read-only configuration remains installed. Null-handler-only blocking loops and blocking error extraction do not execute. The ISR error paths and semaphore timeout/recovery path are NOT excluded.",
+      "evidence_pcs": ["0x3d66", "0x3e9a", "0x3eb0", "0x3ed2", "0x3ed4", "0x3fbe", "0x41aa"],
+      "edges": [["0x3eb2", "0x3f94"], ["0x3ed6", "0x403c"], ["0x3fc0", "0x3fc4"]],
+      "unreachable_ranges": [["0x3f94", "0x3fba"], ["0x3fc4", "0x4020"], ["0x403c", "0x4090"]]
+    },
+    {
+      "id": "no_repeated_or_suppressed_callback_flags",
+      "reason": "NRFX flags 0/32 have bits 4 and 16 clear. The stored repeated field is consequently zero. Only flag-dependent branches and their exclusive interior tests are removed; status/error/count dependent alternatives remain.",
+      "evidence_pcs": ["0x25d4", "0x3df2", "0x3df8", "0x3dfc", "0x411e", "0x4126", "0x413a", "0x4192", "0x419e", "0x41c4"],
+      "edges": [["0x4122", "0x4170"], ["0x413a", "0x413c"], ["0x4140", "0x4142"], ["0x4140", "0x415a"], ["0x4196", "0x419c"], ["0x41a0", "0x41a2"], ["0x41a8", "0x41aa"], ["0x41a8", "0x40fa"], ["0x41c8", "0x41e0"]]
+    }
+  ]
+}

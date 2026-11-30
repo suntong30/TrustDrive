@@ -1,0 +1,72 @@
+{
+  "binary_sha256": "3220c02bcdcb14165f5eed69f42a31102f95b7e2ea90ead98e87f3a5de3223e5",
+  "cases": [
+    "normal",
+    "address_nack",
+    "receive_nack",
+    "short_rx",
+    "coalesced_nack",
+    "held_busy",
+    "irq_timeout"
+  ],
+  "created_utc": "2026-09-15T08:21:35Z",
+  "elf_sha256": "f9e5ec67c958f1a537ba4b36b83b6cfeaae4e1ffb8dc6b48559ea600843985f4",
+  "native_branch_witnesses_required": true,
+  "original_flash_restored": true,
+  "original_flash_sha256": "546bc2569cf1375ff024051a854a2877c6f68ce07cd11a6b74151403702a2cef",
+  "probe_serial": "1050037842",
+  "qemu_binary_sha256": "a1ff4ca93c4fe254ea816796fefbab313145a6f49a077e989e1a188ed777de7b",
+  "repeat": 3,
+  "scope": {
+    "elf_sha256": "f9e5ec67c958f1a537ba4b36b83b6cfeaae4e1ffb8dc6b48559ea600843985f4",
+    "frozen_before_campaign": true,
+    "indirect_notes": "Two callback targets resolved from this ELF/config. Remaining indirect sites are reported, not removed.",
+    "metric": "binary conditional branch outcomes, not all CFG paths",
+    "transactions": [
+      {
+        "entry": "0x69b8",
+        "excluded_functions": {},
+        "exits": [
+          "0x6a18"
+        ],
+        "functions": [
+          "mpu6050_sample_fetch",
+          "nrfx_twim_1_irq_handler"
+        ],
+        "indirect_targets": {
+          "0x41b0": [
+            "event_handler@0x23d8"
+          ],
+          "0x69b2": [
+            "i2c_nrfx_twim_transfer"
+          ]
+        },
+        "limitations": "Includes direct RTOS callees, not asynchronous system-tick/exception execution. No contract edge exclusions.",
+        "name": "mpu6050_sample_fetch_with_driver_callees",
+        "trace_window": {
+          "end_reasons": [
+            "transaction_exit_0x6a18"
+          ],
+          "start_reason": "transaction_entry_0x69b8"
+        }
+      }
+    ]
+  },
+  "scope_sha256": "6709688ae63e3f500ce536b72cb673e89016e189489b71fa1d9a217727b6b10e",
+  "source_sha256": {
+    "armv7m_nvic.c": "2c693c0ed0d3abab612ec3491afe7f1691f4cd857c094a2e8e673c81be8fae51",
+    "capture_evidence.py": "4c8325df5e37ba7a9de32eb4882fa473b12a6495a515ddac57ed63a732ff80af",
+    "driver.py": "2034c237e4e2fcc5ba78fde86e4be8353f73515b30b31dd372bf3aa9bf94c9b5",
+    "misc.json": "c16352db1c1b384d940351c063505759beab68d76110dee6d513fef311363764",
+    "mpu6050_campaign.py": "6b363c0f14df89371fbe471a81e784b506bc4592f69649ba14c71e5178d9cc5d",
+    "mpu_context.S": "b6ba13e0de5ebf64f7f96d887c486360c0b1a91f793d94159efc244b0a99396d",
+    "mpu_revision.py": "f8182fb5ea6550d33f4e3b0531f1cae3beaffac5e3087287e0926236934ace81",
+    "mpu_timeout_revision.py": "ea0608839425629f18f7ce4cbb496282ba39b5fbd3878c2c5eb060d34856bae7",
+    "peripheral.py": "c2c257a6653ef370618d3f3b8036783469fea739bbde6692a0861d0a84530e68",
+    "placement.py": "61bb4854d2b481585ac91b35c5a5bb78623b19a95d0cd5db5e9db11e53087ff9",
+    "placement_policy.py": "3f115e5a2dab6c7ce661d779ff8f796c8e1c085df6eee2104618040156826d54",
+    "run_mpu6050_revision.py": "40451277ee8c5d632a8bf6dedd8fae048dcc247b6a32fc0252b61c34701b7908",
+    "run_tfm_probe.py": "578c2854743b2e8dfdb35f31056180358383a8e718fed668da958e2d1dd5abf9",
+    "trustdrive_edge_coverage.py": "324bbb7e2459a210a89e1b243cd7081e85b70c25b97f6c028618ea39631373a2"
+  }
+}

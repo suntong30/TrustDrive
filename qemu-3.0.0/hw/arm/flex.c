@@ -769,10 +769,26 @@ static const TypeInfo mps2_flex_info = {
     .class_init = mps2_an511_class_init,
 };
 
+static void mps2_m33_class_init(ObjectClass *oc, void *data)
+{
+    MachineClass *mc = MACHINE_CLASS(oc);
+
+    mc->desc = "ARM FLEX machine for Cortex-M33";
+    mc->default_cpu_type = ARM_CPU_TYPE_NAME("cortex-m33");
+}
+
+/* Keep the historical M4 machine unchanged; M33 recording opts in explicitly. */
+static const TypeInfo mps2_flex_m33_info = {
+    .name = MACHINE_TYPE_NAME("flex-m33"),
+    .parent = TYPE_MPS2_MACHINE,
+    .class_init = mps2_m33_class_init,
+};
+
 static void mps2_machine_init(void)
 {
     type_register_static(&mps2_info);
     type_register_static(&mps2_flex_info);
+    type_register_static(&mps2_flex_m33_info);
 }
 
 type_init(mps2_machine_init);

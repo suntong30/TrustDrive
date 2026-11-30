@@ -1,0 +1,8 @@
+ephyr OS build v4.0.0-rc1 ***
+Configured for one-shot polling sample.
+[0:00:00.535]:23.2529 Cel
+  accel -0.591368 -0.335189 9.670180 m/s/s
+  gyro  -0.049162 0.003197 0.019984 rad/s
+FINISH polling sample: 0
+*** Booting Zephyr OS build v4.0.0-rc1 ***
+TD_DMA_END,case=0,phase=50

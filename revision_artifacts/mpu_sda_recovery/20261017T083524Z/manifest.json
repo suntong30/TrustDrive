@@ -1,0 +1,36 @@
+{
+  "cases": [
+    "held_through_final_read"
+  ],
+  "error": "Stop at unexpected pilot outcome",
+  "evidence_class": "physical_onchip_gpio_fault_stimulus",
+  "original_flash_sha256": "546bc2569cf1375ff024051a854a2877c6f68ce07cd11a6b74151403702a2cef",
+  "paired_recording": true,
+  "repeat": 1,
+  "restored": true,
+  "runs": [
+    {
+      "case": "held_through_final_read",
+      "completed": true,
+      "directory": "revision_artifacts/mpu_sda_recovery/20261017T083524Z/held_through_final_read-r01",
+      "error": "Physical stimulus failed: Actual SDA pad did not reach required level",
+      "native_sha256": "9e548dfe5a1097544a4084e5e8e6062f29568bfcd751844157fb25c766c2f672",
+      "paired_recording_passed": null,
+      "recorded_sha256": "a1f4197a6088455eab3ad22bf811d36f9addafa86b12ba28da29a41063c22e1b",
+      "repeat": 1
+    }
+  ],
+  "scope": "Native selected branch witnesses, optional paired recorder edges, and native post-fault behavior. Not synthesized-template or secure-service coverage; no native-speed performance.",
+  "scope_sha256": "6709688ae63e3f500ce536b72cb673e89016e189489b71fa1d9a217727b6b10e",
+  "source_sha256": {
+    "concolic/concolic/peripheral.py": "468ed08331868f4b2ebcb9e7a54bcb4bdcf8feb8e68a08eece703029fd37e60b",
+    "concolic/concolic/placement.py": "f91f0169758723a1861f047ee75de52b28e98424108d07610e86c34858c9f334",
+    "proj/nrf5340dk/mpu6050_trustdrive/driver.py": "b50d7931dd15ccfb3848bdfa6610dd507a12df989b2967a3c71e59a3d5d6e1df",
+    "proj/nrf5340dk/mpu6050_trustdrive/placement_policy.py": "3f115e5a2dab6c7ce661d779ff8f796c8e1c085df6eee2104618040156826d54",
+    "proj/nrf5340dk/mpu6050_trustdrive/zephyr.bin": "3220c02bcdcb14165f5eed69f42a31102f95b7e2ea90ead98e87f3a5de3223e5",
+    "proj/nrf5340dk/mpu6050_trustdrive/zephyr.elf": "f9e5ec67c958f1a537ba4b36b83b6cfeaae4e1ffb8dc6b48559ea600843985f4",
+    "revision_experiments/mpu_sda_recovery/record_entry.py": "d3a32a952c5dfeab3cfad090206f5369bdc2e4b674c76749dce6fc0fc5e5760e",
+    "revision_experiments/mpu_sda_recovery/stimulus.py": "37c5f6264ffdf48a8d5f41b73fb7e5617e5bf6bd719f1aacb31d84fd342025b2",
+    "tools/run_mpu_sda_recovery.py": "49c0e48ea697f8dd6dcecaba7edb4ee5d133edfbeb62b9ca1ea3e55576368da3"
+  }
+}

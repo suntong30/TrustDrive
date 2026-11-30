@@ -1,0 +1,88 @@
+/home/user/.local/lib/python3.6/site-packages/cffi/cparser.py:165: UserWarning: Global variable 'r' in cdef(): for consistency with C it should have a storage class specifier (usually 'extern')
+  "(usually 'extern')" % (decl.name,))
+INFO    | 2026-10-16 06:19:23,184 | [33mavatar[0m | [33mInitialized Avatar. Output directory is /home/user/avatar2/Laelaps/revision_artifacts/extensions/20261016T060245Z_native_extensions/recording_20261016T061617Z/repeat-01-op-5/recorder[0m
+INFO    | 2026-10-16 06:19:23,884 | [37mpylink.jlink[0m | [37mDevice "NRF5340_XXAA_APP" selected.[0m
+INFO    | 2026-10-16 06:19:23,890 | [37mpylink.jlink[0m | [37mConfigTargetSettings() start[0m
+INFO    | 2026-10-16 06:19:23,890 | [37mpylink.jlink[0m | [37mConfigTargetSettings() end - Took 20us[0m
+INFO    | 2026-10-16 06:19:23,890 | [37mpylink.jlink[0m | [37mInitTarget() start[0m
+INFO    | 2026-10-16 06:19:23,907 | [37mpylink.jlink[0m | [37mInitTarget() end - Took 16.7ms[0m
+INFO    | 2026-10-16 06:19:23,911 | [37mpylink.jlink[0m | [37mFound SW-DP with ID 0x6BA02477[0m
+INFO    | 2026-10-16 06:19:23,946 | [37mpylink.jlink[0m | [37mDPIDR: 0x6BA02477[0m
+INFO    | 2026-10-16 06:19:23,946 | [37mpylink.jlink[0m | [37mCoreSight SoC-400 or earlier[0m
+INFO    | 2026-10-16 06:19:23,946 | [37mpylink.jlink[0m | [37mAP map detection skipped. Manually configured AP map found.[0m
+INFO    | 2026-10-16 06:19:23,946 | [37mpylink.jlink[0m | [37mAP[0]: AHB-AP (IDR: Not set, ADDR: 0x00000000)[0m
+INFO    | 2026-10-16 06:19:23,946 | [37mpylink.jlink[0m | [37mAP[1]: AHB-AP (IDR: Not set, ADDR: 0x00000000)[0m
+INFO    | 2026-10-16 06:19:23,946 | [37mpylink.jlink[0m | [37mAP[2]: MEM-AP (IDR: Not set, ADDR: 0x00000000)[0m
+INFO    | 2026-10-16 06:19:23,947 | [37mpylink.jlink[0m | [37mAP[3]: MEM-AP (IDR: Not set, ADDR: 0x00000000)[0m
+INFO    | 2026-10-16 06:19:23,954 | [37mpylink.jlink[0m | [37mAP[0]: Core found[0m
+INFO    | 2026-10-16 06:19:23,954 | [37mpylink.jlink[0m | [37mAP[0]: AHB-AP ROM base: 0xE00FE000[0m
+INFO    | 2026-10-16 06:19:23,957 | [37mpylink.jlink[0m | [37mCPUID register: 0x410FD214. Implementer code: 0x41 (ARM)[0m
+INFO    | 2026-10-16 06:19:23,957 | [37mpylink.jlink[0m | [37mFeature set: Mainline[0m
+INFO    | 2026-10-16 06:19:23,960 | [37mpylink.jlink[0m | [37mCache: No cache[0m
+INFO    | 2026-10-16 06:19:23,960 | [37mpylink.jlink[0m | [37mFound Cortex-M33 r0p4, Little endian.[0m
+INFO    | 2026-10-16 06:19:24,000 | [37mpylink.jlink[0m | [37mFPUnit: 8 code (BP) slots and 0 literal slots[0m
+INFO    | 2026-10-16 06:19:24,075 | [37mpylink.jlink[0m | [37mSecurity extension: implemented[0m
+INFO    | 2026-10-16 06:19:24,076 | [37mpylink.jlink[0m | [37mSecure debug: enabled[0m
+INFO    | 2026-10-16 06:19:24,076 | [37mpylink.jlink[0m | [37mCoreSight components:[0m
+INFO    | 2026-10-16 06:19:24,076 | [37mpylink.jlink[0m | [37mROMTbl[0] @ E00FE000[0m
+INFO    | 2026-10-16 06:19:24,092 | [37mpylink.jlink[0m | [37m[0][0]: E00FF000 CID B105100D PID 000BB4C9 ROM Table[0m
+INFO    | 2026-10-16 06:19:24,093 | [37mpylink.jlink[0m | [37mROMTbl[1] @ E00FF000[0m
+INFO    | 2026-10-16 06:19:24,114 | [37mpylink.jlink[0m | [37m[1][0]: E000E000 CID B105900D PID 000BBD21 DEVARCH 47702A04 DEVTYPE 00 Cortex-M33[0m
+INFO    | 2026-10-16 06:19:24,125 | [37mpylink.jlink[0m | [37m[1][1]: E0001000 CID B105900D PID 000BBD21 DEVARCH 47701A02 DEVTYPE 00 DWT[0m
+INFO    | 2026-10-16 06:19:24,144 | [37mpylink.jlink[0m | [37m[1][2]: E0002000 CID B105900D PID 000BBD21 DEVARCH 47701A03 DEVTYPE 00 FPB[0m
+INFO    | 2026-10-16 06:19:24,159 | [37mpylink.jlink[0m | [37m[1][3]: E0000000 CID B105900D PID 000BBD21 DEVARCH 47701A01 DEVTYPE 43 ITM[0m
+INFO    | 2026-10-16 06:19:24,171 | [37mpylink.jlink[0m | [37m[1][5]: E0041000 CID B105900D PID 002BBD21 DEVARCH 47724A13 DEVTYPE 13 ETM[0m
+INFO    | 2026-10-16 06:19:24,187 | [37mpylink.jlink[0m | [37m[1][6]: E0042000 CID B105900D PID 000BBD21 DEVARCH 47701A14 DEVTYPE 14 CSS600-CTI[0m
+INFO    | 2026-10-16 06:19:24,201 | [37mpylink.jlink[0m | [37m[0][1]: E0040000 CID B105900D PID 000BBD21 DEVARCH 00000000 DEVTYPE 11 TPIU[0m
+INFO    | 2026-10-16 06:19:24,211 | [37mpylink.jlink[0m | [37mCould not measure total IR len. TDO is constant high.[0m
+INFO    | 2026-10-16 06:19:24,212 | [34mavatar.targets.JLinkTarget0.JLinkProtocol[0m | [34mConnected to JLink target[0m
+INFO    | 2026-10-16 06:19:24,373 | [34mavatar.targets.qemu[0m | [34mQEMU process running[0m
+INFO    | 2026-10-16 06:19:24,603 | [34mavatar.targets.qemu[0m | [34mState changed to to TargetStates.STOPPED[0m
+INFO    | 2026-10-16 06:19:24,604 | [33mavatar[0m | [33mReceived state update of target qemu to TargetStates.STOPPED[0m
+INFO    | 2026-10-16 06:19:24,612 | [34mavatar.targets.qemu[0m | [34mConnected to remote target[0m
+INFO    | 2026-10-16 06:19:24,613 | [33mavatar.targets.qemu.RemoteMemoryProtocol[0m | [33mSuccessfully connected rmp[0m
+INFO    | 2026-10-16 06:19:24,613 | [34mangr.project[0m | [34mLoading binary ./zephyr.bin[0m
+CRITICAL | 2026-10-16 06:19:24,614 | [33mcle.backends[0m | [33mDeprecation warning: the custom_arch parameter has been renamed to arch[0m
+CRITICAL | 2026-10-16 06:19:24,615 | [33mcle.backends[0m | [33mDeprecation warning: the custom_base_addr parameter has been renamed to base_addr[0m
+CRITICAL | 2026-10-16 06:19:24,615 | [33mcle.backends[0m | [33mDeprecation warning: the custom_entry_point parameter has been renamed to entry_point[0m
+WARNING | 2026-10-16 06:19:24,622 | [34mcle.blob[0m | [34mNo base_addr was specified for blob /home/user/avatar2/Laelaps/revision_artifacts/extensions/20261016T060245Z_native_extensions/zephyr.bin, assuming 0[0m
+INFO    | 2026-10-16 06:19:24,623 | [36mcle.loader[0m | [36mMapping /home/user/avatar2/Laelaps/revision_artifacts/extensions/20261016T060245Z_native_extensions/zephyr.bin at 0x0[0m
+INFO    | 2026-10-16 06:19:24,623 | [36mcle.loader[0m | [36mRelocating /home/user/avatar2/Laelaps/revision_artifacts/extensions/20261016T060245Z_native_extensions/zephyr.bin[0m
+INFO    | 2026-10-16 06:19:24,623 | [36mcle.loader[0m | [36mMapping cle##externs at 0x1000000[0m
+INFO    | 2026-10-16 06:19:24,651 | [34mavatar.targets.JLinkTarget0.JLinkProtocol[0m | [34mResetting target[0m
+INFO    | 2026-10-16 06:19:24,675 | [37mpylink.jlink[0m | [37mReset type: NORMAL (https://wiki.segger.com/J-Link_Reset_Strategies)
+[0m
+INFO    | 2026-10-16 06:19:24,687 | [37mpylink.jlink[0m | [37mReset: ARMv8M core with Security Extension enabled detected. Switch to secure domain.[0m
+INFO    | 2026-10-16 06:19:24,690 | [37mpylink.jlink[0m | [37mReset: Halt core after reset via DEMCR.VC_CORERESET.[0m
+INFO    | 2026-10-16 06:19:24,693 | [37mpylink.jlink[0m | [37mReset: Reset device via AIRCR.SYSRESETREQ.[0m
+INFO    | 2026-10-16 06:19:24,815 | [34mavatar.targets.JLinkTarget0.JLinkProtocol[0m | [34mSetting breakpoint at 0x000618[0m
+INFO    | 2026-10-16 06:19:24,816 | [34mavatar.targets.JLinkTarget0.JLinkProtocol[0m | [34mGot BP ID 1[0m
+INFO    | 2026-10-16 06:19:24,817 | [34mavatar.targets.JLinkTarget0.JLinkProtocol[0m | [34mResuming target...[0m
+INFO    | 2026-10-16 06:19:24,829 | [37mpylink.jlink[0m | [37mMemory map 'after startup completion point' is active[0m
+INFO    | 2026-10-16 06:19:24,835 | [34mavatar.targets.JLinkTarget0.JLinkProtocol[0m | [34mAbout to resume target.[0m
+INFO    | 2026-10-16 06:19:24,857 | [35mavatar.targets.JLinkTarget0[0m | [35mState changed to to TargetStates.RUNNING[0m
+INFO    | 2026-10-16 06:19:24,858 | [33mavatar[0m | [33mReceived state update of target JLinkTarget0 to TargetStates.RUNNING[0m
+INFO    | 2026-10-16 06:19:25,108 | [35mavatar.targets.JLinkTarget0[0m | [35mState changed to to TargetStates.STOPPED[0m
+INFO    | 2026-10-16 06:19:25,118 | [33mavatar[0m | [33mReceived state update of target JLinkTarget0 to TargetStates.STOPPED[0m
+INFO    | 2026-10-16 06:19:25,124 | [33mavatar[0m | [33mBreakpoint hit for Target: JLinkTarget0[0m
+INFO    | 2026-10-16 06:19:25,124 | [33mavatar[0m | [33mReceived state update of target JLinkTarget0 to TargetStates.STOPPED[0m
+INFO    | 2026-10-16 06:19:25,699 | [33mavatar[0m | [33mSynchronized Registers[0m
+INFO    | 2026-10-16 06:19:52,150 | [33mavatar[0m | [33mSynchronized Memory Range: ram[0m
+INFO    | 2026-10-16 06:19:52,318 | [34mavatar.targets.qemu[0m | [34mState changed to to TargetStates.RUNNING[0m
+INFO    | 2026-10-16 06:19:52,332 | [33mavatar[0m | [33mReceived state update of target qemu to TargetStates.RUNNING[0m
+INFO    | 2026-10-16 06:19:52,622 | [34mavatar.targets.qemu[0m | [34mState changed to to TargetStates.STOPPED[0m
+INFO    | 2026-10-16 06:19:52,622 | [33mavatar[0m | [33mBreakpoint hit for Target: qemu[0m
+INFO    | 2026-10-16 06:19:52,623 | [33mavatar[0m | [33mReceived state update of target qemu to TargetStates.STOPPED[0m
+INFO    | 2026-10-16 06:19:52,873 | [34mavatar.targets.qemu[0m | [34mState changed to to TargetStates.RUNNING[0m
+INFO    | 2026-10-16 06:19:53,009 | [33mavatar[0m | [33mReceived state update of target qemu to TargetStates.RUNNING[0m
+INFO    | 2026-10-16 06:19:53,073 | [34mavatar.targets.qemu[0m | [34mState changed to to TargetStates.STOPPED[0m
+INFO    | 2026-10-16 06:19:53,074 | [33mavatar[0m | [33mBreakpoint hit for Target: qemu[0m
+INFO    | 2026-10-16 06:19:53,074 | [33mavatar[0m | [33mReceived state update of target qemu to TargetStates.STOPPED[0m
+INFO    | 2026-10-16 06:19:53,206 | [34mavatar.targets.qemu[0m | [34mState changed to to TargetStates.RUNNING[0m
+INFO    | 2026-10-16 06:19:53,207 | [33mavatar[0m | [33mReceived state update of target qemu to TargetStates.RUNNING[0m
+INFO    | 2026-10-16 06:19:53,219 | [34mavatar.targets.qemu[0m | [34mState changed to to TargetStates.STOPPED[0m
+INFO    | 2026-10-16 06:19:53,220 | [33mavatar[0m | [33mBreakpoint hit for Target: qemu[0m
+INFO    | 2026-10-16 06:19:53,220 | [33mavatar[0m | [33mReceived state update of target qemu to TargetStates.STOPPED[0m
+INFO    | 2026-10-16 06:19:53,958 | [34mavatar.targets.JLinkTarget0.JLinkProtocol[0m | [34mJLink target exiting[0m
+cmdline:
+/home/user/avatar2/Laelaps/build/arm-softmmu/qemu-system-arm -machine flex-m33 -singlestep -d unimp,in_asm,exec,nochain -kernel /home/user/avatar2/Laelaps/revision_artifacts/extensions/20261016T060245Z_native_extensions/recording_20261016T061617Z/repeat-01-op-5/recorder/conf.json -gdb tcp::1246 -S -nographic -qmp tcp:127.0.0.1:33460,server,nowait

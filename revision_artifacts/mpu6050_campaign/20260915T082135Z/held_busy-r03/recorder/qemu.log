@@ -1,0 +1,37 @@
+2026-09-15 08:26:42,701 | avatar.targets.qemu.DEBUG | QEMU command line: /home/user/avatar2/Laelaps/build/arm-softmmu/qemu-system-arm -machine flex-m33 -singlestep -d unimp,in_asm,exec,nochain -kernel /home/user/avatar2/Laelaps/revision_artifacts/mpu6050_campaign/20260915T082135Z/held_busy-r03/recorder/conf.json -gdb tcp::1246 -S -nographic -qmp tcp:127.0.0.1:33460,server,nowait
+2026-09-15 08:26:42,701 | avatar.targets.qemu.INFO | QEMU process running
+2026-09-15 08:26:42,708 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: thread-group-added
+2026-09-15 08:26:42,912 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: thread-group-started
+2026-09-15 08:26:42,912 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: thread-created
+2026-09-15 08:26:42,913 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: stopped
+2026-09-15 08:26:42,913 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg UpdateStateMessage from qemu
+2026-09-15 08:26:42,914 | avatar.targets.qemu.INFO | State changed to to TargetStates.STOPPED
+2026-09-15 08:26:42,922 | avatar.targets.qemu.INFO | Connected to remote target
+2026-09-15 08:26:42,923 | avatar.targets.qemu.RemoteMemoryProtocol.INFO | Successfully connected rmp
+2026-09-15 08:26:53,184 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: running
+2026-09-15 08:26:53,184 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg UpdateStateMessage from qemu
+2026-09-15 08:26:53,184 | avatar.targets.qemu.INFO | State changed to to TargetStates.RUNNING
+2026-09-15 08:26:53,187 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: breakpoint-modified
+2026-09-15 08:26:53,189 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: stopped
+2026-09-15 08:26:53,189 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg BreakpointHitMessage from qemu
+2026-09-15 08:26:53,191 | avatar.targets.qemu.INFO | State changed to to TargetStates.STOPPED
+2026-09-15 08:26:53,255 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: running
+2026-09-15 08:26:53,255 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg UpdateStateMessage from qemu
+2026-09-15 08:26:53,256 | avatar.targets.qemu.INFO | State changed to to TargetStates.RUNNING
+2026-09-15 08:26:53,259 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50009308 at 0x3d9e
+2026-09-15 08:26:53,261 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 0, 0 success=True remaining=0
+2026-09-15 08:26:53,261 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 0, 0
+2026-09-15 08:26:53,262 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50009304 at 0x3db8
+2026-09-15 08:26:53,267 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 1, 0 success=True remaining=0
+2026-09-15 08:26:53,267 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 1, 0
+2026-09-15 08:26:53,270 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: breakpoint-modified
+2026-09-15 08:26:53,273 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: stopped
+2026-09-15 08:26:53,273 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg BreakpointHitMessage from qemu
+2026-09-15 08:26:53,273 | avatar.targets.qemu.INFO | State changed to to TargetStates.STOPPED
+2026-09-15 08:26:53,323 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: running
+2026-09-15 08:26:53,323 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg UpdateStateMessage from qemu
+2026-09-15 08:26:53,323 | avatar.targets.qemu.INFO | State changed to to TargetStates.RUNNING
+2026-09-15 08:26:53,327 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: breakpoint-modified
+2026-09-15 08:26:53,330 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: stopped
+2026-09-15 08:26:53,330 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg BreakpointHitMessage from qemu
+2026-09-15 08:26:53,330 | avatar.targets.qemu.INFO | State changed to to TargetStates.STOPPED

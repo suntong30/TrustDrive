@@ -1,0 +1,54 @@
+diff --git a/drivers/sensor/tdk/mpu6050/mpu6050.c b/drivers/sensor/tdk/mpu6050/mpu6050.c
+index ce8d157444f..a7751c724f6 100644
+--- a/drivers/sensor/tdk/mpu6050/mpu6050.c
++++ b/drivers/sensor/tdk/mpu6050/mpu6050.c
+@@ -126,7 +126,7 @@ static int mpu6050_sample_fetch(const struct device *dev,
+ 
+ 	if (i2c_burst_read_dt(&cfg->i2c, MPU6050_REG_DATA_START, (uint8_t *)buf,
+ 			      14) < 0) {
+-		LOG_ERR("Failed to read data sample.");
++		// LOG_ERR("Failed to read data sample.");
+ 		return -EIO;
+ 	}
+ 
+diff --git a/samples/basic/blinky/src/main.c b/samples/basic/blinky/src/main.c
+index 4cab4969d94..cda11db8191 100644
+--- a/samples/basic/blinky/src/main.c
++++ b/samples/basic/blinky/src/main.c
+@@ -9,7 +9,7 @@
+ #include <zephyr/drivers/gpio.h>
+ 
+ /* 1000 msec = 1 sec */
+-#define SLEEP_TIME_MS   1000
++#define SLEEP_TIME_MS   100
+ 
+ /* The devicetree node identifier for the "led0" alias. */
+ #define LED0_NODE DT_ALIAS(led0)
+diff --git a/soc/st/stm32/common/soc_config.c b/soc/st/stm32/common/soc_config.c
+index 83a69f1c0fe..4aa882c75b6 100644
+--- a/soc/st/stm32/common/soc_config.c
++++ b/soc/st/stm32/common/soc_config.c
+@@ -67,6 +67,7 @@ static int st_stm32_common_config(void)
+ 	LL_APB2_GRP1_EnableClock(LL_APB2_GRP1_PERIPH_DBGMCU);
+ #endif /* LL_APB1_GRP1_PERIPH_DBGMCU */
+ 
++# define CONFIG_STM32_ENABLE_DEBUG_SLEEP_STOP
+ #if defined(CONFIG_STM32_ENABLE_DEBUG_SLEEP_STOP)
+ 
+ #if defined(CONFIG_SOC_SERIES_STM32H7X)
+diff --git a/west.yml b/west.yml
+index 5d50af43600..896e18f95bd 100644
+--- a/west.yml
++++ b/west.yml
+@@ -20,9 +20,9 @@ manifest:
+ 
+   remotes:
+     - name: upstream
+-      url-base: https://github.com/zephyrproject-rtos
++      url-base: https://githubfast.com/zephyrproject-rtos
+     - name: babblesim
+-      url-base: https://github.com/BabbleSim
++      url-base: https://githubfast.com/BabbleSim
+ 
+   group-filter: [-babblesim, -optional]
+ 

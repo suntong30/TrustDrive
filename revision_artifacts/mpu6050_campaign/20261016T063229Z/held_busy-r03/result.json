@@ -1,0 +1,141 @@
+{
+  "case": "held_busy",
+  "coverage_file": "held_busy-r03/coverage.json",
+  "driver_completion_matches": true,
+  "native": {
+    "after": "0000000000000e0000000000000000001e050000",
+    "before": "0000000000000e0000000000000000001e050000",
+    "binary_sha256": "3220c02bcdcb14165f5eed69f42a31102f95b7e2ea90ead98e87f3a5de3223e5",
+    "branch_witnesses": [
+      [
+        "0x3db0",
+        "0x3db2"
+      ],
+      [
+        "0x25e0",
+        "0x25e2"
+      ],
+      [
+        "0x24d8",
+        "0x24f2"
+      ]
+    ],
+    "case": "held_busy",
+    "complete": true,
+    "cpuid": 1091555860,
+    "driver_result": 195887104,
+    "elf_sha256": "f9e5ec67c958f1a537ba4b36b83b6cfeaae4e1ffb8dc6b48559ea600843985f4",
+    "fault_setup": {
+      "case": "held_busy",
+      "hardware_setup": "none"
+    },
+    "hardware_events": [],
+    "hardware_image_verified": true,
+    "held_busy_after": 1,
+    "instrumented_host_elapsed_s": 3.9418620499782264,
+    "message_preparations": [],
+    "method": "Native CPU/IRQs with boundary/ISR stops and selected conditional single-steps; not native-speed timing or a full edge trace.",
+    "oracle": {
+      "address_nack_observed": false,
+      "expected_return": -5,
+      "no_transaction_irq": true,
+      "output_unchanged": true,
+      "passed": true,
+      "payload_matches_output": false,
+      "return_matches": true
+    },
+    "payloads": [],
+    "request": {
+      "case": "held_busy",
+      "injected_address": 104,
+      "method": "Change request address before real I2C; no status/data register fabrication.",
+      "original_address": 104,
+      "pc": "0x69d4",
+      "read_length": 14,
+      "register_byte": "3b"
+    },
+    "return_value": -5,
+    "state_preparation": {
+      "arguments": [
+        31832,
+        537395136,
+        8
+      ],
+      "busy": 1,
+      "direct_NRFX_client_preparation": true,
+      "driver_result_before": 195887104,
+      "flags": 8,
+      "function": "0x3d58",
+      "method": "Original nrfx_twim_xfer(TX length=1, HOLD_XFER=8) before measured entry",
+      "pending": {
+        "enabled": 514,
+        "events": {
+          "error": 0,
+          "stopped": 0,
+          "suspended": 0
+        },
+        "pending": false
+      },
+      "return_value": 195887104,
+      "scratch_restored": true,
+      "verified": true
+    }
+  },
+  "passed": true,
+  "recorder": {
+    "control_flow_coverage": "not_yet_measured",
+    "directory": "/home/user/avatar2/Laelaps/revision_artifacts/mpu6050_campaign/20261016T063229Z/held_busy-r03/recorder",
+    "evidence_class": "hardware_backed_recording",
+    "exit_code": 0,
+    "host_elapsed_s": 34.96395047614351,
+    "identity_verified": true,
+    "normal_recording_observed": false,
+    "raw_sensor_buffers": [],
+    "recording_complete": true,
+    "recording_failures": 0,
+    "return_value": 4294967291,
+    "sensor_buffer_readbacks": 0,
+    "synthesis_status": "not_tested",
+    "trace_sha256": "2e8bd72450324d22f0f566cb3fc505caa25c1f02f65212a622389886c2776219"
+  },
+  "recorder_oracle": {
+    "driver_result": 195887104,
+    "oracle": {
+      "address_nack_observed": false,
+      "expected_return": -5,
+      "no_transaction_irq": true,
+      "output_unchanged": true,
+      "passed": true,
+      "payload_matches_output": false,
+      "return_matches": true
+    },
+    "payloads": [],
+    "return_value": -5,
+    "state_preparation": {
+      "arguments": [
+        31832,
+        537395136,
+        8
+      ],
+      "busy": 1,
+      "direct_NRFX_client_preparation": true,
+      "driver_result_before": 195887104,
+      "flags": 8,
+      "function": "0x3d58",
+      "method": "Original nrfx_twim_xfer(TX length=1, HOLD_XFER=8) before measured entry",
+      "pending": {
+        "enabled": 514,
+        "events": {
+          "error": 0,
+          "stopped": 0,
+          "suspended": 0
+        },
+        "pending": false
+      },
+      "return_value": 195887104,
+      "scratch_restored": true,
+      "verified": true
+    }
+  },
+  "repeat": 3
+}

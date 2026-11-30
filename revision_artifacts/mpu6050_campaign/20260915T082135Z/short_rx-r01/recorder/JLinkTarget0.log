@@ -1,0 +1,13 @@
+2026-09-15 08:22:34,836 | avatar.targets.JLinkTarget0.JLinkProtocol.INFO | Connected to JLink target
+2026-09-15 08:22:35,278 | avatar.targets.JLinkTarget0.JLinkProtocol.INFO | Resetting target
+2026-09-15 08:22:35,385 | avatar.targets.JLinkTarget0.JLinkProtocol.INFO | Setting breakpoint at 0x0069b8
+2026-09-15 08:22:35,387 | avatar.targets.JLinkTarget0.JLinkProtocol.INFO | Got BP ID 1
+2026-09-15 08:22:35,388 | avatar.targets.JLinkTarget0.JLinkProtocol.INFO | Resuming target...
+2026-09-15 08:22:35,400 | avatar.targets.JLinkTarget0.JLinkProtocol.INFO | About to resume target.
+2026-09-15 08:22:35,405 | avatar.targets.JLinkTarget0.INFO | State changed to to TargetStates.RUNNING
+2026-09-15 08:22:35,406 | avatar.targets.JLinkTarget0.JLinkProtocol.DEBUG | JLink target has resumed
+2026-09-15 08:22:35,667 | avatar.targets.JLinkTarget0.JLinkProtocol.DEBUG | JLink Target is halting...
+2026-09-15 08:22:35,672 | avatar.targets.JLinkTarget0.INFO | State changed to to TargetStates.STOPPED
+2026-09-15 08:22:35,673 | avatar.targets.JLinkTarget0.JLinkProtocol.DEBUG | JLink target has halted
+2026-09-15 08:22:35,675 | avatar.targets.JLinkTarget0.JLinkProtocol.DEBUG | JLink Target hit breakpoint 1
+2026-09-15 08:22:45,180 | avatar.targets.JLinkTarget0.JLinkProtocol.INFO | JLink target exiting

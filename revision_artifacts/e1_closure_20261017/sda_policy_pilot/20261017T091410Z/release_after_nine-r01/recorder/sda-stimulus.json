@@ -1,0 +1,110 @@
+{
+  "case": "release_after_nine",
+  "evidence_class": "physical_onchip_gpio_fault_stimulus",
+  "events": [
+    {
+      "pc": "0x42b2",
+      "pin_configuration": 1549,
+      "pad_before": 12,
+      "pad_after_setup": 8,
+      "stimulus_address": "0x5084280c",
+      "stimulus_value": 4,
+      "expected_sda": 0,
+      "actual_gpio_load": 8
+    },
+    {
+      "pc": "0x42b2",
+      "pin_configuration": 1549,
+      "pad_before": 8,
+      "pad_after_setup": 8,
+      "stimulus_address": "0x5084280c",
+      "stimulus_value": 4,
+      "expected_sda": 0,
+      "actual_gpio_load": 8
+    },
+    {
+      "pc": "0x42b2",
+      "pin_configuration": 1549,
+      "pad_before": 8,
+      "pad_after_setup": 8,
+      "stimulus_address": "0x5084280c",
+      "stimulus_value": 4,
+      "expected_sda": 0,
+      "actual_gpio_load": 8
+    },
+    {
+      "pc": "0x42b2",
+      "pin_configuration": 1549,
+      "pad_before": 8,
+      "pad_after_setup": 8,
+      "stimulus_address": "0x5084280c",
+      "stimulus_value": 4,
+      "expected_sda": 0,
+      "actual_gpio_load": 8
+    },
+    {
+      "pc": "0x42b2",
+      "pin_configuration": 1549,
+      "pad_before": 8,
+      "pad_after_setup": 8,
+      "stimulus_address": "0x5084280c",
+      "stimulus_value": 4,
+      "expected_sda": 0,
+      "actual_gpio_load": 8
+    },
+    {
+      "pc": "0x42b2",
+      "pin_configuration": 1549,
+      "pad_before": 8,
+      "pad_after_setup": 8,
+      "stimulus_address": "0x5084280c",
+      "stimulus_value": 4,
+      "expected_sda": 0,
+      "actual_gpio_load": 8
+    },
+    {
+      "pc": "0x42b2",
+      "pin_configuration": 1549,
+      "pad_before": 8,
+      "pad_after_setup": 8,
+      "stimulus_address": "0x5084280c",
+      "stimulus_value": 4,
+      "expected_sda": 0,
+      "actual_gpio_load": 8
+    },
+    {
+      "pc": "0x42b2",
+      "pin_configuration": 1549,
+      "pad_before": 8,
+      "pad_after_setup": 8,
+      "stimulus_address": "0x5084280c",
+      "stimulus_value": 4,
+      "expected_sda": 0,
+      "actual_gpio_load": 8
+    },
+    {
+      "pc": "0x42b2",
+      "pin_configuration": 1549,
+      "pad_before": 8,
+      "pad_after_setup": 8,
+      "stimulus_address": "0x5084280c",
+      "stimulus_value": 4,
+      "expected_sda": 0,
+      "actual_gpio_load": 8
+    },
+    {
+      "pc": "0x4310",
+      "pin_configuration": 1549,
+      "pad_before": 12,
+      "pad_after_setup": 12,
+      "stimulus_address": "0x50842808",
+      "stimulus_value": 4,
+      "expected_sda": 1,
+      "actual_gpio_load": 12
+    }
+  ],
+  "loop_reads": 9,
+  "final_reads": 1,
+  "complete": true,
+  "scope": "Test fixture drives the real SDA pad through its already configured open-drain GPIO output. It does not emulate a faulty external sensor or write CPU MMIO results."
+}

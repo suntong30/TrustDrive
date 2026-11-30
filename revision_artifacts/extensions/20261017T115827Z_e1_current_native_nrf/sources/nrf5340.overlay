@@ -1,0 +1,11 @@
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+&i2c1 {
+    status = "okay";
+    clock-frequency = <100000>;
+    e1_camera: camera@30 {
+        compatible = "ovti,ov2640";
+        reg = <0x30>;
+        clock-rate-control = <0x87>;
+    };
+};

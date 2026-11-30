@@ -1,5 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
+from concolic.paths import QEMU, ARM_GDB, ARM_OBJCOPY, ARM_OBJDUMP
 
 from avatar2 import *
 
@@ -33,10 +34,10 @@ RAM_FILE = {'start': RAM_START, 'size': RAM_SIZE,
 sample = './zephyr.bin'
 ELF_SAMPLE = './zephyr.elf'
 OUT_DIR = f"./logfiles/{datetime_str}"
-QEMU_PATH = "/home/user/avatar2/Laelaps/build/arm-softmmu/qemu-system-arm"
-GDB_EXECUTABLE_PATH = "/home/user/avatar2/Laelaps/gcc-arm-none-eabi-9-2020-q2-update/bin/arm-none-eabi-gdb"
-OBJCOPY_PATH = "/home/user/avatar2/Laelaps/gcc-arm-none-eabi-9-2020-q2-update/bin/arm-none-eabi-objcopy"
-OBJDUMP_PATH = "/home/user/avatar2/Laelaps/gcc-arm-none-eabi-9-2020-q2-update/bin/arm-none-eabi-objdump"
+QEMU_PATH = QEMU
+GDB_EXECUTABLE_PATH = ARM_GDB
+OBJCOPY_PATH = ARM_OBJCOPY
+OBJDUMP_PATH = ARM_OBJDUMP
 ROM_START=0x0
 ROM_SIZE=0x100000
 ROM_FILE = {'start': ROM_START, 'size': ROM_SIZE,

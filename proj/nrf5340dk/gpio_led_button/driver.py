@@ -1,5 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
+from concolic.paths import QEMU, ARM_GDB
 
 from avatar2 import *
 
@@ -8,6 +9,7 @@ sys.setrecursionlimit(100000)
 import logging
 import importlib.util
 import os
+import time
 
 import concolic.utils as utils
 import concolic.peripheral as peripheral
@@ -44,8 +46,9 @@ RAM_FILE = {'start': RAM_START, 'size': RAM_SIZE,
 
 sample = './zephyr.bin'
 OUT_DIR = f"./logfiles/{datetime_str}"
-QEMU_PATH = "/home/user/avatar2/Laelaps/build/arm-softmmu/qemu-system-arm"
-GDB_EXECUTABLE_PATH = "/home/user/avatar2/Laelaps/gcc-arm-none-eabi-9-2020-q2-update/bin/arm-none-eabi-gdb"
+TRACE_FILE = os.environ.get("TRUSTDRIVE_TRACE_FILE", os.path.join(OUT_DIR, "trustdrive_trace.jsonl"))
+QEMU_PATH = QEMU
+GDB_EXECUTABLE_PATH = ARM_GDB
 ROM_START=0x0
 ROM_SIZE=0x100000
 ROM_FILE = {'start': ROM_START, 'size': ROM_SIZE,
@@ -73,6 +76,8 @@ logger.setLevel(logging.DEBUG)
 fh = logging.FileHandler(filename="./logfiles/laelaps.txt",mode='a')
 
 ROM = bytearray()
+PLACEMENT_POLICY = dict(PLACEMENT_POLICY)
+PLACEMENT_POLICY.setdefault("trace_file", TRACE_FILE)
 
 if __name__ == "__main__":
     # Create avatar instance with custom output directory
@@ -80,6 +85,7 @@ if __name__ == "__main__":
     # Add Jlink target
     logger.debug("[+] Creating the JLinkTarget")
     jlink = avatar.add_target(JLinkTarget)
+    jlink.serial = int(os.environ.get("LAELAPS_JLINK_SERIAL", "1050037842"))
     jlink.device='NRF5340_XXAA_APP'
     jlink.interface="swd"
 
@@ -133,7 +139,7 @@ if __name__ == "__main__":
                                 jlink_target=jlink,
                                 is_use_real=True,
                                 placementPolicy=PLACEMENT_POLICY,
-                                trace_file="./logfiles/trustdrive_trace.jsonl",
+                                trace_file=TRACE_FILE,
                                 permissions='rw-')
         perips.append(_perip.python_peripheral)
 
@@ -173,7 +179,7 @@ if __name__ == "__main__":
     for p in perips:
         p.end_transaction(reason="driver_end")
 
-
-    while True:
-        pass
+    if os.environ.get("LAELAPS_KEEP_ALIVE", "").strip() in {"1", "true", "True", "yes", "on"}:
+        while True:
+            time.sleep(1)
     avatar.shutdown()

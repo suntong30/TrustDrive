@@ -1,0 +1,10 @@
+{
+  "binary_sha256": "13044ed4ad74df2cdb8995833c05b9e40befc47ed8089c7c18b3085a80f1190d",
+  "complete": true,
+  "elf_sha256": "cd8a273e974483d89ed576e9677ff5a2a8632438cb714ef576058d784c165ca3",
+  "hardware_image_verified": true,
+  "operation": 2,
+  "output_hex": "f4a0",
+  "output_length": 2,
+  "return_value": 0
+}

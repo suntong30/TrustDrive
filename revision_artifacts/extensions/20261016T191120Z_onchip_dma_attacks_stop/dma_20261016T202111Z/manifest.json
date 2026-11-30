@@ -1,0 +1,30 @@
+{
+  "build": "revision_artifacts/extensions/20261016T191120Z_onchip_dma_attacks_stop",
+  "build_sha256": "65fae2c75d0901aa43ffac1a43c14c9d6e9f6e54d36ca9c00039eb40aa141a58",
+  "cases": [
+    1,
+    4
+  ],
+  "error": "Unclassified outcome or failed prerequisite; preserve evidence",
+  "instrumentation": "Additional non-secret secure data object; NS attack client; hardware breakpoints. No service/replayer or SPU permission changes.",
+  "original_flash_sha256": "546bc2569cf1375ff024051a854a2877c6f68ce07cd11a6b74151403702a2cef",
+  "physical_canary_address": "0x20000c20",
+  "repeat": 1,
+  "restored": true,
+  "runner_sha256": "9468f444b5e4e9e65614214add4195026114d3639955feaa558d1e2409717421",
+  "runs": [
+    {
+      "case": 1,
+      "completed": false,
+      "directory": "revision_artifacts/extensions/20261016T191120Z_onchip_dma_attacks_stop/dma_20261016T202111Z/pwm_secure_physical-r01",
+      "observed_spu_denial": false,
+      "repeat": 1,
+      "result_sha256": "1c5f864f41c928c532aa668fd72efe04dfb9e008167cf1f02d76f7a6854ecf7c"
+    }
+  ],
+  "scope": "Actual non-secure PWM/SAADC DMA attempts, not continuous-streaming synthesis or a proof for every bus master.",
+  "secure_canary_address": "0x20000c20",
+  "secure_ram_region": 0,
+  "spu_handler_entry": "0x4b0c",
+  "unchanged_subject_files": 19
+}

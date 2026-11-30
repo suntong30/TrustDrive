@@ -1,0 +1,3 @@
+&pwm0 { status = "okay"; };
+&qspi { status = "disabled"; };
+&mx25r64 { status = "disabled"; };

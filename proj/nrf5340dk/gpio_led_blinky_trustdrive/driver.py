@@ -1,5 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
+from concolic.paths import QEMU, ARM_GDB, ARM_OBJCOPY, ARM_OBJDUMP
 
 from avatar2 import *
 
@@ -7,12 +8,14 @@ import sys
 sys.setrecursionlimit(100000)
 import logging
 import importlib.util
+import json
 import os
 import re
 import subprocess
 
 import concolic.utils as utils
 import concolic.peripheral as peripheral
+from concolic.capture_evidence import CaptureEvidence, file_hash, wait_stopped
 
 import random
 import time
@@ -33,11 +36,11 @@ RAM_FILE = {'start': RAM_START, 'size': RAM_SIZE,
 
 sample = './zephyr.bin'
 ELF_SAMPLE = './zephyr.elf'
-OUT_DIR = f"./logfiles/{datetime_str}"
-QEMU_PATH = "/home/user/avatar2/Laelaps/build/arm-softmmu/qemu-system-arm"
-GDB_EXECUTABLE_PATH = "/home/user/avatar2/Laelaps/gcc-arm-none-eabi-9-2020-q2-update/bin/arm-none-eabi-gdb"
-OBJCOPY_PATH = "/home/user/avatar2/Laelaps/gcc-arm-none-eabi-9-2020-q2-update/bin/arm-none-eabi-objcopy"
-OBJDUMP_PATH = "/home/user/avatar2/Laelaps/gcc-arm-none-eabi-9-2020-q2-update/bin/arm-none-eabi-objdump"
+OUT_DIR = os.environ.get("TRUSTDRIVE_OUT_DIR", f"./logfiles/{datetime_str}")
+QEMU_PATH = QEMU
+GDB_EXECUTABLE_PATH = ARM_GDB
+OBJCOPY_PATH = ARM_OBJCOPY
+OBJDUMP_PATH = ARM_OBJDUMP
 ROM_START=0x0
 ROM_SIZE=0x100000
 ROM_FILE = {'start': ROM_START, 'size': ROM_SIZE,
@@ -107,6 +110,33 @@ def env_truthy(name, default=False):
 def end_recording_epoch(perips, reason):
     for perip in perips:
         perip.end_transaction(reason=reason)
+
+
+def gpio_observation(hardware):
+    if hardware is None:
+        raise RuntimeError("GPIO evidence requires the physical target")
+    mask = 1 << 28
+    return {
+        "pin": 28,
+        "pin_cnf": int(hardware.read_memory(0x50842770, 4)),
+        "out_bit": int(bool(hardware.read_memory(0x50842504, 4) & mask)),
+        "dir_bit": int(bool(hardware.read_memory(0x50842514, 4) & mask)),
+    }
+
+
+def gpio_software_state(target):
+    return {
+        "gpiote_control_block": bytes(target.read_memory(0x2000001c, 1, 132, raw=True)).hex(),
+        "gpio_p0_data": bytes(target.read_memory(0x20000394, 1, 12, raw=True)).hex(),
+    }
+
+
+def gpio_resources(hardware):
+    return {
+        "gpiote_config": hardware.read_memory(0x5000d510, 4, 8),
+        "gpiote_inten": int(hardware.read_memory(0x5000d300, 4)),
+    }
+
 
 def setup_logging(out_dir):
     os.makedirs(out_dir, exist_ok=True)
@@ -214,6 +244,10 @@ if __name__ == "__main__":
         os.path.join(OUT_DIR, "trustdrive_trace.jsonl"),
     )
     placement_policy.setdefault("trace_file", trace_file)
+    evidence = CaptureEvidence(OUT_DIR, ELF_SAMPLE, sample, QEMU_PATH, placement_policy)
+    wait_s = float(os.environ.get("TRUSTDRIVE_QEMU_WAIT_S", "90"))
+    config_flags = os.environ.get("TRUSTDRIVE_GPIO_CONFIG_FLAGS")
+    config_only = env_truthy("TRUSTDRIVE_GPIO_CONFIG_ONLY")
     auxiliary_function_addresses = auxiliary_function_call_sites()
     toggle_return_boundary = first_toggle_return_boundary(auxiliary_function_addresses)
     logger.debug("auxiliary_function call sites: %s", [hex(addr) for addr in auxiliary_function_addresses])
@@ -252,6 +286,7 @@ if __name__ == "__main__":
                               gdb_executable=GDB_EXECUTABLE_PATH,
                               firmware=sample, 
                               cpu_model="cortex-m33",
+                              machine="flex-m33",
                               qmp_port=qmp_port,
                               executable=QEMU_PATH,
                               raw=RAW_BIBARY,
@@ -334,7 +369,16 @@ if __name__ == "__main__":
             # entry pointer
             jlink.set_breakpoint(auxiliary_function_addresses[0])
             jlink.cont()
-            jlink.wait()
+            wait_stopped(jlink, wait_s)
+            evidence.verify_flash(jlink, sample)
+            preparation = os.environ.get("TRUSTDRIVE_GPIO_PREPARE", "reset")
+            if config_only and preparation != "reset":
+                import concolic.gpio_revision as gpio_revision
+                evidence.data["gpio_preparation"] = gpio_revision.prepare_gpio(
+                    jlink.protocols.execution.jlink, preparation)
+                evidence.data["gpio_preparation_source_sha256"] = file_hash(gpio_revision.__file__)
+                wait_stopped(jlink, wait_s)
+                evidence.save()
 
             logger.debug("[+] Sync data")
             avatar.transfer_state(jlink, qemu, synced_ranges=[ram])
@@ -342,35 +386,95 @@ if __name__ == "__main__":
         else:
             logger.debug("[+] Skipping JLink sync (no hardware mode)")
 
+        if config_only:
+            evidence.data["qemu_cpuid"] = int(qemu.read_memory(0xe000ed00, 4))
+            evidence.data["hardware_cpuid"] = int(jlink.read_memory(0xe000ed00, 4))
+            if any(((evidence.data[key] >> 4) & 0xfff) != 0xd21
+                   for key in ("qemu_cpuid", "hardware_cpuid")):
+                raise RuntimeError("GPIO campaign requires physical and emulated Cortex-M33 CPUs")
+            evidence.data["gpio_before"] = gpio_observation(jlink)
+            evidence.data["gpio_software_before"] = gpio_software_state(qemu)
+            evidence.data["gpio_resources_before"] = gpio_resources(jlink)
+            snapshot_file = os.path.join(OUT_DIR, "entry_ram.bin")
+            # GDB/MI needs an interpreter command; token-prefixed CLI is not MI.
+            dump_command = 'dump binary memory %s %#x %#x' % (
+                snapshot_file, RAM_START, RAM_START + RAM_SIZE)
+            ok, output = qemu.protocols.memory.console_command(
+                '-interpreter-exec console ' + json.dumps(dump_command))
+            if not ok or not os.path.isfile(snapshot_file) or os.path.getsize(snapshot_file) != RAM_SIZE:
+                raise RuntimeError("Bounded guest RAM dump failed: %s" % output)
+            with open(snapshot_file, 'rb') as snapshot:
+                snapshot.seek(0x1c)
+                if snapshot.read(132).hex() != evidence.data["gpio_software_before"]["gpiote_control_block"]:
+                    raise RuntimeError("Guest RAM snapshot does not match the stopped target")
+            evidence.data["entry_ram_sha256"] = file_hash(snapshot_file)
+            evidence.data["entry_registers"] = {
+                reg: int(qemu.read_register(reg))
+                for reg in ['r%d' % i for i in range(13)] + ['sp', 'lr', 'pc', 'cpsr']}
+            evidence.save()
+
         # Ensure QEMU starts from the same basic region; breakpoints below are at call sites.
         qemu.write_register('pc', auxiliary_function_addresses[0])
 
         logger.debug("[+] Running in QEMU (breakpoints at call sites)")
         qemu.set_breakpoint(auxiliary_function_addresses[0])
         qemu.cont()
-        qemu.wait()
+        wait_stopped(qemu, wait_s)
+        evidence.boundary(qemu, "transaction_entry")
         end_recording_epoch(perips, reason="transaction_entry_%#x" % auxiliary_function_addresses[0])
         transaction_boundaries = [auxiliary_function_addresses[1]]
         if toggle_return_boundary is not None:
             transaction_boundaries.append(toggle_return_boundary)
         else:
             transaction_boundaries.extend(auxiliary_function_addresses[2:])
+        if config_flags is not None:
+            # Explicit transaction input mutation, not a fabricated hardware read.
+            qemu.set_breakpoint(0x73c)
+            qemu.cont()
+            wait_stopped(qemu, wait_s)
+            if evidence.boundary(qemu, "configure_argument") != 0x73c:
+                raise RuntimeError("Unexpected configuration input boundary")
+            if config_only and int(qemu.read_register('r1')) != 28:
+                raise RuntimeError("GPIO campaign is restricted to DK pin P0.28")
+            qemu.write_register('r2', int(config_flags, 0))
+            evidence.data["configuration_flags"] = int(config_flags, 0)
+            evidence.save()
+            transaction_boundaries = [0x766]
+        if config_only:
+            for address in (0x742, 0x766, 0x4c36):
+                qemu.set_breakpoint(address)
+            qemu.cont()
+            wait_stopped(qemu, wait_s)
+            address = evidence.boundary(qemu, "transaction_boundary")
+            if address not in (0x742, 0x766):
+                raise RuntimeError("Unexpected configure return boundary")
+            end_recording_epoch(perips, reason="transaction_boundary_%#x" % address)
+            evidence.data["gpio_after"] = gpio_observation(jlink)
+            evidence.data["gpio_software_after"] = gpio_software_state(qemu)
+            evidence.data["gpio_resources_after"] = gpio_resources(jlink)
+            evidence.save()
+            transaction_boundaries = []
         for _addr in transaction_boundaries:
             logger.debug("[-] Next breakpoints: %s", hex(_addr))
             qemu.set_breakpoint(_addr)
             qemu.cont()
-            qemu.wait()
+            wait_stopped(qemu, wait_s)
+            if evidence.boundary(qemu, "transaction_boundary") != _addr:
+                raise RuntimeError("Unexpected transaction boundary")
             end_recording_epoch(perips, reason="transaction_boundary_%#x" % _addr)
 
         end_recording_epoch(perips, reason="driver_end")
+        evidence.finish(qemu)
         logger.debug("[+] Run complete")
         if keep_alive:
             logger.debug("[+] LAELAPS_KEEP_ALIVE=1: keeping process alive for logs (Ctrl-C to exit)")
             while True:
                 time.sleep(1)
     except KeyboardInterrupt:
+        evidence.fail("interrupted")
         logger.debug("[+] Interrupted; shutting down")
-    except Exception:
+    except Exception as exc:
+        evidence.fail(exc)
         logger.exception("driver failed")
         raise
     finally:

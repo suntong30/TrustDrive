@@ -1,0 +1,27 @@
+{
+  "case": "held_through_final_read",
+  "evidence_class": "physical_onchip_gpio_fault_stimulus",
+  "events": [],
+  "loop_reads": 0,
+  "final_reads": 0,
+  "complete": false,
+  "scope": "Test fixture drives the real SDA pad through its already configured open-drain GPIO output. It does not emulate a faulty external sensor or write CPU MMIO results.",
+  "error": "Actual SDA pad did not reach required level",
+  "pc": "0x42b2",
+  "diagnostics": {
+    "before": {
+      "gpio_out": 8,
+      "gpio_in": 4,
+      "gpio_dir": 12,
+      "sda_config": 1549,
+      "twim_enable": 6
+    },
+    "after": {
+      "gpio_out": 8,
+      "gpio_in": 4,
+      "gpio_dir": 12,
+      "sda_config": 1549,
+      "twim_enable": 6
+    }
+  }
+}

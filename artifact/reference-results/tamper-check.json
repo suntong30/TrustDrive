@@ -1,0 +1,6 @@
+{
+  "exit_code": 1,
+  "passed": true,
+  "error": "Missing or modified evaluation input: trustdrive_next/examples/i2c_transaction.jsonl",
+  "tests_executed": 0
+}

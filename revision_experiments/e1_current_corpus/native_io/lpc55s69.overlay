@@ -1,0 +1,10 @@
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+&flexcomm4 {
+    status = "okay";
+    e1_camera: camera@30 {
+        compatible = "ovti,ov2640";
+        reg = <0x30>;
+        clock-rate-control = <0x87>;
+    };
+};

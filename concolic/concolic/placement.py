@@ -57,6 +57,17 @@ def parse_backend(value, default=None):
     return default
 
 
+def parse_enum(enum_cls, value, default=None):
+    if isinstance(value, enum_cls):
+        return value
+    if value is None:
+        return default
+    for item in enum_cls:
+        if item.value == value or item.name == str(value).upper():
+            return item
+    return default
+
+
 def _parse_int(value):
     if isinstance(value, numbers.Integral):
         return int(value)
@@ -93,6 +104,8 @@ def _width_mask(size):
 
 
 def _jsonable(value):
+    if isinstance(value, (bytes, bytearray)):
+        return bytes(value).hex()
     if hasattr(value, "item") and not isinstance(value, (str, bytes)):
         try:
             return _jsonable(value.item())
@@ -216,21 +229,43 @@ class PendingWriteQueue(object):
     def __len__(self):
         return len(self.items)
 
-    def append(self, addr, size, value, pc, role, source_kind="mmio_write", **extra):
+    def _trace_item(self, item):
+        trace_item = dict(item)
+        raw_value = trace_item.pop("value", None)
+        if trace_item.get("raw"):
+            if raw_value is not None:
+                trace_item["raw_len"] = len(raw_value)
+                trace_item["raw_preview"] = bytes(raw_value[:16]).hex()
+                trace_item["raw_value"] = bytes(raw_value).hex()
+        else:
+            trace_item["value"] = raw_value
+        return trace_item
+
+    def append(self, addr, size, value, pc, role, source_kind="mmio_write", raw=False, **extra):
         item = {
             "addr": int(addr),
             "size": int(size),
-            "value": int(value),
             "pc": int(pc),
             "role": role_value(role),
             "source_kind": source_kind,
+            "raw": bool(raw),
         }
+        if raw:
+            if isinstance(value, str):
+                value = value.encode("latin-1")
+            elif isinstance(value, bytearray):
+                value = bytes(value)
+            elif not isinstance(value, bytes):
+                value = bytes(value)
+            item["value"] = bytes(value)
+        else:
+            item["value"] = int(value)
         item.update(extra)
         self.items.append(item)
         if self.stats:
             self.stats.pending_writes += 1
         if self.tracer:
-            self.tracer.emit("pending_write", **item)
+            self.tracer.emit("pending_write", **self._trace_item(item))
 
     def clear(self):
         count = len(self.items)
@@ -257,14 +292,30 @@ class PendingWriteQueue(object):
 
         for item in self.items:
             if jlink_target is not None and is_real:
-                jlink_target.write_memory(
-                    item["addr"], item["size"], item["value"], raw=False
-                )
+                if item.get("raw"):
+                    jlink_target.write_memory(
+                        item["addr"], 1, item["value"], raw=True
+                    )
+                else:
+                    jlink_target.write_memory(
+                        item["addr"], item["size"], item["value"], raw=False
+                    )
                 if stats:
                     stats.jlink_writes += 1
                     stats.hardware_writes += 1
             if tracer:
-                tracer.emit("hardware_write" if is_real else "shadow_write", **item)
+                trace_item = self._trace_item(item)
+                tracer.emit(
+                    "hardware_write" if is_real else "shadow_write",
+                    **trace_item
+                )
+                if item.get("source_kind") == "buffer_sync":
+                    tracer.emit(
+                        "buffer_sync_applied",
+                        reason=reason,
+                        is_real=is_real,
+                        **trace_item
+                    )
 
         self.clear()
         if tracer:
@@ -386,6 +437,7 @@ class PlacementPolicy(object):
         self.offset_register_names = _name_map(self.cfg.get("offset_register_names"))
         self.buffer_pointer_regs = _addr_map(self.cfg.get("buffer_pointer_regs"))
         self.buffer_size_regs = _addr_map(self.cfg.get("buffer_size_regs"))
+        self.buffer_readback_triggers = _addr_map(self.cfg.get("buffer_readback_triggers"))
         self.poll_compress = self.cfg.get("poll_compress", True)
         self.trace_file = self.cfg.get("trace_file")
         self.unknown_read_strategy = self.cfg.get("unknown_read_strategy", "hardware")
@@ -409,6 +461,7 @@ class PlacementPolicy(object):
         self.bound_peripheral = None
         self.bound_base = None
         self.bound_size = None
+        self._buffer_generation = 0
         self._gpio_active_masks = {}
         self._reset_epoch_state()
 
@@ -417,6 +470,7 @@ class PlacementPolicy(object):
         self._recent_writes = {}
         self._last_access = None
         self._epoch_events = 0
+        self._epoch_buffer_readbacks = set()
 
     def bind_peripheral(self, name, base=None, size=None):
         self.bound_peripheral = name
@@ -761,7 +815,9 @@ class PlacementPolicy(object):
         addr = int(addr)
         if addr in self.buffer_pointer_regs:
             name = self.buffer_pointer_regs[addr]
+            self._buffer_generation += 1
             self.metadata[str(name)] = int(value)
+            self.metadata["__buffer_generation__"] = self._buffer_generation
             return {"name": str(name), "value": int(value)}
         if addr in self.buffer_size_regs:
             spec = self.buffer_size_regs[addr]
@@ -769,9 +825,35 @@ class PlacementPolicy(object):
                 name = spec.get("name", str(addr))
             else:
                 name = str(spec)
+            self._buffer_generation += 1
             self.metadata[str(name)] = int(value)
+            self.metadata["__buffer_generation__"] = self._buffer_generation
             return {"name": str(name), "value": int(value)}
         return None
+
+    def _metadata_value(self, key, default=None):
+        if key is None:
+            return default
+        value = self.metadata.get(str(key))
+        if value is None:
+            return default
+        return _parse_int(value)
+
+    def _buffer_length(self, spec, default=None):
+        value = None
+        if isinstance(spec, dict):
+            if "size_name" in spec:
+                value = self._metadata_value(spec.get("size_name"))
+            if value is None and "size" in spec:
+                value = _parse_int(spec.get("size"))
+        if value is None:
+            value = default
+        if value is None:
+            return None
+        element_bytes = _parse_int(spec.get("element_bytes", 1)) if isinstance(spec, dict) else 1
+        if element_bytes not in (1, 2, 4):
+            raise ValueError("DMA element_bytes must be 1, 2, or 4")
+        return _parse_int(value) * element_bytes
 
     def buffer_sync_for_write(self, addr, size, value, pc):
         spec = self.buffer_size_regs.get(int(addr))
@@ -783,18 +865,66 @@ class PlacementPolicy(object):
         ptr = self.metadata.get(str(ptr_name))
         if ptr is None:
             return None
-        fill_value = _parse_int(spec.get("fill", 0))
-        sync_size = _parse_int(spec.get("size", value))
-        return {
+        sync_size = self._buffer_length(spec, default=value)
+        if sync_size is None or int(sync_size) <= 0:
+            return None
+        sync_mode = str(spec.get("sync", "fill"))
+        if sync_mode.lower() in ("none", "disabled", "metadata_only", "readback_only"):
+            return None
+        data = {
             "addr": int(ptr),
             "size": int(sync_size),
-            "value": int(fill_value),
             "pc": int(pc),
             "role": Role.CONFIG_WRITE,
             "source_kind": "buffer_sync",
             "source_addr": int(addr),
             "name": str(spec.get("name", ptr_name)),
+            "sync": sync_mode,
         }
+        if sync_mode == "qemu_to_hardware":
+            data["raw"] = True
+            return data
+
+        fill_value = _parse_int(spec.get("fill", 0))
+        data["value"] = int(fill_value)
+        data["raw"] = False
+        return data
+
+    def buffer_readback_for_read(self, addr, size, value, pc):
+        spec = self.buffer_readback_triggers.get(int(addr))
+        if not spec or not isinstance(spec, dict):
+            return None
+        if spec.get("require_nonzero", True) and int(value) == 0:
+            return None
+
+        ptr_name = spec.get("ptr", spec.get("pointer", spec.get("ptr_name")))
+        ptr = self._metadata_value(ptr_name)
+        read_size = self._buffer_length(spec)
+        if ptr is None or read_size is None or int(read_size) <= 0:
+            return None
+
+        generation = self._metadata_value("__buffer_generation__", 0)
+        key = (int(ptr), int(read_size), int(generation))
+        if key in self._epoch_buffer_readbacks:
+            return None
+
+        return {
+            "addr": int(ptr),
+            "size": int(read_size),
+            "pc": int(pc),
+            "role": Role.DATA_READ,
+            "name": str(spec.get("name", ptr_name or addr)),
+            "trigger_addr": int(addr),
+            "trigger_value": int(value),
+            "source_kind": "buffer_readback",
+            "raw": True,
+            "token": key,
+        }
+
+    def mark_buffer_readback(self, token):
+        if token is None:
+            return
+        self._epoch_buffer_readbacks.add(tuple(token))
 
     def summary(self):
         return {
@@ -812,6 +942,9 @@ class PlacementPolicy(object):
             "shadow_reads": sorted(self.shadow_reads.keys()),
             "config_reads": sorted(self.config_reads.keys()),
             "control_reads": sorted(self.control_reads.keys()),
+            "buffer_pointer_regs": sorted(self.buffer_pointer_regs.keys()),
+            "buffer_size_regs": sorted(self.buffer_size_regs.keys()),
+            "buffer_readback_triggers": sorted(self.buffer_readback_triggers.keys()),
             "unknown_read_strategy": self.unknown_read_strategy,
             "unknown_write_strategy": self.unknown_write_strategy,
             "validate_control_reads": self.validate_control_reads,

@@ -1,0 +1,24 @@
+{
+  "elf_sha256": "069cff06c11895c4141b0821f9a9a51c0152696144ec6cec7b19810fb37febed",
+  "scope_definition": "Defined before v2 captures. Include caller error edge and all direct/tail callees of the configured GPIO vtable target. No path-conditioned pruning. Exclude pre-entry boot/readiness checks and post-return application sleeps.",
+  "transactions": [
+    {
+      "name": "GPIO P0.28 configure",
+      "entry": "0x728",
+      "exits": ["0x742", "0x766"],
+      "ranges": [["0x728", "0x742"]],
+      "indirect_targets": {"0x73c": ["gpio_nrfx_pin_configure"]},
+      "trace_window": {"start_reason": "transaction_entry_0x724", "end_reasons": ["transaction_boundary_0x742", "transaction_boundary_0x766"]},
+      "input_contract": "Existing board/device snapshot; pin 28; configuration flags supplied by the application or explicitly varied in the test. All callee branches retained in the denominator."
+    },
+    {
+      "name": "GPIO P0.28 toggle",
+      "entry": "0x748",
+      "exits": ["0x752"],
+      "ranges": [["0x748", "0x752"]],
+      "indirect_targets": {"0x750": ["gpio_nrfx_port_toggle_bits"]},
+      "trace_window": {"start_reason": "transaction_boundary_0x742", "end_reasons": ["transaction_boundary_0x752"]},
+      "input_contract": "One API call, ending at return before the application's loop/sleep. Zero conditional branches is N/A, not 100% coverage."
+    }
+  ]
+}

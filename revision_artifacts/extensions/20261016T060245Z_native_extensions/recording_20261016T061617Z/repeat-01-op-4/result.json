@@ -1,0 +1,30 @@
+{
+  "application_output": {
+    "address": 536878572,
+    "length": 6,
+    "raw_value": "fe6f003700bc"
+  },
+  "capture_manifest_sha256": "e0c375603bcf53505dacbcae8cd04e23d76492492a78b51441c411c225fd151b",
+  "hardware_buffer_equals_application_output": true,
+  "limitation": "Live sensor values can differ between native and recorded executions; equality is checked against each recording\u2019s physical DMA readback. ISR bridge is not a native race test.",
+  "native": {
+    "binary_sha256": "13044ed4ad74df2cdb8995833c05b9e40befc47ed8089c7c18b3085a80f1190d",
+    "complete": true,
+    "elf_sha256": "cd8a273e974483d89ed576e9677ff5a2a8632438cb714ef576058d784c165ca3",
+    "hardware_image_verified": true,
+    "operation": 4,
+    "output_hex": "fe3dffee008b",
+    "output_length": 6,
+    "return_value": 0
+  },
+  "operation": 4,
+  "passed": true,
+  "payloads": [
+    "fe6f003700bc"
+  ],
+  "recorder": {
+    "elapsed_s": 32.88458483014256,
+    "exit_code": 0
+  },
+  "trace_sha256": "d16e9b08b3893d53cc97a3549442fc44b8d31a08d508e29cdbcfec9c994dc583"
+}

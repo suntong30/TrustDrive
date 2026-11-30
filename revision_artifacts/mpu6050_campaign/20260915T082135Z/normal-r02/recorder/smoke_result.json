@@ -1,0 +1,14 @@
+{
+  "control_flow_coverage": "not_yet_measured",
+  "identity_verified": true,
+  "normal_recording_observed": true,
+  "raw_sensor_buffers": [
+    "4400f064f608f250fe81003a0080"
+  ],
+  "recording_complete": true,
+  "recording_failures": 0,
+  "return_value": 0,
+  "sensor_buffer_readbacks": 1,
+  "synthesis_status": "not_tested",
+  "trace_sha256": "9414788504fa33315bd9c97d6a07aaa7688be285d4c527061d2eeb42ce3d4841"
+}

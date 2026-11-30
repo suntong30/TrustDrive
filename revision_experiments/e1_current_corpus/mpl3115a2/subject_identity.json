@@ -1,0 +1,126 @@
+{
+  "subject": "mpl3115a2",
+  "archived_project": "tfm_secure_mpl3115a2",
+  "evaluation_basis": "User authorized current-source reconstruction; no submission-version identity prerequisite.",
+  "implementation_files_copied_unchanged": [
+    {
+      "original": "revision_artifacts/original_source_audit_20261016/snapshot/tests/tfm_integration/tfm_secure_mpl3115a2/dummy_partition/dummy_partition.c",
+      "copy": "subject/dummy_partition.c",
+      "sha256": "5138df2056efbb3e2d22ec801b599a35a35f514c59c34c301e0ccdbf847a2c0c"
+    },
+    {
+      "original": "revision_artifacts/original_source_audit_20261016/snapshot/tests/tfm_integration/tfm_secure_mpl3115a2/dummy_partition/mpl3115a2.c",
+      "copy": "subject/mpl3115a2.c",
+      "sha256": "5026c3e4ccd1828da355776aafb3e73e35a2de49df74638bdd25c676a6d71284"
+    },
+    {
+      "original": "revision_artifacts/original_source_audit_20261016/snapshot/tests/tfm_integration/tfm_secure_mpl3115a2/dummy_partition/mpl3115a2.h",
+      "copy": "subject/mpl3115a2.h",
+      "sha256": "247ac0996d67d2e69c30e8e4f142e64f55da3d69a37e4cb38612e79895842baa"
+    },
+    {
+      "original": "revision_artifacts/original_source_audit_20261016/snapshot/tests/tfm_integration/tfm_secure_mpl3115a2/dummy_partition/mpl3115a2_params.h",
+      "copy": "subject/mpl3115a2_params.h",
+      "sha256": "c802c40505c35e55c40ab1d305a768455954791a035f19d6617a9c5626807006"
+    },
+    {
+      "original": "revision_artifacts/original_source_audit_20261016/snapshot/tests/tfm_integration/tfm_secure_mpl3115a2/dummy_partition/mpl3115a2_reg.h",
+      "copy": "subject/mpl3115a2_reg.h",
+      "sha256": "ce94a037ddf378f4f79d477fc0e8eec9eac2adbcbd97dc634ca560988a713099"
+    },
+    {
+      "original": "revision_artifacts/original_source_audit_20261016/snapshot/tests/tfm_integration/tfm_secure_mpl3115a2/dummy_partition/tfm_dummy_partition.yaml",
+      "copy": "subject/tfm_dummy_partition.yaml",
+      "sha256": "464d48c0f4eebf68738ab2dfe6f855459ee67cd1d7bcfbcdb812ab5d3f395c44"
+    },
+    {
+      "original": "revision_artifacts/original_source_audit_20261016/snapshot/replayer_template/irq_test.h",
+      "copy": "subject/replayer_template/irq_test.h",
+      "sha256": "1e6363cdfbfbc5674241878fc266a692bf75dee035f05f82a247ec495977dbf1"
+    },
+    {
+      "original": "revision_artifacts/original_source_audit_20261016/snapshot/replayer_template/replayer_common.c",
+      "copy": "subject/replayer_template/replayer_common.c",
+      "sha256": "9ce455793ff7761d805ba471c19676e18f10b60c535865ad567f58a58395d1c5"
+    },
+    {
+      "original": "revision_artifacts/original_source_audit_20261016/snapshot/replayer_template/replayer_common.h",
+      "copy": "subject/replayer_template/replayer_common.h",
+      "sha256": "f40ab678ad692e65a0ae1ccda41ffd0ac2d3fe1e13ec5c38af8d97652189a21b"
+    },
+    {
+      "original": "revision_artifacts/original_source_audit_20261016/snapshot/replayer_template/replayer_gpio.c",
+      "copy": "subject/replayer_template/replayer_gpio.c",
+      "sha256": "0840d29f14eba893511827f4ec6d01171232681b3cb1016154fe565339173edf"
+    },
+    {
+      "original": "revision_artifacts/original_source_audit_20261016/snapshot/replayer_template/replayer_gpio.h",
+      "copy": "subject/replayer_template/replayer_gpio.h",
+      "sha256": "fc8f45e1780de996068361e1cda818ef7997b873f866359cf00be4162db1f832"
+    },
+    {
+      "original": "revision_artifacts/original_source_audit_20261016/snapshot/replayer_template/replayer_gpio_riot.c",
+      "copy": "subject/replayer_template/replayer_gpio_riot.c",
+      "sha256": "ef61a48f445a7d677863ac2fcc0591d7ddf48fbc82c0caf30ef41478d34531b1"
+    },
+    {
+      "original": "revision_artifacts/original_source_audit_20261016/snapshot/replayer_template/replayer_gpio_riot.h",
+      "copy": "subject/replayer_template/replayer_gpio_riot.h",
+      "sha256": "3dc8ba39ae08769b5340c017d7f975816d2c88c45e7709f7f8dee3210465b5ac"
+    },
+    {
+      "original": "revision_artifacts/original_source_audit_20261016/snapshot/replayer_template/replayer_i2c.c",
+      "copy": "subject/replayer_template/replayer_i2c.c",
+      "sha256": "a02599592892c142c7d8b4c4e94bd7e16f4a47f27371761a5c9b3cb3111fe0a4"
+    },
+    {
+      "original": "revision_artifacts/original_source_audit_20261016/snapshot/replayer_template/replayer_i2c.h",
+      "copy": "subject/replayer_template/replayer_i2c.h",
+      "sha256": "eb49b4929ec1d651d536fe4a69da605fe9edcdf66223bdbbb952d42fe1d64b9b"
+    },
+    {
+      "original": "revision_artifacts/original_source_audit_20261016/snapshot/replayer_template/replayer_i2c_riot.c",
+      "copy": "subject/replayer_template/replayer_i2c_riot.c",
+      "sha256": "8a518e33d49819583b9856f898cc4e8a6c0a74de90f895c31af4d7ac67294b8d"
+    },
+    {
+      "original": "revision_artifacts/original_source_audit_20261016/snapshot/replayer_template/replayer_i2c_riot.h",
+      "copy": "subject/replayer_template/replayer_i2c_riot.h",
+      "sha256": "2ae03198303a114047b524286ca3e401d83b69c362fb46ef33c0cf3375b290b7"
+    },
+    {
+      "original": "revision_artifacts/original_source_audit_20261016/snapshot/replayer_template/replayer_rtc.c",
+      "copy": "subject/replayer_template/replayer_rtc.c",
+      "sha256": "25da58647f827130755c62970038dabfccf286a37087196a1926cfbbd769b747"
+    },
+    {
+      "original": "revision_artifacts/original_source_audit_20261016/snapshot/replayer_template/replayer_rtc.h",
+      "copy": "subject/replayer_template/replayer_rtc.h",
+      "sha256": "1e70f8531a087ea36319f29c9f8ef00c6a54b4b4aaa3811f929d41e90d1c2e41"
+    },
+    {
+      "original": "revision_artifacts/original_source_audit_20261016/snapshot/replayer_template/replayer_rtc_riot.c",
+      "copy": "subject/replayer_template/replayer_rtc_riot.c",
+      "sha256": "98d0aa7fcd0abaef0fb98f506b13e65df044a95568169cebfcad01ba8e27c0b8"
+    },
+    {
+      "original": "revision_artifacts/original_source_audit_20261016/snapshot/replayer_template/replayer_rtc_riot.h",
+      "copy": "subject/replayer_template/replayer_rtc_riot.h",
+      "sha256": "3cb18326a0632c9fd68b264fb70aa63cb0e047c8b4404bf7c019e5cd5b909022"
+    },
+    {
+      "original": "revision_artifacts/original_source_audit_20261016/snapshot/include/endian.h",
+      "copy": "subject/support/endian.h",
+      "sha256": "2012afb273704ff9cc73b71a1c54bb7de5860d7c72695f93c9550af9241e8bba"
+    },
+    {
+      "original": "revision_artifacts/original_source_audit_20261016/snapshot/include/phydat.h",
+      "copy": "subject/support/phydat.h",
+      "sha256": "18707f8b7a9921c38115180d3113ae3f1e5e3971b58249eefcd219800da2a92c"
+    }
+  ],
+  "new_files_role": "Build integration and NS measurement client only.",
+  "board": "nrf5340dk/nrf5340/cpuapp/ns",
+  "physical_validation": "not yet collected for this newly built subject",
+  "source_root": "revision_experiments/e1_current_corpus/mpl3115a2"
+}

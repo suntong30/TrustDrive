@@ -1,0 +1,28 @@
+{
+  "arm_execution_claimed": false,
+  "commands": [],
+  "cortex_m33_objects_compiled": false,
+  "full_input_rows": 65536,
+  "guarded_fault_cases": 12,
+  "ignored_initialization_errors": 3,
+  "inputs": {
+    "boundaries.json": "35eb9c6ebd1f9ccd968c31dccccdc10b8a394fa14c13609138eec52a83075df4",
+    "exhaustive.csv": "a0c7effd96f9747775a791ba74fcf889abaab74b5e0b6745b40edb722e9f051c",
+    "faults.json": "6bd05560bfa1bd9ec2dc70f08e122f42bcf832776aaf018b437c3e198d27db62",
+    "generated.so": "2869a8e79f928bd6e476613e8a73b1236e0bc3f39b84964fbe881fc26dc86381",
+    "generated_build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "generated_dac.c": "fed40b0f9a78dc08afc9efa125bfbdfad59730ce834c0a2ae4a425bc1cb74330",
+    "inferred_bindings.json": "718f75d8c5e445474185677770cf19b6bdf44a8768aafd368f36c8cbf8d29c6e",
+    "offline_times.json": "5fc0e158bf569584535e99959c1fb5841f192d6da0e371c42ceb0d90446cedfe",
+    "oracle_tests.json": "8e57f2a72b1ee337709acff5dfceab83fea494dc0ab36b166ee263c51d118637",
+    "original.so": "a8354915ca6f12ca00e8f2b8af45f6c4e1a356465fa47fa10e878c7091859bfe",
+    "original_build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "receipt.json": "4df74fcbf1d50395ba00db1258df65fae0c1d58c905dc3d4a78fac7be8516ec0",
+    "recordings.json": "5a58d2b8855ed4e104b2daa334bb967ad384f897e652eedf4d0654c1c31963d2",
+    "repeat_emission.c": "fed40b0f9a78dc08afc9efa125bfbdfad59730ce834c0a2ae4a425bc1cb74330",
+    "runtime_batches.json": "62c0ccf8184de5b8984dccfc798088a7c9fd74f9c194531e7abb40dcdffd9e9c",
+    "summary.json": "3e0099866b90d07da0bd2700e8a538a4df15d192adb7928b3cc95dd663da2b64"
+  },
+  "original_RIOT_source_unchanged": true,
+  "passed": true
+}

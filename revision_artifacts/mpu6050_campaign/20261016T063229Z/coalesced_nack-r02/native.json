@@ -1,0 +1,108 @@
+{
+  "after": "0000000000000e0000000000000000001e050000",
+  "before": "0000000000000e0000000000000000001e050000",
+  "binary_sha256": "3220c02bcdcb14165f5eed69f42a31102f95b7e2ea90ead98e87f3a5de3223e5",
+  "branch_witnesses": [
+    [
+      "0x40c6",
+      "0x4102"
+    ],
+    [
+      "0x417c",
+      "0x4214"
+    ]
+  ],
+  "case": "coalesced_nack",
+  "complete": true,
+  "cpuid": 1091555860,
+  "driver_result": 195952641,
+  "elf_sha256": "f9e5ec67c958f1a537ba4b36b83b6cfeaae4e1ffb8dc6b48559ea600843985f4",
+  "fault_setup": {
+    "after": {
+      "dppi_channels": 3221241856,
+      "timer2_compare_event": 0,
+      "timer2_compare_ticks": 0,
+      "timer2_publish_compare": 0,
+      "timer2_subscribe_start": 0,
+      "twim_publish_error": 2147483662,
+      "twim_publish_rxstarted": 0,
+      "twim_subscribe_stop": 2147483662
+    },
+    "before": {
+      "dppi_channels": 3221225472,
+      "timer2_compare_event": 0,
+      "timer2_compare_ticks": 0,
+      "timer2_publish_compare": 0,
+      "timer2_subscribe_start": 0,
+      "twim_publish_error": 0,
+      "twim_publish_rxstarted": 0,
+      "twim_subscribe_stop": 0
+    },
+    "case": "coalesced_nack",
+    "method": "Real ERROR -> DPPI14 -> TWIM STOP before ISR consumption; no fabricated event.",
+    "writes": [
+      [
+        "0x500091a4",
+        2147483662
+      ],
+      [
+        "0x50009094",
+        2147483662
+      ],
+      [
+        "0x50017504",
+        16384
+      ]
+    ]
+  },
+  "hardware_events": [
+    {
+      "address": 105,
+      "dppi_channels": 3221241856,
+      "enable": 6,
+      "error_event": 1,
+      "errorsrc": 2,
+      "lastrx": 0,
+      "lasttx": 0,
+      "rx_amount": 1,
+      "rx_maxcnt": 1,
+      "rx_pointer": 536875319,
+      "shorts": 256,
+      "stopped": 1,
+      "suspended": 0,
+      "timer2_compare_event": 0,
+      "timer2_compare_ticks": 0,
+      "timer2_publish_compare": 0,
+      "timer2_subscribe_start": 0,
+      "twim_publish_error": 2147483662,
+      "twim_publish_rxstarted": 0,
+      "twim_subscribe_stop": 2147483662,
+      "tx_amount": 0,
+      "txstarted": 1
+    }
+  ],
+  "hardware_image_verified": true,
+  "instrumented_host_elapsed_s": 3.0569583526812494,
+  "message_preparations": [],
+  "method": "Native CPU/IRQs with boundary/ISR stops and selected conditional single-steps; not native-speed timing or a full edge trace.",
+  "oracle": {
+    "address_nack_observed": true,
+    "error_stop_coalesced": true,
+    "expected_return": -5,
+    "output_unchanged": true,
+    "passed": true,
+    "payload_matches_output": false,
+    "return_matches": true
+  },
+  "payloads": [],
+  "request": {
+    "case": "coalesced_nack",
+    "injected_address": 105,
+    "method": "Change request address before real I2C; no status/data register fabrication.",
+    "original_address": 104,
+    "pc": "0x69d4",
+    "read_length": 14,
+    "register_byte": "3b"
+  },
+  "return_value": -5
+}

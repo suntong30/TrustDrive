@@ -1,0 +1,32 @@
+Loading Zephyr default modules (Zephyr base).
+-- Application: /home/user/trustdrive_ext_20261017T115616Z_e1_current_mpu9250/source/app
+-- CMake version: 3.31.3
+-- Found Python3: /home/user/zephyrproject/.venv/bin/python3 (found suitable version "3.10.12", minimum required is "3.10") found components: Interpreter
+-- Cache files will be written to: /home/user/.cache/zephyr
+-- Zephyr version: 4.0.0-rc1 (/home/user/zephyrproject/zephyr)
+-- Found west (found suitable version "1.3.0", minimum required is "0.14.0")
+-- Board: nrf5340dk, qualifiers: nrf5340/cpuapp/ns
+-- Found host-tools: zephyr 0.17.0 (/home/user/zephyrproject/zephyr-sdk-0.17.0)
+-- Found toolchain: zephyr 0.17.0 (/home/user/zephyrproject/zephyr-sdk-0.17.0)
+-- Found Dtc: /home/user/zephyrproject/zephyr-sdk-0.17.0/sysroots/x86_64-pokysdk-linux/usr/bin/dtc (found suitable version "1.6.0", minimum required is "1.4.6")
+-- Found BOARD.dts: /home/user/zephyrproject/zephyr/boards/nordic/nrf5340dk/nrf5340dk_nrf5340_cpuapp_ns.dts
+-- Found devicetree overlay: /home/user/trustdrive_ext_20261017T115616Z_e1_current_mpu9250/source/app/app.overlay
+-- Generated zephyr.dts: /home/user/trustdrive_ext_20261017T115616Z_e1_current_mpu9250/build/zephyr/zephyr.dts
+-- Generated pickled edt: /home/user/trustdrive_ext_20261017T115616Z_e1_current_mpu9250/build/zephyr/edt.pickle
+-- Generated zephyr.dts: /home/user/trustdrive_ext_20261017T115616Z_e1_current_mpu9250/build/zephyr/zephyr.dts
+-- Generated devicetree_generated.h: /home/user/trustdrive_ext_20261017T115616Z_e1_current_mpu9250/build/zephyr/include/generated/zephyr/devicetree_generated.h
+-- Including generated dts.cmake file: /home/user/trustdrive_ext_20261017T115616Z_e1_current_mpu9250/build/zephyr/dts.cmake
+Parsing /home/user/zephyrproject/zephyr/Kconfig
+Loaded configuration '/home/user/zephyrproject/zephyr/boards/nordic/nrf5340dk/nrf5340dk_nrf5340_cpuapp_ns_defconfig'
+Merged configuration '/home/user/trustdrive_ext_20261017T115616Z_e1_current_mpu9250/source/app/prj.conf'
+Configuration saved to '/home/user/trustdrive_ext_20261017T115616Z_e1_current_mpu9250/build/zephyr/.config'
+Kconfig header saved to '/home/user/trustdrive_ext_20261017T115616Z_e1_current_mpu9250/build/zephyr/include/generated/zephyr/autoconf.h'
+-- Found GnuLd: /home/user/zephyrproject/zephyr-sdk-0.17.0/arm-zephyr-eabi/arm-zephyr-eabi/bin/ld.bfd (found version "2.38")
+-- The C compiler identification is GNU 12.2.0
+-- The CXX compiler identification is GNU 12.2.0
+-- The ASM compiler identification is GNU
+-- Found assembler: /home/user/zephyrproject/zephyr-sdk-0.17.0/arm-zephyr-eabi/bin/arm-zephyr-eabi-gcc
+-- Using ccache: /usr/bin/ccache
+-- Configuring done (7.3s)
+-- Generating done (0.2s)
+-- Build files have been written to: /home/user/trustdrive_ext_20261017T115616Z_e1_current_mpu9250/build

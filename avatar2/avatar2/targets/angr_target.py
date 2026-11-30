@@ -450,6 +450,10 @@ class AngrTarget(Target):
         ## Add the capability to create angr state to the angr target
         self.angr.factory.avatar_state = MethodType(avatar_state,
                                                     self.angr.factory)
+        # Some integrations read/write emulated RAM through the target-level
+        # memory helpers before a symbolic execution state exists. Keep a
+        # blank avatar state ready so buffer syncs can access RAM safely.
+        self.base_state = self.angr.factory.avatar_state(self, ram_file=self.ram_file)
 
         # Now that we have an angr-project, let's load the other ranges
         self._remote_memory_protocol = self
@@ -495,15 +499,40 @@ class AngrTarget(Target):
 
 
     def write_memory(self, address, size, value, num_words=1, raw=False):
-        pass
+        if raw:
+            if isinstance(value, str):
+                value = value.encode("latin-1")
+            elif isinstance(value, bytearray):
+                value = bytes(value)
+            elif not isinstance(value, bytes):
+                value = bytes(value)
+            self.base_state.memory.store(address, value)
+            return True
+
+        if not isinstance(value, list):
+            value = [value]
+
+        for index, word in enumerate(value):
+            chunk = int(word).to_bytes(size, byteorder="little", signed=False)
+            self.base_state.memory.store(address + index * size, chunk)
+        return True
 
 
     def read_memory(self, address, size, words=1, raw=False):
+        if raw:
+            raw_mem = b""
+            for i in range(words):
+                word = self.base_state.memory.load(address + i * size, size)
+                raw_mem += self.base_state.solver.eval(word).to_bytes(
+                    size, byteorder="little", signed=False
+                )
+            return raw_mem
+
         mem = []
         for i in range(words):
             word = self.base_state.memory.load(address+i*size, size)
             if raw == False:
-                word =  self.base_state.se.any_int(word)
+                word = self.base_state.solver.eval(word)
             mem.append(word)
 
         if words == 1:
@@ -518,9 +547,9 @@ class AngrTarget(Target):
 
 
     def read_register(self, register):
-        reg_concrete = self.base_state.se.any_int( getattr(self.base_state.regs,
-                                                           register)
-                                                 )
+        reg_concrete = self.base_state.solver.eval(
+            getattr(self.base_state.regs, register)
+        )
         return reg_concrete
 
     def set_breakpoint(self, line, hardware=False, temporary=False, regex=False,

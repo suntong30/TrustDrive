@@ -1,5 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
+from concolic.paths import QEMU, ARM_GDB
 
 from avatar2 import *
 import time
@@ -25,8 +26,8 @@ RAM_FILE = {'start': RAM_START, 'size': RAM_SIZE,
 
 sample = './zephyr.bin'
 OUT_DIR = f"./logfiles/{datetime_str}"
-QEMU_PATH = "/home/user/avatar2/Laelaps/build/arm-softmmu/qemu-system-arm"
-GDB_EXECUTABLE_PATH = "/home/user/avatar2/Laelaps/gcc-arm-none-eabi-9-2020-q2-update/bin/arm-none-eabi-gdb"
+QEMU_PATH = QEMU
+GDB_EXECUTABLE_PATH = ARM_GDB
 ROM_START=0x0
 ROM_SIZE=0x100000
 ROM_FILE = {'start': ROM_START, 'size': ROM_SIZE,

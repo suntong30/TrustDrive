@@ -1,6 +1,20 @@
-build/
-.idea/
-angr-dev/
+# Local environments, generated output and downloaded tools.
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.venv*/
+.artifact-deps*/
+/artifact-results*/
+/build/
+/build-*/
+/gcc-arm-none-eabi-*/
+logfiles*/
 myavatar/
-myavatar_k66/
-myavatar_rtos/
+.DS_Store
+
+# Board backups are local recovery data, not evaluation inputs.
+original_flash.bin
+flash_backup.bin
+flash-backup.bin
+native_mpu_model_deps/

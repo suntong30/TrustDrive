@@ -1,0 +1,1657 @@
+Install prefix    /usr/local
+BIOS directory    /usr/local/share/qemu
+firmware path     /usr/local/share/qemu-firmware
+binary directory  /usr/local/bin
+library directory /usr/local/lib
+module directory  /usr/local/lib/qemu
+libexec directory /usr/local/libexec
+include directory /usr/local/include
+config directory  /usr/local/etc
+local state directory   /usr/local/var
+Manual directory  /usr/local/share/man
+ELF interp prefix /usr/gnemul/qemu-%M
+Source path       /home/user/TrustDrive/qemu-3.0.0
+GIT binary        git
+GIT submodules    
+C compiler        cc
+Host C compiler   cc
+C++ compiler      c++
+Objective-C compiler cc
+ARFLAGS           rv
+CFLAGS            -g 
+QEMU_CFLAGS       -I/usr/include/pixman-1  -pthread -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -fPIE -DPIE -m64 -mcx16 -D_GNU_SOURCE -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE -Wstrict-prototypes -Wredundant-decls -Wall -Wundef -Wwrite-strings -Wmissing-prototypes -fno-strict-aliasing -fno-common -fwrapv  -Wexpansion-to-defined -Wendif-labels -Wno-shift-negative-value -Wno-missing-include-dirs -Wempty-body -Wnested-externs -Wformat-security -Wformat-y2k -Winit-self -Wignored-qualifiers -Wold-style-declaration -Wold-style-definition -Wtype-limits -fstack-protector-strong  -I/usr/include/p11-kit-1  -I/usr/include/spice-server -I/usr/include/spice-1 -I$(SRC_PATH)/capstone/include
+LDFLAGS           -Wl,--warn-common -lxenctrl -lxenstore -lxenguest -lxenforeignmemory -lxengnttab -lxenevtchn -lxendevicemodel -Wl,-z,relro -Wl,-z,now -pie -m64 -g 
+QEMU_LDFLAGS       
+make              make
+install           install
+python            python3 -B
+smbd              /usr/sbin/smbd
+module support    no
+host CPU          x86_64
+host big endian   no
+target list       arm-softmmu
+gprof enabled     no
+sparse enabled    no
+strip binaries    no
+profiler          no
+static build      no
+SDL support       no 
+GTK support       no 
+GTK GL support    no
+VTE support       no 
+TLS priority      NORMAL
+GNUTLS support    yes
+GNUTLS rnd        yes
+libgcrypt         no
+libgcrypt kdf     no
+nettle            yes (3.4.1)
+nettle kdf        yes
+libtasn1          yes
+curses support    no
+virgl support     no 
+curl support      yes
+mingw32 support   no
+Audio drivers     oss
+Block whitelist (rw) 
+Block whitelist (ro) 
+VirtFS support    yes
+Multipath support no
+VNC support       no
+xen support       yes
+xen ctrl version  40900
+pv dom build      no
+brlapi support    yes
+bluez  support    yes
+Documentation     yes
+PIE               yes
+vde support       no
+netmap support    no
+Linux AIO support yes
+ATTR/XATTR support yes
+Install blobs     yes
+KVM support       yes
+HAX support       no
+HVF support       no
+WHPX support      no
+TCG support       yes
+TCG debug enabled yes
+TCG interpreter   no
+malloc trim support yes
+RDMA support      no
+fdt support       system
+membarrier        no
+preadv support    yes
+fdatasync         yes
+madvise           yes
+posix_madvise     yes
+posix_memalign    yes
+libcap-ng support yes
+vhost-net support yes
+vhost-crypto support yes
+vhost-scsi support yes
+vhost-vsock support yes
+vhost-user support yes
+Trace backends    log
+spice support     yes (0.12.13/0.14.0)
+rbd support       yes
+xfsctl support    yes
+smartcard support no
+libusb            yes
+usb net redir     yes
+OpenGL support    no
+OpenGL dmabufs    no
+libiscsi support  yes
+libnfs support    no
+build guest agent yes
+QGA VSS support   no
+QGA w32 disk info no
+QGA MSI support   no
+seccomp support   yes
+coroutine backend ucontext
+coroutine pool    yes
+debug stack usage no
+mutex debugging   yes
+crypto afalg      no
+GlusterFS support no
+gcov              gcov
+gcov enabled      no
+TPM support       yes
+libssh2 support   no
+TPM passthrough   yes
+TPM emulator      yes
+QOM debugging     yes
+Live block migration yes
+lzo support       no
+snappy support    no
+bzip2 support     no
+NUMA host support yes
+libxml2           no
+tcmalloc support  no
+jemalloc support  no
+avx2 optimization yes
+replication support yes
+VxHS block device no
+capstone          internal
+docker            no
+  GEN     arm-softmmu/config-devices.mak.tmp
+  GEN     config-host.h
+  GEN     qemu-options.def
+  GEN     arm-softmmu/config-devices.mak
+  GEN     qapi-gen
+  CC      cs.o
+  GEN     trace/generated-tcg-tracers.h
+  GEN     trace/generated-helpers-wrappers.h
+  GEN     trace/generated-helpers.h
+  CC      utils.o
+  GEN     trace/generated-helpers.c
+  GEN     module_block.h
+  GEN     ui/input-keymap-atset1-to-qcode.c
+  GEN     ui/input-keymap-linux-to-qcode.c
+  CC      SStream.o
+  GEN     ui/input-keymap-qcode-to-atset1.c
+  CC      MCInstrDesc.o
+  CC      MCRegisterInfo.o
+  GEN     ui/input-keymap-qcode-to-atset2.c
+  CC      arch/ARM/ARMDisassembler.o
+  GEN     ui/input-keymap-qcode-to-atset3.c
+  GEN     ui/input-keymap-qcode-to-linux.c
+  GEN     ui/input-keymap-qcode-to-qnum.c
+  GEN     ui/input-keymap-qcode-to-sun.c
+  GEN     ui/input-keymap-qnum-to-qcode.c
+  GEN     ui/input-keymap-usb-to-qcode.c
+  GEN     ui/input-keymap-win32-to-qcode.c
+  GEN     ui/input-keymap-x11-to-qcode.c
+  GEN     ui/input-keymap-xorgevdev-to-qcode.c
+  GEN     ui/input-keymap-xorgkbd-to-qcode.c
+  GEN     ui/input-keymap-xorgxquartz-to-qcode.c
+  GEN     ui/input-keymap-xorgxwin-to-qcode.c
+  GEN     ui/input-keymap-osx-to-qcode.c
+  GEN     tests/test-qapi-gen
+  GEN     trace-root.h
+  GEN     accel/kvm/trace.h
+  GEN     accel/tcg/trace.h
+  GEN     audio/trace.h
+  GEN     block/trace.h
+  GEN     chardev/trace.h
+  GEN     crypto/trace.h
+  GEN     hw/9pfs/trace.h
+  GEN     hw/acpi/trace.h
+  CC      arch/ARM/ARMInstPrinter.o
+  GEN     hw/alpha/trace.h
+  CC      arch/ARM/ARMMapping.o
+  GEN     hw/arm/trace.h
+  GEN     hw/audio/trace.h
+  CC      arch/ARM/ARMModule.o
+  GEN     hw/block/trace.h
+  CC      arch/AArch64/AArch64BaseInfo.o
+  GEN     hw/block/dataplane/trace.h
+  GEN     hw/char/trace.h
+  CC      arch/AArch64/AArch64Disassembler.o
+  GEN     hw/display/trace.h
+  CC      arch/AArch64/AArch64InstPrinter.o
+  GEN     hw/dma/trace.h
+  GEN     hw/hppa/trace.h
+  GEN     hw/i2c/trace.h
+  GEN     hw/i386/trace.h
+  CC      arch/AArch64/AArch64Mapping.o
+  GEN     hw/i386/xen/trace.h
+  GEN     hw/ide/trace.h
+  GEN     hw/input/trace.h
+  GEN     hw/intc/trace.h
+  GEN     hw/isa/trace.h
+  GEN     hw/mem/trace.h
+  GEN     hw/misc/trace.h
+  GEN     hw/misc/macio/trace.h
+  CC      arch/AArch64/AArch64Module.o
+  CC      arch/Mips/MipsDisassembler.o
+  GEN     hw/net/trace.h
+  CC      arch/Mips/MipsInstPrinter.o
+  CC      arch/Mips/MipsMapping.o
+  CC      arch/Mips/MipsModule.o
+  CC      arch/PowerPC/PPCDisassembler.o
+  CC      arch/PowerPC/PPCInstPrinter.o
+  GEN     hw/nvram/trace.h
+  GEN     hw/pci/trace.h
+  GEN     hw/pci-host/trace.h
+  CC      arch/PowerPC/PPCMapping.o
+  GEN     hw/ppc/trace.h
+  GEN     hw/rdma/trace.h
+  CC      arch/PowerPC/PPCModule.o
+  CC      arch/Sparc/SparcDisassembler.o
+  GEN     hw/rdma/vmw/trace.h
+  CC      arch/Sparc/SparcInstPrinter.o
+  CC      arch/Sparc/SparcMapping.o
+  CC      arch/Sparc/SparcModule.o
+  CC      arch/SystemZ/SystemZInstPrinter.o
+  GEN     hw/s390x/trace.h
+  CC      arch/SystemZ/SystemZDisassembler.o
+  CC      arch/SystemZ/SystemZMapping.o
+  CC      arch/SystemZ/SystemZModule.o
+  CC      arch/SystemZ/SystemZMCTargetDesc.o
+  CC      arch/X86/X86DisassemblerDecoder.o
+  CC      arch/X86/X86Disassembler.o
+  GEN     hw/scsi/trace.h
+  GEN     hw/sd/trace.h
+  CC      arch/X86/X86IntelInstPrinter.o
+  GEN     hw/sparc/trace.h
+  CC      arch/X86/X86ATTInstPrinter.o
+  GEN     hw/sparc64/trace.h
+  GEN     hw/timer/trace.h
+  GEN     hw/tpm/trace.h
+  CC      arch/X86/X86Mapping.o
+  GEN     hw/usb/trace.h
+  CC      arch/X86/X86Module.o
+  GEN     hw/vfio/trace.h
+  CC      arch/XCore/XCoreDisassembler.o
+  CC      arch/XCore/XCoreInstPrinter.o
+  CC      arch/XCore/XCoreMapping.o
+  CC      arch/XCore/XCoreModule.o
+  CC      MCInst.o
+  GEN     hw/virtio/trace.h
+  GEN     hw/xen/trace.h
+  GEN     io/trace.h
+  AR      libcapstone.a
+ar: creating /home/user/TrustDrive/build/capstone/libcapstone.a
+  GEN     linux-user/trace.h
+  GEN     migration/trace.h
+  GEN     nbd/trace.h
+  GEN     net/trace.h
+  GEN     qapi/trace.h
+  GEN     qom/trace.h
+  GEN     scsi/trace.h
+  GEN     target/arm/trace.h
+  GEN     target/i386/trace.h
+  GEN     target/mips/trace.h
+  GEN     target/ppc/trace.h
+  GEN     target/s390x/trace.h
+  GEN     target/sparc/trace.h
+  GEN     ui/trace.h
+  GEN     util/trace.h
+  GEN     trace-root.c
+  GEN     accel/kvm/trace.c
+  GEN     accel/tcg/trace.c
+  GEN     audio/trace.c
+  GEN     block/trace.c
+  GEN     chardev/trace.c
+  GEN     crypto/trace.c
+  GEN     hw/9pfs/trace.c
+  GEN     hw/acpi/trace.c
+  GEN     hw/alpha/trace.c
+  GEN     hw/arm/trace.c
+  GEN     hw/audio/trace.c
+  GEN     hw/block/trace.c
+  GEN     hw/block/dataplane/trace.c
+  GEN     hw/char/trace.c
+  GEN     hw/display/trace.c
+  GEN     hw/dma/trace.c
+  GEN     hw/hppa/trace.c
+  GEN     hw/i2c/trace.c
+  GEN     hw/i386/trace.c
+  GEN     hw/i386/xen/trace.c
+  GEN     hw/ide/trace.c
+  GEN     hw/input/trace.c
+  GEN     hw/intc/trace.c
+  GEN     hw/isa/trace.c
+  GEN     hw/mem/trace.c
+  GEN     hw/misc/trace.c
+  GEN     hw/misc/macio/trace.c
+  GEN     hw/net/trace.c
+  GEN     hw/nvram/trace.c
+  GEN     hw/pci/trace.c
+  GEN     hw/pci-host/trace.c
+  GEN     hw/ppc/trace.c
+  GEN     hw/rdma/trace.c
+  GEN     hw/rdma/vmw/trace.c
+  GEN     hw/s390x/trace.c
+  GEN     hw/scsi/trace.c
+  GEN     hw/sd/trace.c
+  GEN     hw/sparc/trace.c
+  GEN     hw/sparc64/trace.c
+  GEN     hw/timer/trace.c
+  GEN     hw/tpm/trace.c
+  GEN     hw/usb/trace.c
+  GEN     hw/vfio/trace.c
+  GEN     hw/virtio/trace.c
+  GEN     hw/xen/trace.c
+  GEN     io/trace.c
+  GEN     linux-user/trace.c
+  GEN     migration/trace.c
+  GEN     nbd/trace.c
+  GEN     net/trace.c
+  GEN     qapi/trace.c
+  GEN     qom/trace.c
+  GEN     scsi/trace.c
+  GEN     target/arm/trace.c
+  GEN     target/i386/trace.c
+  GEN     target/mips/trace.c
+  GEN     target/ppc/trace.c
+  GEN     target/s390x/trace.c
+  GEN     target/sparc/trace.c
+  GEN     ui/trace.c
+  GEN     util/trace.c
+  GEN     config-all-devices.mak
+  GEN     docs/version.texi
+  CC      tests/qemu-iotests/socket_scm_helper.o
+  GEN     qemu-options.texi
+  GEN     qemu-monitor.texi
+  GEN     qemu-img-cmds.texi
+  GEN     qemu-monitor-info.texi
+  GEN     qemu-img.1
+  GEN     qemu-nbd.8
+  GEN     qemu-ga.8
+  GEN     qga/qapi-generated/qapi-gen
+  GEN     docs/qemu-block-drivers.7
+  GEN     fsdev/virtfs-proxy-helper.1
+  CC      qapi/qapi-builtin-types.o
+  CC      qapi/qapi-types.o
+  CC      qapi/qapi-types-block-core.o
+  CC      qapi/qapi-types-block.o
+  CC      qapi/qapi-types-char.o
+  CC      qapi/qapi-types-common.o
+  CC      qapi/qapi-types-crypto.o
+  CC      qapi/qapi-types-introspect.o
+  CC      qapi/qapi-types-job.o
+  CC      qapi/qapi-types-migration.o
+  CC      qapi/qapi-types-misc.o
+  CC      qapi/qapi-types-net.o
+  CC      qapi/qapi-types-rocker.o
+  CC      qapi/qapi-types-run-state.o
+  CC      qapi/qapi-types-sockets.o
+  CC      qapi/qapi-types-tpm.o
+  CC      qapi/qapi-types-trace.o
+  CC      qapi/qapi-types-transaction.o
+  CC      qapi/qapi-types-ui.o
+  CC      qapi/qapi-builtin-visit.o
+  CC      qapi/qapi-visit.o
+  CC      qapi/qapi-visit-block-core.o
+  CC      qapi/qapi-visit-block.o
+  CC      qapi/qapi-visit-char.o
+  CC      qapi/qapi-visit-common.o
+  CC      qapi/qapi-visit-crypto.o
+  CC      qapi/qapi-visit-introspect.o
+  CC      qapi/qapi-visit-job.o
+  CC      qapi/qapi-visit-migration.o
+  CC      qapi/qapi-visit-misc.o
+  CC      qapi/qapi-visit-net.o
+  CC      qapi/qapi-visit-rocker.o
+  CC      qapi/qapi-visit-run-state.o
+  CC      qapi/qapi-visit-sockets.o
+  CC      qapi/qapi-visit-tpm.o
+  CC      qapi/qapi-visit-trace.o
+  CC      qapi/qapi-visit-transaction.o
+  CC      qapi/qapi-visit-ui.o
+  CC      qapi/qapi-events.o
+  CC      qapi/qapi-events-block-core.o
+  CC      qapi/qapi-events-block.o
+  CC      qapi/qapi-events-char.o
+  CC      qapi/qapi-events-common.o
+  CC      qapi/qapi-events-crypto.o
+  CC      qapi/qapi-events-introspect.o
+  CC      qapi/qapi-events-job.o
+  CC      qapi/qapi-events-migration.o
+  CC      qapi/qapi-events-misc.o
+  CC      qapi/qapi-events-net.o
+  CC      qapi/qapi-events-rocker.o
+  CC      qapi/qapi-events-run-state.o
+  CC      qapi/qapi-events-sockets.o
+  CC      qapi/qapi-events-tpm.o
+  CC      qapi/qapi-events-trace.o
+  CC      qapi/qapi-events-transaction.o
+  CC      qapi/qapi-events-ui.o
+  CC      qapi/qapi-introspect.o
+  CC      qapi/qapi-visit-core.o
+  CC      qapi/qapi-dealloc-visitor.o
+  CC      qapi/qobject-input-visitor.o
+  CC      qapi/qobject-output-visitor.o
+  CC      qapi/qmp-registry.o
+  CC      qapi/qmp-dispatch.o
+  CC      qapi/string-input-visitor.o
+  CC      qapi/string-output-visitor.o
+  CC      qapi/opts-visitor.o
+  CC      qapi/qapi-clone-visitor.o
+  CC      qapi/qmp-event.o
+  CC      qapi/qapi-util.o
+  CC      qobject/qnull.o
+  CC      qobject/qnum.o
+  CC      qobject/qstring.o
+  CC      qobject/qdict.o
+  CC      qobject/qlist.o
+  CC      qobject/qbool.o
+  CC      qobject/qlit.o
+  CC      qobject/qjson.o
+  CC      qobject/qobject.o
+  CC      qobject/json-lexer.o
+  CC      qobject/json-streamer.o
+  CC      qobject/json-parser.o
+  CC      qobject/block-qdict.o
+  CC      trace/control.o
+  CC      trace/qmp.o
+  CC      util/osdep.o
+  CC      util/cutils.o
+  CC      util/unicode.o
+  CC      util/qemu-timer-common.o
+  CC      util/bufferiszero.o
+  CC      util/lockcnt.o
+  CC      util/aiocb.o
+  CC      util/async.o
+  CC      util/aio-wait.o
+  CC      util/thread-pool.o
+  CC      util/qemu-timer.o
+  CC      util/main-loop.o
+  CC      util/iohandler.o
+  CC      util/aio-posix.o
+  CC      util/compatfd.o
+  CC      util/event_notifier-posix.o
+  CC      util/mmap-alloc.o
+  CC      util/oslib-posix.o
+  CC      util/qemu-openpty.o
+  CC      util/qemu-thread-posix.o
+  CC      util/memfd.o
+/home/user/TrustDrive/qemu-3.0.0/util/oslib-posix.c: In function ‘qemu_shm_ram_alloc’:
+/home/user/TrustDrive/qemu-3.0.0/util/oslib-posix.c:162:10: warning: return makes pointer from integer without a cast [-Wint-conversion]
+   return 10;
+          ^~
+/home/user/TrustDrive/qemu-3.0.0/util/oslib-posix.c:165:20: warning: initialization makes integer from pointer without a cast [-Wint-conversion]
+     size_t total = size + alignment;
+                    ^~~~
+  CC      util/envlist.o
+  CC      util/path.o
+  CC      util/module.o
+  CC      util/host-utils.o
+  CC      util/bitmap.o
+  CC      util/bitops.o
+  CC      util/hbitmap.o
+  CC      util/fifo8.o
+  CC      util/acl.o
+  CC      util/cacheinfo.o
+  CC      util/error.o
+  CC      util/qemu-error.o
+  CC      util/id.o
+  CC      util/iov.o
+  CC      util/qemu-config.o
+  CC      util/qemu-sockets.o
+  CC      util/uri.o
+  CC      util/notify.o
+  CC      util/qemu-option.o
+  CC      util/qemu-progress.o
+  CC      util/keyval.o
+  CC      util/hexdump.o
+  CC      util/crc32c.o
+  CC      util/uuid.o
+  CC      util/throttle.o
+  CC      util/getauxval.o
+  CC      util/readline.o
+  CC      util/rcu.o
+  CC      util/qemu-coroutine.o
+  CC      util/qemu-coroutine-lock.o
+  CC      util/qemu-coroutine-io.o
+  CC      util/qemu-coroutine-sleep.o
+  CC      util/coroutine-ucontext.o
+  CC      util/buffer.o
+  CC      util/timed-average.o
+  CC      util/base64.o
+  CC      util/log.o
+  CC      util/pagesize.o
+  CC      util/qdist.o
+  CC      util/qht.o
+  CC      util/range.o
+  CC      util/stats64.o
+  CC      util/systemd.o
+  CC      util/iova-tree.o
+  CC      util/vfio-helpers.o
+  CC      trace-root.o
+  CC      accel/kvm/trace.o
+  CC      accel/tcg/trace.o
+  CC      audio/trace.o
+  CC      block/trace.o
+  CC      chardev/trace.o
+  CC      crypto/trace.o
+  CC      hw/9pfs/trace.o
+  CC      hw/acpi/trace.o
+  CC      hw/alpha/trace.o
+  CC      hw/arm/trace.o
+  CC      hw/audio/trace.o
+  CC      hw/block/trace.o
+  CC      hw/block/dataplane/trace.o
+  CC      hw/char/trace.o
+  CC      hw/display/trace.o
+  CC      hw/dma/trace.o
+  CC      hw/hppa/trace.o
+  CC      hw/i2c/trace.o
+  CC      hw/i386/trace.o
+  CC      hw/i386/xen/trace.o
+  CC      hw/ide/trace.o
+  CC      hw/input/trace.o
+  CC      hw/intc/trace.o
+  CC      hw/isa/trace.o
+  CC      hw/mem/trace.o
+  CC      hw/misc/trace.o
+  CC      hw/misc/macio/trace.o
+  CC      hw/net/trace.o
+  CC      hw/nvram/trace.o
+  CC      hw/pci/trace.o
+  CC      hw/pci-host/trace.o
+  CC      hw/ppc/trace.o
+  CC      hw/rdma/trace.o
+  CC      hw/rdma/vmw/trace.o
+  CC      hw/s390x/trace.o
+  CC      hw/scsi/trace.o
+  CC      hw/sd/trace.o
+  CC      hw/sparc/trace.o
+  CC      hw/sparc64/trace.o
+  CC      hw/timer/trace.o
+  CC      hw/tpm/trace.o
+  CC      hw/usb/trace.o
+  CC      hw/vfio/trace.o
+  CC      hw/virtio/trace.o
+  CC      hw/xen/trace.o
+  CC      io/trace.o
+  CC      linux-user/trace.o
+  CC      migration/trace.o
+  CC      nbd/trace.o
+  CC      net/trace.o
+  CC      qapi/trace.o
+  CC      qom/trace.o
+  CC      scsi/trace.o
+  CC      target/arm/trace.o
+  CC      target/i386/trace.o
+  CC      target/mips/trace.o
+  CC      target/s390x/trace.o
+  CC      target/ppc/trace.o
+  CC      target/sparc/trace.o
+  CC      ui/trace.o
+  CC      util/trace.o
+  CC      crypto/pbkdf-stub.o
+  CC      stubs/arch-query-cpu-def.o
+  CC      stubs/arch-query-cpu-model-expansion.o
+  CC      stubs/arch-query-cpu-model-comparison.o
+  CC      stubs/arch-query-cpu-model-baseline.o
+  CC      stubs/bdrv-next-monitor-owned.o
+  CC      stubs/blk-commit-all.o
+  CC      stubs/blockdev-close-all-bdrv-states.o
+  CC      stubs/clock-warp.o
+  CC      stubs/cpu-get-clock.o
+  CC      stubs/cpu-get-icount.o
+  CC      stubs/dump.o
+  CC      stubs/error-printf.o
+  CC      stubs/fdset.o
+  CC      stubs/gdbstub.o
+  CC      stubs/get-vm-name.o
+  CC      stubs/iothread.o
+  CC      stubs/iothread-lock.o
+  CC      stubs/is-daemonized.o
+  CC      stubs/linux-aio.o
+  CC      stubs/machine-init-done.o
+  CC      stubs/migr-blocker.o
+  CC      stubs/change-state-handler.o
+  CC      stubs/monitor.o
+  CC      stubs/notify-event.o
+  CC      stubs/qtest.o
+  CC      stubs/replay.o
+  CC      stubs/runstate-check.o
+  CC      stubs/set-fd-handler.o
+  CC      stubs/slirp.o
+  CC      stubs/sysbus.o
+  CC      stubs/tpm.o
+  CC      stubs/trace-control.o
+  CC      stubs/uuid.o
+  CC      stubs/vm-stop.o
+  CC      stubs/vmstate.o
+  CC      stubs/qmp_memory_device.o
+  CC      stubs/target-monitor-defs.o
+  CC      stubs/target-get-monitor-def.o
+  CC      stubs/pc_madt_cpu_entry.o
+  CC      stubs/vmgenid.o
+  CC      stubs/xen-common.o
+  CC      stubs/xen-hvm.o
+  CC      stubs/pci-host-piix.o
+  CC      stubs/ram-block.o
+  CC      contrib/ivshmem-client/ivshmem-client.o
+  CC      contrib/ivshmem-client/main.o
+  CC      contrib/ivshmem-server/ivshmem-server.o
+  CC      contrib/ivshmem-server/main.o
+  CC      qemu-nbd.o
+  CC      block.o
+  CC      blockjob.o
+  CC      job.o
+  CC      qemu-io-cmds.o
+  CC      replication.o
+  CC      block/raw-format.o
+  CC      block/qcow.o
+  CC      block/vdi.o
+  CC      block/vmdk.o
+  CC      block/cloop.o
+  CC      block/bochs.o
+  CC      block/vpc.o
+  CC      block/vvfat.o
+  CC      block/dmg.o
+  CC      block/qcow2.o
+  CC      block/qcow2-refcount.o
+  CC      block/qcow2-cluster.o
+  CC      block/qcow2-snapshot.o
+  CC      block/qcow2-cache.o
+  CC      block/qcow2-bitmap.o
+  CC      block/qed.o
+  CC      block/qed-l2-cache.o
+  CC      block/qed-table.o
+  CC      block/qed-cluster.o
+  CC      block/qed-check.o
+  CC      block/vhdx.o
+  CC      block/vhdx-endian.o
+  CC      block/vhdx-log.o
+  CC      block/quorum.o
+  CC      block/parallels.o
+  CC      block/blkdebug.o
+  CC      block/blkverify.o
+  CC      block/blkreplay.o
+  CC      block/blklogwrites.o
+  CC      block/block-backend.o
+  CC      block/snapshot.o
+  CC      block/qapi.o
+  CC      block/file-posix.o
+  CC      block/linux-aio.o
+  CC      block/null.o
+  CC      block/mirror.o
+  CC      block/commit.o
+  CC      block/io.o
+  CC      block/create.o
+  CC      block/throttle-groups.o
+  CC      block/nvme.o
+  CC      block/nbd.o
+  CC      block/nbd-client.o
+  CC      block/sheepdog.o
+  CC      block/iscsi-opts.o
+  CC      block/accounting.o
+  CC      block/dirty-bitmap.o
+  CC      block/write-threshold.o
+  CC      block/backup.o
+  CC      block/replication.o
+  CC      block/throttle.o
+  CC      block/copy-on-read.o
+  CC      block/crypto.o
+  CC      nbd/server.o
+  CC      nbd/client.o
+  CC      nbd/common.o
+  CC      scsi/utils.o
+  CC      scsi/pr-manager.o
+  CC      scsi/pr-manager-helper.o
+  CC      block/iscsi.o
+  CC      block/curl.o
+  CC      block/rbd.o
+  CC      crypto/init.o
+  CC      crypto/hash.o
+  CC      crypto/hash-nettle.o
+  CC      crypto/hmac.o
+  CC      crypto/hmac-nettle.o
+  CC      crypto/aes.o
+  CC      crypto/desrfb.o
+  CC      crypto/cipher.o
+  CC      crypto/tlscreds.o
+  CC      crypto/tlscredsanon.o
+  CC      crypto/tlscredspsk.o
+  CC      crypto/tlscredsx509.o
+  CC      crypto/tlssession.o
+  CC      crypto/secret.o
+  CC      crypto/random-gnutls.o
+  CC      crypto/pbkdf.o
+  CC      crypto/pbkdf-nettle.o
+  CC      crypto/ivgen.o
+  CC      crypto/ivgen-essiv.o
+  CC      crypto/ivgen-plain.o
+  CC      crypto/ivgen-plain64.o
+  CC      crypto/afsplit.o
+  CC      crypto/xts.o
+  CC      crypto/block.o
+  CC      crypto/block-qcow.o
+  CC      crypto/block-luks.o
+  CC      io/channel.o
+  CC      io/channel-buffer.o
+  CC      io/channel-command.o
+  CC      io/channel-file.o
+  CC      io/channel-socket.o
+  CC      io/channel-tls.o
+  CC      io/channel-watch.o
+  CC      io/channel-websock.o
+  CC      io/channel-util.o
+  CC      io/dns-resolver.o
+  CC      io/net-listener.o
+  CC      io/task.o
+  CC      qom/object.o
+  CC      qom/container.o
+  CC      qom/qom-qobject.o
+  CC      qom/object_interfaces.o
+  GEN     qemu-img-cmds.h
+  CC      qemu-io.o
+  CC      fsdev/virtfs-proxy-helper.o
+  CC      fsdev/9p-marshal.o
+  CC      fsdev/9p-iov-marshal.o
+  CC      scsi/qemu-pr-helper.o
+  CC      qemu-bridge-helper.o
+  CC      blockdev.o
+  CC      blockdev-nbd.o
+  CC      bootdevice.o
+  CC      iothread.o
+  CC      job-qmp.o
+  CC      qdev-monitor.o
+  CC      device-hotplug.o
+  CC      os-posix.o
+  CC      bt-host.o
+  CC      bt-vhci.o
+  CC      dma-helpers.o
+  CC      vl.o
+  CC      tpm.o
+  CC      qemu-seccomp.o
+  CC      device_tree.o
+  CC      qapi/qapi-commands.o
+  CC      qapi/qapi-commands-block-core.o
+  CC      qapi/qapi-commands-block.o
+  CC      qapi/qapi-commands-char.o
+  CC      qapi/qapi-commands-common.o
+  CC      qapi/qapi-commands-crypto.o
+  CC      qapi/qapi-commands-introspect.o
+  CC      qapi/qapi-commands-job.o
+  CC      qapi/qapi-commands-migration.o
+  CC      qapi/qapi-commands-misc.o
+  CC      qapi/qapi-commands-net.o
+  CC      qapi/qapi-commands-rocker.o
+  CC      qapi/qapi-commands-run-state.o
+  CC      qapi/qapi-commands-sockets.o
+  CC      qapi/qapi-commands-tpm.o
+  CC      qapi/qapi-commands-trace.o
+  CC      qapi/qapi-commands-transaction.o
+  CC      qapi/qapi-commands-ui.o
+  CC      qmp.o
+  CC      hmp.o
+  CC      cpus-common.o
+  CC      audio/audio.o
+  CC      audio/noaudio.o
+  CC      audio/wavaudio.o
+  CC      audio/mixeng.o
+  CC      audio/spiceaudio.o
+  CC      audio/wavcapture.o
+  CC      backends/rng.o
+  CC      backends/rng-egd.o
+  CC      backends/rng-random.o
+  CC      backends/tpm.o
+  CC      backends/hostmem.o
+  CC      backends/hostmem-ram.o
+  CC      backends/hostmem-file.o
+  CC      backends/cryptodev.o
+  CC      backends/cryptodev-builtin.o
+  CC      backends/cryptodev-vhost.o
+  CC      backends/cryptodev-vhost-user.o
+  CC      backends/hostmem-memfd.o
+  CC      block/stream.o
+  CC      chardev/msmouse.o
+  CC      chardev/wctablet.o
+  CC      chardev/testdev.o
+  CC      chardev/baum.o
+  CC      chardev/spice.o
+  CC      disas/arm.o
+  CXX     disas/arm-a64.o
+  CC      disas/i386.o
+  CXX     disas/libvixl/vixl/utils.o
+  CXX     disas/libvixl/vixl/compiler-intrinsics.o
+  CXX     disas/libvixl/vixl/a64/instructions-a64.o
+  CXX     disas/libvixl/vixl/a64/decoder-a64.o
+  CXX     disas/libvixl/vixl/a64/disasm-a64.o
+  CC      fsdev/qemu-fsdev.o
+  CC      fsdev/qemu-fsdev-opts.o
+  CC      fsdev/qemu-fsdev-throttle.o
+  CC      fsdev/qemu-fsdev-dummy.o
+  CC      hw/9pfs/9p.o
+  CC      hw/9pfs/9p-util.o
+  CC      hw/9pfs/9p-local.o
+  CC      hw/9pfs/9p-xattr.o
+  CC      hw/9pfs/9p-xattr-user.o
+  CC      hw/9pfs/9p-posix-acl.o
+  CC      hw/9pfs/coth.o
+  CC      hw/9pfs/cofs.o
+  CC      hw/9pfs/codir.o
+  CC      hw/9pfs/cofile.o
+  CC      hw/9pfs/coxattr.o
+  CC      hw/9pfs/9p-synth.o
+  CC      hw/9pfs/9p-handle.o
+  CC      hw/9pfs/9p-proxy.o
+  CC      hw/9pfs/xen-9p-backend.o
+  CC      hw/acpi/acpi-stub.o
+  CC      hw/acpi/acpi_interface.o
+  CC      hw/acpi/bios-linker-loader.o
+  CC      hw/acpi/aml-build.o
+  CC      hw/acpi/ipmi-stub.o
+  CC      hw/audio/es1370.o
+  CC      hw/audio/ac97.o
+  CC      hw/audio/intel-hda.o
+  CC      hw/audio/hda-codec.o
+  CC      hw/audio/wm8750.o
+  CC      hw/audio/pl041.o
+  CC      hw/audio/lm4549.o
+  CC      hw/audio/marvell_88w8618.o
+  CC      hw/audio/soundhw.o
+  CC      hw/block/block.o
+  CC      hw/block/cdrom.o
+  CC      hw/block/hd-geometry.o
+  CC      hw/block/m25p80.o
+  CC      hw/block/nand.o
+  CC      hw/block/pflash_cfi01.o
+  CC      hw/block/pflash_cfi02.o
+  CC      hw/block/xen_disk.o
+  CC      hw/block/ecc.o
+  CC      hw/block/onenand.o
+  CC      hw/block/nvme.o
+  CC      hw/bt/core.o
+  CC      hw/bt/l2cap.o
+  CC      hw/bt/sdp.o
+  CC      hw/bt/hci.o
+  CC      hw/bt/hid.o
+  CC      hw/bt/hci-csr.o
+  CC      hw/char/ipoctal232.o
+  CC      hw/char/pl011.o
+  CC      hw/char/serial.o
+  CC      hw/char/serial-isa.o
+  CC      hw/char/serial-pci.o
+  CC      hw/char/virtio-console.o
+  CC      hw/char/xen_console.o
+  CC      hw/char/cadence_uart.o
+  CC      hw/char/cmsdk-apb-uart.o
+  CC      hw/char/imx_serial.o
+  CC      hw/core/qdev.o
+  CC      hw/core/qdev-properties.o
+  CC      hw/core/bus.o
+  CC      hw/core/reset.o
+  CC      hw/core/qdev-fw.o
+  CC      hw/core/fw-path-provider.o
+  CC      hw/core/irq.o
+  CC      hw/core/hotplug.o
+  CC      hw/core/nmi.o
+  CC      hw/core/stream.o
+  CC      hw/core/ptimer.o
+  CC      hw/core/sysbus.o
+  CC      hw/core/machine.o
+  CC      hw/core/loader.o
+  CC      hw/core/qdev-properties-system.o
+  CC      hw/core/register.o
+  CC      hw/core/or-irq.o
+  CC      hw/core/split-irq.o
+  CC      hw/core/platform-bus.o
+  CC      hw/cpu/core.o
+  CC      hw/display/ramfb.o
+  CC      hw/display/ramfb-standalone.o
+  CC      hw/display/ads7846.o
+  CC      hw/display/pl110.o
+  CC      hw/display/sii9022.o
+  CC      hw/display/ssd0303.o
+  CC      hw/display/ssd0323.o
+  CC      hw/display/xenfb.o
+  CC      hw/display/vga-pci.o
+  CC      hw/display/bochs-display.o
+  CC      hw/display/blizzard.o
+  CC      hw/display/exynos4210_fimd.o
+  CC      hw/display/framebuffer.o
+  CC      hw/display/tc6393xb.o
+  CC      hw/dma/pl080.o
+  CC      hw/dma/pl330.o
+  CC      hw/dma/xilinx_axidma.o
+  CC      hw/dma/xlnx-zynq-devcfg.o
+  CC      hw/gpio/max7310.o
+  CC      hw/gpio/pl061.o
+  CC      hw/gpio/zaurus.o
+  CC      hw/gpio/gpio_key.o
+  CC      hw/i2c/core.o
+  CC      hw/i2c/smbus.o
+  CC      hw/i2c/smbus_eeprom.o
+  CC      hw/i2c/i2c-ddc.o
+  CC      hw/i2c/versatile_i2c.o
+  CC      hw/i2c/bitbang_i2c.o
+  CC      hw/i2c/exynos4210_i2c.o
+  CC      hw/i2c/imx_i2c.o
+  CC      hw/i2c/aspeed_i2c.o
+  CC      hw/ide/core.o
+  CC      hw/ide/atapi.o
+  CC      hw/ide/qdev.o
+  CC      hw/ide/pci.o
+  CC      hw/ide/microdrive.o
+  CC      hw/ide/ahci.o
+  CC      hw/ide/ich.o
+  CC      hw/ide/ahci-allwinner.o
+  CC      hw/input/hid.o
+  CC      hw/input/lm832x.o
+  CC      hw/input/pl050.o
+  CC      hw/input/ps2.o
+  CC      hw/input/stellaris_input.o
+  CC      hw/input/tsc2005.o
+  CC      hw/input/virtio-input.o
+  CC      hw/input/virtio-input-hid.o
+  CC      hw/input/virtio-input-host.o
+  CC      hw/intc/pl190.o
+  CC      hw/intc/imx_avic.o
+  CC      hw/intc/imx_gpcv2.o
+  CC      hw/intc/realview_gic.o
+  CC      hw/intc/arm_gic_common.o
+  CC      hw/intc/arm_gic.o
+  CC      hw/intc/arm_gicv2m.o
+  CC      hw/intc/arm_gicv3_common.o
+  CC      hw/intc/arm_gicv3.o
+  CC      hw/intc/arm_gicv3_dist.o
+  CC      hw/intc/arm_gicv3_redist.o
+  CC      hw/intc/arm_gicv3_its_common.o
+  CC      hw/intc/intc.o
+  CC      hw/ipack/ipack.o
+  CC      hw/ipack/tpci200.o
+  CC      hw/isa/isa-bus.o
+  CC      hw/isa/isa-superio.o
+  CC      hw/isa/smc37c669-superio.o
+  CC      hw/misc/max111x.o
+  CC      hw/misc/tmp105.o
+  CC      hw/misc/tmp421.o
+  CC      hw/misc/pci-testdev.o
+  CC      hw/misc/edu.o
+  CC      hw/misc/pca9552.o
+  CC      hw/misc/unimp.o
+In file included from /home/user/TrustDrive/qemu-3.0.0/hw/misc/unimp.c:18:0:
+/home/user/TrustDrive/qemu-3.0.0/hw/misc/unimp.c: In function ‘unimp_read’:
+/home/user/TrustDrive/qemu-3.0.0/hw/misc/unimp.c:26:50: warning: implicit declaration of function ‘get_current_pc’; did you mean ‘g_get_current_dir’? [-Wimplicit-function-declaration]
+                   s->name, size, offset, (hwaddr)get_current_pc());
+                                                  ^
+/home/user/TrustDrive/qemu-3.0.0/include/qemu/log.h:85:30: note: in definition of macro ‘qemu_log_mask’
+             qemu_log(FMT, ## __VA_ARGS__);              \
+                              ^~~~~~~~~~~
+/home/user/TrustDrive/qemu-3.0.0/hw/misc/unimp.c:26:50: warning: nested extern declaration of ‘get_current_pc’ [-Wnested-externs]
+                   s->name, size, offset, (hwaddr)get_current_pc());
+                                                  ^
+/home/user/TrustDrive/qemu-3.0.0/include/qemu/log.h:85:30: note: in definition of macro ‘qemu_log_mask’
+             qemu_log(FMT, ## __VA_ARGS__);              \
+                              ^~~~~~~~~~~
+  CC      hw/misc/vmcoreinfo.o
+  CC      hw/misc/arm_l2x0.o
+  CC      hw/misc/arm_integrator_debug.o
+  CC      hw/misc/a9scu.o
+  CC      hw/misc/arm11scu.o
+  CC      hw/net/xen_nic.o
+  CC      hw/net/ne2000.o
+  CC      hw/net/eepro100.o
+  CC      hw/net/pcnet-pci.o
+  CC      hw/net/pcnet.o
+  CC      hw/net/e1000.o
+  CC      hw/net/e1000x_common.o
+  CC      hw/net/net_tx_pkt.o
+  CC      hw/net/net_rx_pkt.o
+  CC      hw/net/e1000e.o
+  CC      hw/net/e1000e_core.o
+  CC      hw/net/rtl8139.o
+  CC      hw/net/smc91c111.o
+  CC      hw/net/lan9118.o
+  CC      hw/net/xgmac.o
+  CC      hw/net/xilinx_axienet.o
+  CC      hw/net/allwinner_emac.o
+  CC      hw/net/imx_fec.o
+  CC      hw/net/cadence_gem.o
+  CC      hw/net/stellaris_enet.o
+  CC      hw/net/ftgmac100.o
+  CC      hw/net/rocker/rocker.o
+  CC      hw/net/rocker/rocker_fp.o
+  CC      hw/net/rocker/rocker_desc.o
+  CC      hw/net/rocker/rocker_world.o
+  CC      hw/net/rocker/rocker_of_dpa.o
+  CC      hw/net/can/can_sja1000.o
+  CC      hw/net/can/can_kvaser_pci.o
+  CC      hw/net/can/can_pcm3680_pci.o
+  CC      hw/net/can/can_mioe3680_pci.o
+  CC      hw/nvram/eeprom93xx.o
+  CC      hw/nvram/eeprom_at24c.o
+  CC      hw/nvram/fw_cfg.o
+  CC      hw/nvram/chrp_nvram.o
+  CC      hw/pci-bridge/pci_bridge_dev.o
+  CC      hw/pci-bridge/pcie_root_port.o
+  CC      hw/pci-bridge/gen_pcie_root_port.o
+  CC      hw/pci-bridge/pcie_pci_bridge.o
+  CC      hw/pci-bridge/xio3130_upstream.o
+  CC      hw/pci-bridge/xio3130_downstream.o
+  CC      hw/pci-bridge/ioh3420.o
+  CC      hw/pci-bridge/i82801b11.o
+  CC      hw/pci-host/pam.o
+  CC      hw/pci-host/versatile.o
+  CC      hw/pci-host/gpex.o
+  CC      hw/pci-host/designware.o
+  CC      hw/pci/pci.o
+  CC      hw/pci/pci_bridge.o
+  CC      hw/pci/msix.o
+  CC      hw/pci/msi.o
+  CC      hw/pci/shpc.o
+  CC      hw/pci/slotid_cap.o
+  CC      hw/pci/pci_host.o
+  CC      hw/pci/pcie_host.o
+  CC      hw/pci/pcie.o
+  CC      hw/pci/pcie_aer.o
+  CC      hw/pci/pcie_port.o
+  CC      hw/pci/pci-stub.o
+  CC      hw/pcmcia/pcmcia.o
+  CC      hw/scsi/scsi-disk.o
+  CC      hw/scsi/scsi-generic.o
+  CC      hw/scsi/scsi-bus.o
+  CC      hw/scsi/lsi53c895a.o
+  CC      hw/scsi/mptsas.o
+  CC      hw/scsi/mptconfig.o
+  CC      hw/scsi/mptendian.o
+  CC      hw/scsi/megasas.o
+  CC      hw/scsi/vmw_pvscsi.o
+  CC      hw/scsi/esp.o
+  CC      hw/scsi/esp-pci.o
+  CC      hw/sd/pl181.o
+  CC      hw/sd/ssi-sd.o
+  CC      hw/sd/sd.o
+  CC      hw/sd/core.o
+  CC      hw/sd/sdmmc-internal.o
+  CC      hw/sd/sdhci.o
+  CC      hw/smbios/smbios.o
+  CC      hw/smbios/smbios_type_38-stub.o
+  CC      hw/smbios/smbios-stub.o
+  CC      hw/ssi/pl022.o
+  CC      hw/ssi/ssi.o
+  CC      hw/ssi/xilinx_spips.o
+  CC      hw/ssi/aspeed_smc.o
+  CC      hw/ssi/stm32f2xx_spi.o
+  CC      hw/ssi/mss-spi.o
+  CC      hw/timer/arm_timer.o
+  CC      hw/timer/arm_mptimer.o
+  CC      hw/timer/armv7m_systick.o
+  CC      hw/timer/a9gtimer.o
+  CC      hw/timer/cadence_ttc.o
+  CC      hw/timer/ds1338.o
+  CC      hw/timer/pl031.o
+  CC      hw/timer/twl92230.o
+  CC      hw/timer/imx_epit.o
+  CC      hw/timer/imx_gpt.o
+  CC      hw/timer/stm32f2xx_timer.o
+  CC      hw/timer/aspeed_timer.o
+  CC      hw/timer/cmsdk-apb-timer.o
+  CC      hw/timer/mss-timer.o
+  CC      hw/tpm/tpm_util.o
+  CC      hw/tpm/tpm_passthrough.o
+  CC      hw/tpm/tpm_emulator.o
+  CC      hw/usb/core.o
+  CC      hw/usb/combined-packet.o
+  CC      hw/usb/bus.o
+  CC      hw/usb/libhw.o
+  CC      hw/usb/desc.o
+  CC      hw/usb/desc-msos.o
+  CC      hw/usb/hcd-uhci.o
+  CC      hw/usb/hcd-ohci.o
+  CC      hw/usb/hcd-ehci.o
+  CC      hw/usb/hcd-ehci-pci.o
+  CC      hw/usb/hcd-ehci-sysbus.o
+  CC      hw/usb/hcd-xhci.o
+  CC      hw/usb/hcd-xhci-nec.o
+  CC      hw/usb/hcd-musb.o
+  CC      hw/usb/dev-hub.o
+  CC      hw/usb/dev-hid.o
+  CC      hw/usb/dev-wacom.o
+  CC      hw/usb/dev-storage.o
+  CC      hw/usb/dev-uas.o
+  CC      hw/usb/dev-audio.o
+  CC      hw/usb/dev-serial.o
+  CC      hw/usb/dev-network.o
+  CC      hw/usb/dev-bluetooth.o
+  CC      hw/usb/dev-smartcard-reader.o
+  CC      hw/usb/dev-mtp.o
+  CC      hw/usb/redirect.o
+  CC      hw/usb/quirks.o
+  CC      hw/usb/host-libusb.o
+  CC      hw/usb/host-stub.o
+  CC      hw/usb/xen-usb.o
+  CC      hw/virtio/virtio-bus.o
+  CC      hw/virtio/virtio-rng.o
+  CC      hw/virtio/virtio-pci.o
+  CC      hw/virtio/virtio-mmio.o
+  CC      hw/virtio/vhost-stub.o
+  CC      hw/watchdog/watchdog.o
+  CC      hw/watchdog/wdt_i6300esb.o
+  CC      hw/watchdog/wdt_aspeed.o
+  CC      hw/xen/xen_backend.o
+  CC      hw/xen/xen_devconfig.o
+  CC      hw/xen/xen_pvdev.o
+  CC      hw/xen/xen-common.o
+  CC      migration/migration.o
+  CC      migration/socket.o
+  CC      migration/fd.o
+  CC      migration/exec.o
+  CC      migration/tls.o
+  CC      migration/channel.o
+  CC      migration/savevm.o
+  CC      migration/colo-comm.o
+  CC      migration/colo.o
+  CC      migration/colo-failover.o
+  CC      migration/vmstate.o
+  CC      migration/vmstate-types.o
+  CC      migration/page_cache.o
+  CC      migration/qemu-file.o
+  CC      migration/global_state.o
+  CC      migration/qemu-file-channel.o
+  CC      migration/xbzrle.o
+  CC      migration/postcopy-ram.o
+  CC      migration/qjson.o
+  CC      migration/block-dirty-bitmap.o
+  CC      migration/block.o
+  CC      net/net.o
+  CC      net/queue.o
+  CC      net/checksum.o
+  CC      net/util.o
+  CC      net/hub.o
+  CC      net/socket.o
+  CC      net/dump.o
+  CC      net/eth.o
+  CC      net/l2tpv3.o
+  CC      net/vhost-user.o
+  CC      net/slirp.o
+  CC      net/filter.o
+  CC      net/filter-buffer.o
+  CC      net/filter-mirror.o
+  CC      net/colo-compare.o
+  CC      net/colo.o
+  CC      net/filter-rewriter.o
+  CC      net/filter-replay.o
+  CC      net/tap.o
+  CC      net/tap-linux.o
+  CC      net/can/can_core.o
+  CC      net/can/can_host.o
+  CC      net/can/can_socketcan.o
+  CC      qom/cpu.o
+  CC      replay/replay.o
+  CC      replay/replay-internal.o
+  CC      replay/replay-events.o
+  CC      replay/replay-time.o
+  CC      replay/replay-input.o
+  CC      replay/replay-char.o
+  CC      replay/replay-snapshot.o
+  CC      replay/replay-net.o
+  CC      replay/replay-audio.o
+  CC      slirp/cksum.o
+  CC      slirp/if.o
+  CC      slirp/ip_icmp.o
+  CC      slirp/ip6_icmp.o
+  CC      slirp/ip6_input.o
+  CC      slirp/ip6_output.o
+  CC      slirp/ip_input.o
+  CC      slirp/ip_output.o
+  CC      slirp/dnssearch.o
+  CC      slirp/dhcpv6.o
+  CC      slirp/slirp.o
+  CC      slirp/mbuf.o
+  CC      slirp/misc.o
+  CC      slirp/sbuf.o
+  CC      slirp/socket.o
+  CC      slirp/tcp_input.o
+  CC      slirp/tcp_output.o
+  CC      slirp/tcp_subr.o
+  CC      slirp/tcp_timer.o
+  CC      slirp/udp.o
+  CC      slirp/udp6.o
+  CC      slirp/bootp.o
+  CC      slirp/tftp.o
+  CC      slirp/arp_table.o
+  CC      slirp/ndp_table.o
+  CC      slirp/ncsi.o
+  CC      ui/keymaps.o
+  CC      ui/console.o
+  CC      ui/cursor.o
+  CC      ui/qemu-pixman.o
+  CC      ui/input.o
+  CC      ui/input-keymap.o
+  CC      ui/input-legacy.o
+  CC      ui/input-linux.o
+  CC      ui/spice-core.o
+  CC      ui/spice-input.o
+  CC      ui/spice-display.o
+  CC      ui/vnc-stubs.o
+  CC      audio/ossaudio.o
+  CC      chardev/char.o
+  CC      chardev/char-fd.o
+  CC      chardev/char-fe.o
+  CC      chardev/char-file.o
+  CC      chardev/char-io.o
+  CC      chardev/char-mux.o
+  CC      chardev/char-null.o
+  CC      chardev/char-parallel.o
+  CC      chardev/char-pipe.o
+  CC      chardev/char-pty.o
+  CC      chardev/char-ringbuf.o
+  CC      chardev/char-serial.o
+  CC      chardev/char-socket.o
+  CC      chardev/char-stdio.o
+  CC      chardev/char-udp.o
+  AS      optionrom/multiboot.o
+  AS      optionrom/linuxboot.o
+  CC      optionrom/linuxboot_dma.o
+  AS      optionrom/kvmvapic.o
+  LINK    tests/qemu-iotests/socket_scm_helper
+  GEN     qemu-doc.html
+  BUILD   optionrom/multiboot.img
+  BUILD   optionrom/linuxboot.img
+  BUILD   optionrom/linuxboot_dma.img
+  BUILD   optionrom/kvmvapic.img
+  BUILD   optionrom/multiboot.raw
+  BUILD   optionrom/linuxboot.raw
+  GEN     qemu-doc.txt
+  BUILD   optionrom/linuxboot_dma.raw
+  GEN     qemu.1
+  BUILD   optionrom/kvmvapic.raw
+  SIGN    optionrom/multiboot.bin
+  SIGN    optionrom/linuxboot.bin
+  SIGN    optionrom/linuxboot_dma.bin
+  SIGN    optionrom/kvmvapic.bin
+  GEN     docs/interop/qemu-qmp-ref.html
+  GEN     docs/interop/qemu-qmp-ref.txt
+  GEN     docs/interop/qemu-qmp-ref.7
+  CC      qga/commands.o
+  CC      qga/guest-agent-command-state.o
+  CC      qga/main.o
+  CC      qga/commands-posix.o
+  CC      qga/channel-posix.o
+  CC      qga/qapi-generated/qga-qapi-types.o
+  CC      qga/qapi-generated/qga-qapi-visit.o
+  CC      qga/qapi-generated/qga-qapi-commands.o
+  AR      libqemuutil.a
+  CC      qemu-img.o
+  LINK    qemu-io
+  LINK    fsdev/virtfs-proxy-helper
+  LINK    scsi/qemu-pr-helper
+  LINK    qemu-bridge-helper
+  GEN     docs/interop/qemu-ga-ref.html
+  GEN     docs/interop/qemu-ga-ref.txt
+  GEN     docs/interop/qemu-ga-ref.7
+  LINK    qemu-ga
+  LINK    ivshmem-client
+  GEN     arm-softmmu/hmp-commands.h
+  GEN     arm-softmmu/hmp-commands-info.h
+  GEN     arm-softmmu/config-target.h
+  CC      arm-softmmu/exec.o
+  CC      arm-softmmu/tcg/tcg.o
+  LINK    ivshmem-server
+  CC      arm-softmmu/tcg/tcg-op.o
+  LINK    qemu-nbd
+/home/user/TrustDrive/qemu-3.0.0/exec.c:3410:11: warning: no previous prototype for ‘cpu_get_host_addr’ [-Wmissing-prototypes]
+ uint8_t * cpu_get_host_addr(AddressSpace *as, hwaddr addr){
+           ^~~~~~~~~~~~~~~~~
+  CC      arm-softmmu/tcg/tcg-op-vec.o
+  LINK    qemu-img
+  CC      arm-softmmu/tcg/tcg-op-gvec.o
+  CC      arm-softmmu/tcg/tcg-common.o
+  CC      arm-softmmu/tcg/optimize.o
+  CC      arm-softmmu/fpu/softfloat.o
+  CC      arm-softmmu/disas.o
+  GEN     arm-softmmu/gdbstub-xml.c
+  CC      arm-softmmu/arch_init.o
+  CC      arm-softmmu/cpus.o
+  CC      arm-softmmu/monitor.o
+  CC      arm-softmmu/gdbstub.o
+/home/user/TrustDrive/qemu-3.0.0/gdbstub.c:796:5: warning: no previous prototype for ‘gdb_breakpoint_insert’ [-Wmissing-prototypes]
+ int gdb_breakpoint_insert(target_ulong addr, target_ulong len, int type)
+     ^~~~~~~~~~~~~~~~~~~~~
+/home/user/TrustDrive/qemu-3.0.0/gdbstub.c:833:5: warning: no previous prototype for ‘gdb_breakpoint_remove’ [-Wmissing-prototypes]
+ int gdb_breakpoint_remove(target_ulong addr, target_ulong len, int type)
+     ^~~~~~~~~~~~~~~~~~~~~
+  CC      arm-softmmu/balloon.o
+  CC      arm-softmmu/ioport.o
+  CC      arm-softmmu/numa.o
+  CC      arm-softmmu/qtest.o
+  CC      arm-softmmu/memory.o
+  CC      arm-softmmu/memory_mapping.o
+  CC      arm-softmmu/dump.o
+  CC      arm-softmmu/migration/ram.o
+  CC      arm-softmmu/accel/accel.o
+  CC      arm-softmmu/accel/stubs/hax-stub.o
+  CC      arm-softmmu/accel/stubs/hvf-stub.o
+  CC      arm-softmmu/accel/stubs/whpx-stub.o
+  CC      arm-softmmu/accel/stubs/kvm-stub.o
+  CC      arm-softmmu/accel/tcg/tcg-all.o
+  CC      arm-softmmu/accel/tcg/cputlb.o
+  CC      arm-softmmu/accel/tcg/tcg-runtime.o
+  CC      arm-softmmu/accel/tcg/tcg-runtime-gvec.o
+  CC      arm-softmmu/accel/tcg/cpu-exec.o
+  CC      arm-softmmu/accel/tcg/cpu-exec-common.o
+  CC      arm-softmmu/accel/tcg/translate-all.o
+  CC      arm-softmmu/accel/tcg/translator.o
+  CC      arm-softmmu/hw/9pfs/virtio-9p-device.o
+/home/user/TrustDrive/qemu-3.0.0/accel/tcg/translate-all.c:1268:6: warning: no previous prototype for ‘tb_flush_now’ [-Wmissing-prototypes]
+ void tb_flush_now(CPUState *cpu)
+      ^~~~~~~~~~~~
+  CC      arm-softmmu/hw/adc/stm32f2xx_adc.o
+  CC      arm-softmmu/hw/block/virtio-blk.o
+  CC      arm-softmmu/hw/block/vhost-user-blk.o
+  CC      arm-softmmu/hw/block/dataplane/virtio-blk.o
+  CC      arm-softmmu/hw/char/exynos4210_uart.o
+  CC      arm-softmmu/hw/char/omap_uart.o
+  CC      arm-softmmu/hw/char/digic-uart.o
+  CC      arm-softmmu/hw/char/stm32f2xx_usart.o
+  CC      arm-softmmu/hw/char/bcm2835_aux.o
+  CC      arm-softmmu/hw/char/virtio-serial-bus.o
+  CC      arm-softmmu/hw/core/generic-loader.o
+  CC      arm-softmmu/hw/core/null-machine.o
+  CC      arm-softmmu/hw/cpu/arm11mpcore.o
+  CC      arm-softmmu/hw/cpu/realview_mpcore.o
+  CC      arm-softmmu/hw/cpu/a9mpcore.o
+  CC      arm-softmmu/hw/cpu/a15mpcore.o
+  CC      arm-softmmu/hw/display/omap_dss.o
+  CC      arm-softmmu/hw/display/omap_lcdc.o
+  CC      arm-softmmu/hw/display/pxa2xx_lcd.o
+  CC      arm-softmmu/hw/display/bcm2835_fb.o
+  CC      arm-softmmu/hw/display/vga.o
+  CC      arm-softmmu/hw/display/virtio-gpu.o
+  CC      arm-softmmu/hw/display/virtio-gpu-3d.o
+  CC      arm-softmmu/hw/display/virtio-gpu-pci.o
+  CC      arm-softmmu/hw/dma/omap_dma.o
+  CC      arm-softmmu/hw/dma/soc_dma.o
+  CC      arm-softmmu/hw/dma/pxa2xx_dma.o
+  CC      arm-softmmu/hw/dma/bcm2835_dma.o
+  CC      arm-softmmu/hw/gpio/omap_gpio.o
+  CC      arm-softmmu/hw/gpio/imx_gpio.o
+  CC      arm-softmmu/hw/gpio/bcm2835_gpio.o
+  CC      arm-softmmu/hw/i2c/omap_i2c.o
+  CC      arm-softmmu/hw/input/pxa2xx_keypad.o
+  CC      arm-softmmu/hw/input/tsc210x.o
+  CC      arm-softmmu/hw/intc/armv7m_nvic.o
+  CC      arm-softmmu/hw/intc/exynos4210_gic.o
+  CC      arm-softmmu/hw/intc/exynos4210_combiner.o
+  CC      arm-softmmu/hw/intc/omap_intc.o
+/home/user/TrustDrive/qemu-3.0.0/hw/intc/armv7m_nvic.c:2368:13: warning: function declaration isn’t a prototype [-Wstrict-prototypes]
+ static bool is_irq_enabled(){
+             ^~~~~~~~~~~~~~
+/home/user/TrustDrive/qemu-3.0.0/hw/intc/armv7m_nvic.c: In function ‘is_irq_enabled’:
+/home/user/TrustDrive/qemu-3.0.0/hw/intc/armv7m_nvic.c:2368:13: warning: old-style function definition [-Wold-style-definition]
+/home/user/TrustDrive/qemu-3.0.0/hw/intc/armv7m_nvic.c: At top level:
+/home/user/TrustDrive/qemu-3.0.0/hw/intc/armv7m_nvic.c:2374:21: warning: function declaration isn’t a prototype [-Wstrict-prototypes]
+ static ActiveIRQs * __qmp_active_irqs()
+                     ^~~~~~~~~~~~~~~~~
+/home/user/TrustDrive/qemu-3.0.0/hw/intc/armv7m_nvic.c: In function ‘__qmp_active_irqs’:
+/home/user/TrustDrive/qemu-3.0.0/hw/intc/armv7m_nvic.c:2374:21: warning: old-style function definition [-Wold-style-definition]
+In file included from /home/user/TrustDrive/qemu-3.0.0/include/exec/exec-all.h:41:0,
+                 from /home/user/TrustDrive/qemu-3.0.0/hw/intc/armv7m_nvic.c:22:
+/home/user/TrustDrive/qemu-3.0.0/hw/intc/armv7m_nvic.c: In function ‘qmp_inject_interruption’:
+/home/user/TrustDrive/qemu-3.0.0/hw/intc/armv7m_nvic.c:2453:30: warning: format ‘%d’ expects argument of type ‘int’, but argument 2 has type ‘int64_t {aka long int}’ [-Wformat=]
+     qemu_log_mask(LOG_UNIMP, "inject %d\n", irq);
+                              ^
+/home/user/TrustDrive/qemu-3.0.0/include/qemu/log.h:85:22: note: in definition of macro ‘qemu_log_mask’
+             qemu_log(FMT, ## __VA_ARGS__);              \
+                      ^~~
+/home/user/TrustDrive/qemu-3.0.0/hw/intc/armv7m_nvic.c: In function ‘qmp_set_vtor’:
+/home/user/TrustDrive/qemu-3.0.0/hw/intc/armv7m_nvic.c:2513:30: warning: format ‘%x’ expects argument of type ‘unsigned int’, but argument 2 has type ‘int64_t {aka long int}’ [-Wformat=]
+     qemu_log_mask(LOG_UNIMP, "set vtor to 0x%x\n", vtor);
+                              ^
+/home/user/TrustDrive/qemu-3.0.0/include/qemu/log.h:85:22: note: in definition of macro ‘qemu_log_mask’
+             qemu_log(FMT, ## __VA_ARGS__);              \
+                      ^~~
+  CC      arm-softmmu/hw/intc/bcm2835_ic.o
+  CC      arm-softmmu/hw/intc/bcm2836_control.o
+  CC      arm-softmmu/hw/intc/allwinner-a10-pic.o
+  CC      arm-softmmu/hw/intc/aspeed_vic.o
+  CC      arm-softmmu/hw/intc/arm_gicv3_cpuif.o
+  CC      arm-softmmu/hw/misc/ivshmem.o
+  CC      arm-softmmu/hw/misc/arm_sysctl.o
+  CC      arm-softmmu/hw/misc/cbus.o
+  CC      arm-softmmu/hw/misc/exynos4210_pmu.o
+  CC      arm-softmmu/hw/misc/exynos4210_clk.o
+  CC      arm-softmmu/hw/misc/exynos4210_rng.o
+  CC      arm-softmmu/hw/misc/imx_ccm.o
+  CC      arm-softmmu/hw/misc/imx31_ccm.o
+  CC      arm-softmmu/hw/misc/imx25_ccm.o
+  CC      arm-softmmu/hw/misc/imx6_ccm.o
+  CC      arm-softmmu/hw/misc/imx6_src.o
+  CC      arm-softmmu/hw/misc/imx7_ccm.o
+  CC      arm-softmmu/hw/misc/imx2_wdt.o
+  CC      arm-softmmu/hw/misc/imx7_snvs.o
+  CC      arm-softmmu/hw/misc/imx7_gpr.o
+  CC      arm-softmmu/hw/misc/mst_fpga.o
+  CC      arm-softmmu/hw/misc/omap_clk.o
+  CC      arm-softmmu/hw/misc/omap_gpmc.o
+  CC      arm-softmmu/hw/misc/omap_l4.o
+  CC      arm-softmmu/hw/misc/omap_sdrc.o
+  CC      arm-softmmu/hw/misc/omap_tap.o
+  CC      arm-softmmu/hw/misc/bcm2835_mbox.o
+  CC      arm-softmmu/hw/misc/bcm2835_property.o
+  CC      arm-softmmu/hw/misc/bcm2835_rng.o
+  CC      arm-softmmu/hw/misc/zynq_slcr.o
+  CC      arm-softmmu/hw/misc/zynq-xadc.o
+  CC      arm-softmmu/hw/misc/stm32f2xx_syscfg.o
+  CC      arm-softmmu/hw/misc/mps2-fpgaio.o
+  CC      arm-softmmu/hw/misc/mps2-scc.o
+  CC      arm-softmmu/hw/misc/tz-mpc.o
+  CC      arm-softmmu/hw/misc/tz-ppc.o
+  CC      arm-softmmu/hw/misc/iotkit-secctl.o
+  CC      arm-softmmu/hw/misc/aspeed_scu.o
+  CC      arm-softmmu/hw/misc/aspeed_sdmc.o
+  CC      arm-softmmu/hw/misc/mmio_interface.o
+  CC      arm-softmmu/hw/misc/msf2-sysreg.o
+  CC      arm-softmmu/hw/net/virtio-net.o
+  CC      arm-softmmu/hw/net/vhost_net.o
+  CC      arm-softmmu/hw/pcmcia/pxa2xx.o
+  CC      arm-softmmu/hw/scsi/virtio-scsi.o
+  CC      arm-softmmu/hw/scsi/virtio-scsi-dataplane.o
+  CC      arm-softmmu/hw/scsi/vhost-scsi-common.o
+  CC      arm-softmmu/hw/scsi/vhost-scsi.o
+  CC      arm-softmmu/hw/scsi/vhost-user-scsi.o
+  CC      arm-softmmu/hw/sd/omap_mmc.o
+  CC      arm-softmmu/hw/sd/pxa2xx_mmci.o
+  CC      arm-softmmu/hw/sd/bcm2835_sdhost.o
+  CC      arm-softmmu/hw/ssi/omap_spi.o
+  CC      arm-softmmu/hw/ssi/imx_spi.o
+  CC      arm-softmmu/hw/timer/exynos4210_mct.o
+  CC      arm-softmmu/hw/timer/exynos4210_pwm.o
+  CC      arm-softmmu/hw/timer/exynos4210_rtc.o
+  CC      arm-softmmu/hw/timer/omap_gptimer.o
+  CC      arm-softmmu/hw/timer/omap_synctimer.o
+  CC      arm-softmmu/hw/timer/pxa2xx_timer.o
+  CC      arm-softmmu/hw/timer/digic-timer.o
+  CC      arm-softmmu/hw/timer/allwinner-a10-pit.o
+  CC      arm-softmmu/hw/usb/tusb6010.o
+  CC      arm-softmmu/hw/usb/chipidea.o
+  CC      arm-softmmu/hw/vfio/common.o
+  CC      arm-softmmu/hw/vfio/pci.o
+  CC      arm-softmmu/hw/vfio/pci-quirks.o
+  CC      arm-softmmu/hw/vfio/display.o
+  CC      arm-softmmu/hw/vfio/platform.o
+  CC      arm-softmmu/hw/vfio/calxeda-xgmac.o
+  CC      arm-softmmu/hw/vfio/amd-xgbe.o
+  CC      arm-softmmu/hw/vfio/spapr.o
+  CC      arm-softmmu/hw/virtio/virtio.o
+  CC      arm-softmmu/hw/virtio/virtio-balloon.o
+  CC      arm-softmmu/hw/virtio/virtio-crypto.o
+  CC      arm-softmmu/hw/virtio/virtio-crypto-pci.o
+  CC      arm-softmmu/hw/virtio/vhost.o
+  CC      arm-softmmu/hw/virtio/vhost-backend.o
+  CC      arm-softmmu/hw/virtio/vhost-user.o
+  CC      arm-softmmu/hw/virtio/vhost-vsock.o
+  CC      arm-softmmu/hw/arm/boot.o
+  CC      arm-softmmu/hw/arm/virt.o
+  CC      arm-softmmu/hw/arm/sysbus-fdt.o
+  CC      arm-softmmu/hw/arm/virt-acpi-build.o
+  CC      arm-softmmu/hw/arm/digic_boards.o
+  CC      arm-softmmu/hw/arm/exynos4_boards.o
+  CC      arm-softmmu/hw/arm/highbank.o
+  CC      arm-softmmu/hw/arm/integratorcp.o
+  CC      arm-softmmu/hw/arm/mainstone.o
+  CC      arm-softmmu/hw/arm/musicpal.o
+  CC      arm-softmmu/hw/arm/netduino2.o
+  CC      arm-softmmu/hw/arm/nseries.o
+  CC      arm-softmmu/hw/arm/omap_sx1.o
+  CC      arm-softmmu/hw/arm/palm.o
+  CC      arm-softmmu/hw/arm/gumstix.o
+  CC      arm-softmmu/hw/arm/spitz.o
+  CC      arm-softmmu/hw/arm/tosa.o
+  CC      arm-softmmu/hw/arm/z2.o
+  CC      arm-softmmu/hw/arm/realview.o
+  CC      arm-softmmu/hw/arm/stellaris.o
+  CC      arm-softmmu/hw/arm/collie.o
+  CC      arm-softmmu/hw/arm/vexpress.o
+  CC      arm-softmmu/hw/arm/versatilepb.o
+  CC      arm-softmmu/hw/arm/xilinx_zynq.o
+  CC      arm-softmmu/hw/arm/armv7m.o
+  CC      arm-softmmu/hw/arm/exynos4210.o
+  CC      arm-softmmu/hw/arm/pxa2xx.o
+  CC      arm-softmmu/hw/arm/pxa2xx_gpio.o
+/home/user/TrustDrive/qemu-3.0.0/hw/arm/armv7m.c:274:6: warning: no previous prototype for ‘armv7m_load_fake_kernel’ [-Wmissing-prototypes]
+ void armv7m_load_fake_kernel(ARMCPU *cpu)
+      ^~~~~~~~~~~~~~~~~~~~~~~
+/home/user/TrustDrive/qemu-3.0.0/hw/arm/armv7m.c: In function ‘armv7m_load_fake_kernel’:
+/home/user/TrustDrive/qemu-3.0.0/hw/arm/armv7m.c:278:15: warning: unused variable ‘cs’ [-Wunused-variable]
+     CPUState *cs = CPU(cpu);
+               ^~
+/home/user/TrustDrive/qemu-3.0.0/hw/arm/armv7m.c:277:9: warning: variable ‘asidx’ set but not used [-Wunused-but-set-variable]
+     int asidx;
+         ^~~~~
+/home/user/TrustDrive/qemu-3.0.0/hw/arm/armv7m.c:276:9: warning: variable ‘big_endian’ set but not used [-Wunused-but-set-variable]
+     int big_endian;
+         ^~~~~~~~~~
+  CC      arm-softmmu/hw/arm/pxa2xx_pic.o
+  CC      arm-softmmu/hw/arm/digic.o
+  CC      arm-softmmu/hw/arm/omap1.o
+  CC      arm-softmmu/hw/arm/omap2.o
+  CC      arm-softmmu/hw/arm/strongarm.o
+  CC      arm-softmmu/hw/arm/allwinner-a10.o
+  CC      arm-softmmu/hw/arm/cubieboard.o
+  CC      arm-softmmu/hw/arm/bcm2835_peripherals.o
+  CC      arm-softmmu/hw/arm/bcm2836.o
+  CC      arm-softmmu/hw/arm/raspi.o
+  CC      arm-softmmu/hw/arm/stm32f205_soc.o
+  CC      arm-softmmu/hw/arm/fsl-imx25.o
+  CC      arm-softmmu/hw/arm/imx25_pdk.o
+  CC      arm-softmmu/hw/arm/fsl-imx31.o
+  CC      arm-softmmu/hw/arm/kzm.o
+  CC      arm-softmmu/hw/arm/fsl-imx6.o
+  CC      arm-softmmu/hw/arm/sabrelite.o
+  CC      arm-softmmu/hw/arm/aspeed_soc.o
+  CC      arm-softmmu/hw/arm/aspeed.o
+  CC      arm-softmmu/hw/arm/mps2.o
+  CC      arm-softmmu/hw/arm/mps2-tz.o
+  CC      arm-softmmu/hw/arm/msf2-soc.o
+  CC      arm-softmmu/hw/arm/msf2-som.o
+  CC      arm-softmmu/hw/arm/iotkit.o
+  CC      arm-softmmu/hw/arm/fsl-imx7.o
+  CC      arm-softmmu/hw/arm/mcimx7d-sabre.o
+  CC      arm-softmmu/hw/arm/flex.o
+  CC      arm-softmmu/hw/arm/flex_posix.o
+In file included from /home/user/TrustDrive/qemu-3.0.0/hw/arm/flex.c:43:0:
+/home/user/TrustDrive/qemu-3.0.0/hw/arm/flex.c: In function ‘load_configuration’:
+/home/user/TrustDrive/qemu-3.0.0/include/qapi/qmp/qobject.h:48:23: warning: return from incompatible pointer type [-Wincompatible-pointer-types]
+ #define QOBJECT(obj) ({                                         \
+                      ~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     typeof(obj) _obj = (obj);                                   \
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     _obj ? container_of(&(_obj)->base, QObject, base) : NULL;   \
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ })
+ ~~                     
+/home/user/TrustDrive/qemu-3.0.0/hw/arm/flex.c:108:12: note: in expansion of macro ‘QOBJECT’
+     return QOBJECT(obj);
+            ^~~~~~~
+/home/user/TrustDrive/qemu-3.0.0/hw/arm/flex.c: In function ‘set_properties’:
+/home/user/TrustDrive/qemu-3.0.0/hw/arm/flex.c:126:18: warning: assignment from incompatible pointer type [-Wincompatible-pointer-types]
+         property = QOBJECT(entry->value);
+                  ^
+  CC      arm-softmmu/hw/arm/remote_memory.o
+/home/user/TrustDrive/qemu-3.0.0/hw/arm/flex.c: In function ‘init_memory_area’:
+/home/user/TrustDrive/qemu-3.0.0/hw/arm/flex.c:282:26: warning: implicit declaration of function ‘cpu_get_host_addr’; did you mean ‘cpu_get_host_ticks’? [-Wimplicit-function-declaration]
+     uint8_t *host_addr = cpu_get_host_addr(&address_space_memory, address);
+                          ^~~~~~~~~~~~~~~~~
+                          cpu_get_host_ticks
+/home/user/TrustDrive/qemu-3.0.0/hw/arm/flex.c:282:26: warning: nested extern declaration of ‘cpu_get_host_addr’ [-Wnested-externs]
+/home/user/TrustDrive/qemu-3.0.0/hw/arm/flex.c:282:26: warning: initialization makes pointer from integer without a cast [-Wint-conversion]
+/home/user/TrustDrive/qemu-3.0.0/hw/arm/flex.c:282:14: warning: unused variable ‘host_addr’ [-Wunused-variable]
+     uint8_t *host_addr = cpu_get_host_addr(&address_space_memory, address);
+              ^~~~~~~~~
+/home/user/TrustDrive/qemu-3.0.0/hw/arm/flex.c: In function ‘init_peripheral’:
+/home/user/TrustDrive/qemu-3.0.0/hw/arm/flex.c:366:24: warning: assignment from incompatible pointer type [-Wincompatible-pointer-types]
+             properties = QOBJECT(qdict_get(device, "properties"));
+                        ^
+In file included from /home/user/TrustDrive/qemu-3.0.0/hw/arm/flex.c:43:0:
+/home/user/TrustDrive/qemu-3.0.0/hw/arm/flex.c: In function ‘mps2_flex_init’:
+/home/user/TrustDrive/qemu-3.0.0/include/qapi/qmp/qobject.h:48:22: warning: initialization from incompatible pointer type [-Wincompatible-pointer-types]
+ #define QOBJECT(obj) ({                                         \
+                      ^
+/home/user/TrustDrive/qemu-3.0.0/hw/arm/flex.c:605:28: note: in expansion of macro ‘QOBJECT’
+         QList * memories = QOBJECT(qdict_get(conf, "memory_mapping"));
+                            ^~~~~~~
+/home/user/TrustDrive/qemu-3.0.0/include/qapi/qmp/qobject.h:48:22: warning: initialization from incompatible pointer type [-Wincompatible-pointer-types]
+ #define QOBJECT(obj) ({                                         \
+                      ^
+/home/user/TrustDrive/qemu-3.0.0/hw/arm/flex.c:613:30: note: in expansion of macro ‘QOBJECT’
+             QDict *mapping = QOBJECT(entry->value);
+                              ^~~~~~~
+/home/user/TrustDrive/qemu-3.0.0/hw/arm/flex.c:728:9: warning: implicit declaration of function ‘armv7m_load_fake_kernel’; did you mean ‘armv7m_load_kernel’? [-Wimplicit-function-declaration]
+         armv7m_load_fake_kernel(ARM_CPU(first_cpu));
+         ^~~~~~~~~~~~~~~~~~~~~~~
+         armv7m_load_kernel
+/home/user/TrustDrive/qemu-3.0.0/hw/arm/flex.c:728:9: warning: nested extern declaration of ‘armv7m_load_fake_kernel’ [-Wnested-externs]
+/home/user/TrustDrive/qemu-3.0.0/hw/arm/flex.c:525:23: warning: unused variable ‘mmc’ [-Wunused-variable]
+     MPS2MachineClass *mmc = MPS2_MACHINE_GET_CLASS(machine);
+                       ^~~
+/home/user/TrustDrive/qemu-3.0.0/hw/arm/flex.c: In function ‘mps2_an511_class_init’:
+/home/user/TrustDrive/qemu-3.0.0/hw/arm/flex.c:749:23: warning: unused variable ‘mmc’ [-Wunused-variable]
+     MPS2MachineClass *mmc = MPS2_MACHINE_CLASS(oc);
+                       ^~~
+At top level:
+/home/user/TrustDrive/qemu-3.0.0/hw/arm/flex.c:514:13: warning: ‘make_ram_alias’ defined but not used [-Wunused-function]
+ static void make_ram_alias(MemoryRegion *mr, const char *name,
+             ^~~~~~~~~~~~~~
+/home/user/TrustDrive/qemu-3.0.0/hw/arm/flex.c:378:21: warning: ‘getKernel’ defined but not used [-Wunused-function]
+ static const char * getKernel(QDict *conf)
+                     ^~~~~~~~~
+  CC      arm-softmmu/target/arm/arm-semi.o
+  CC      arm-softmmu/target/arm/machine.o
+  CC      arm-softmmu/target/arm/psci.o
+In file included from /home/user/TrustDrive/qemu-3.0.0/hw/arm/remote_memory.c:12:0:
+/home/user/TrustDrive/qemu-3.0.0/hw/arm/remote_memory.c: In function ‘avatar_rmemory_read’:
+/home/user/TrustDrive/qemu-3.0.0/hw/arm/remote_memory.c:60:30: warning: format ‘%x’ expects argument of type ‘unsigned int’, but argument 2 has type ‘long unsigned int’ [-Wformat=]
+     qemu_log_mask(LOG_UNIMP, "read data from avatar 0x%x: 0x%x. pc 0x%x xpsr 0x%x\n", s->address+offset, resp.value, pc, request.regs[16]);
+                              ^                                                        ~~~~~~~~~~~~
+/home/user/TrustDrive/qemu-3.0.0/include/qemu/log.h:85:22: note: in definition of macro ‘qemu_log_mask’
+             qemu_log(FMT, ## __VA_ARGS__);              \
+                      ^~~
+/home/user/TrustDrive/qemu-3.0.0/hw/arm/remote_memory.c:60:30: warning: format ‘%x’ expects argument of type ‘unsigned int’, but argument 3 has type ‘uint64_t {aka long unsigned int}’ [-Wformat=]
+     qemu_log_mask(LOG_UNIMP, "read data from avatar 0x%x: 0x%x. pc 0x%x xpsr 0x%x\n", s->address+offset, resp.value, pc, request.regs[16]);
+                              ^                                                                           ~~~~~~
+/home/user/TrustDrive/qemu-3.0.0/include/qemu/log.h:85:22: note: in definition of macro ‘qemu_log_mask’
+             qemu_log(FMT, ## __VA_ARGS__);              \
+                      ^~~
+/home/user/TrustDrive/qemu-3.0.0/hw/arm/remote_memory.c:60:30: warning: format ‘%x’ expects argument of type ‘unsigned int’, but argument 4 has type ‘uint64_t {aka long unsigned int}’ [-Wformat=]
+     qemu_log_mask(LOG_UNIMP, "read data from avatar 0x%x: 0x%x. pc 0x%x xpsr 0x%x\n", s->address+offset, resp.value, pc, request.regs[16]);
+                              ^
+/home/user/TrustDrive/qemu-3.0.0/include/qemu/log.h:85:22: note: in definition of macro ‘qemu_log_mask’
+             qemu_log(FMT, ## __VA_ARGS__);              \
+                      ^~~
+/home/user/TrustDrive/qemu-3.0.0/hw/arm/remote_memory.c: In function ‘avatar_rmemory_write’:
+/home/user/TrustDrive/qemu-3.0.0/hw/arm/remote_memory.c:84:30: warning: format ‘%x’ expects argument of type ‘unsigned int’, but argument 2 has type ‘long unsigned int’ [-Wformat=]
+     qemu_log_mask(LOG_UNIMP, "write to avatar 0x%x: 0x%x. pc 0x%x xpsr 0x%x\n", s->address+offset, resp.value, pc, request.regs[16]);
+                              ^                                                  ~~~~~~~~~~~~
+/home/user/TrustDrive/qemu-3.0.0/include/qemu/log.h:85:22: note: in definition of macro ‘qemu_log_mask’
+             qemu_log(FMT, ## __VA_ARGS__);              \
+                      ^~~
+/home/user/TrustDrive/qemu-3.0.0/hw/arm/remote_memory.c:84:30: warning: format ‘%x’ expects argument of type ‘unsigned int’, but argument 3 has type ‘uint64_t {aka long unsigned int}’ [-Wformat=]
+     qemu_log_mask(LOG_UNIMP, "write to avatar 0x%x: 0x%x. pc 0x%x xpsr 0x%x\n", s->address+offset, resp.value, pc, request.regs[16]);
+                              ^                                                                     ~~~~~~
+/home/user/TrustDrive/qemu-3.0.0/include/qemu/log.h:85:22: note: in definition of macro ‘qemu_log_mask’
+             qemu_log(FMT, ## __VA_ARGS__);              \
+                      ^~~
+/home/user/TrustDrive/qemu-3.0.0/hw/arm/remote_memory.c:84:30: warning: format ‘%x’ expects argument of type ‘unsigned int’, but argument 4 has type ‘uint64_t {aka long unsigned int}’ [-Wformat=]
+     qemu_log_mask(LOG_UNIMP, "write to avatar 0x%x: 0x%x. pc 0x%x xpsr 0x%x\n", s->address+offset, resp.value, pc, request.regs[16]);
+                              ^
+/home/user/TrustDrive/qemu-3.0.0/include/qemu/log.h:85:22: note: in definition of macro ‘qemu_log_mask’
+             qemu_log(FMT, ## __VA_ARGS__);              \
+                      ^~~
+  CC      arm-softmmu/target/arm/arch_dump.o
+  CC      arm-softmmu/target/arm/monitor.o
+  CC      arm-softmmu/target/arm/kvm-stub.o
+  CC      arm-softmmu/target/arm/translate.o
+  CC      arm-softmmu/target/arm/op_helper.o
+  CC      arm-softmmu/target/arm/helper.o
+  CC      arm-softmmu/target/arm/cpu.o
+  CC      arm-softmmu/target/arm/neon_helper.o
+  CC      arm-softmmu/target/arm/iwmmxt_helper.o
+  CC      arm-softmmu/target/arm/vec_helper.o
+  CC      arm-softmmu/target/arm/gdbstub.o
+  CC      arm-softmmu/target/arm/crypto_helper.o
+  CC      arm-softmmu/target/arm/arm-powerctl.o
+  GEN     trace/generated-helpers.c
+  CC      arm-softmmu/trace/control-target.o
+  CC      arm-softmmu/gdbstub-xml.o
+  CC      arm-softmmu/trace/generated-helpers.o
+  LINK    arm-softmmu/qemu-system-arm

@@ -1,0 +1,73 @@
+{
+  "by_case": {
+    "address_nack": {
+      "pairs": 3,
+      "passed_pairs": 3,
+      "recorder_instrumented_host_s_mean": 12.077888594358228,
+      "recorder_instrumented_host_s_sample_sd": 0.13746353272577538,
+      "timing_warning": "Snapshot/debug/edge logging included; not deployed latency or paper performance."
+    },
+    "coalesced_nack": {
+      "pairs": 3,
+      "passed_pairs": 3,
+      "recorder_instrumented_host_s_mean": 12.195080784033053,
+      "recorder_instrumented_host_s_sample_sd": 0.33581287411205224,
+      "timing_warning": "Snapshot/debug/edge logging included; not deployed latency or paper performance."
+    },
+    "held_busy": {
+      "pairs": 3,
+      "passed_pairs": 3,
+      "recorder_instrumented_host_s_mean": 12.669790102013698,
+      "recorder_instrumented_host_s_sample_sd": 0.2508615669588184,
+      "timing_warning": "Snapshot/debug/edge logging included; not deployed latency or paper performance."
+    },
+    "irq_timeout": {
+      "pairs": 3,
+      "passed_pairs": 3,
+      "recorder_instrumented_host_s_mean": 12.96337741764728,
+      "recorder_instrumented_host_s_sample_sd": 0.24264266779099633,
+      "timing_warning": "Snapshot/debug/edge logging included; not deployed latency or paper performance."
+    },
+    "normal": {
+      "pairs": 3,
+      "passed_pairs": 3,
+      "recorder_instrumented_host_s_mean": 12.875047086000754,
+      "recorder_instrumented_host_s_sample_sd": 0.3548994584485681,
+      "timing_warning": "Snapshot/debug/edge logging included; not deployed latency or paper performance."
+    },
+    "receive_nack": {
+      "pairs": 3,
+      "passed_pairs": 3,
+      "recorder_instrumented_host_s_mean": 12.5776887286144,
+      "recorder_instrumented_host_s_sample_sd": 0.43609559581219176,
+      "timing_warning": "Snapshot/debug/edge logging included; not deployed latency or paper performance."
+    },
+    "short_rx": {
+      "pairs": 3,
+      "passed_pairs": 3,
+      "recorder_instrumented_host_s_mean": 12.219997851294465,
+      "recorder_instrumented_host_s_sample_sd": 0.1808830607538999,
+      "timing_warning": "Snapshot/debug/edge logging included; not deployed latency or paper performance."
+    }
+  },
+  "completed_pairs": 21,
+  "contract_excluded_edges": 0,
+  "coverage_pct": 39.24,
+  "deployment_status": "not_tested",
+  "native_edge_coverage": "selected critical edges single-stepped; not full native coverage",
+  "new_edges_from_error_case": 74,
+  "normal_observed_edges": 61,
+  "observed_edges": 135,
+  "passed_pairs": 21,
+  "planned_pairs": 21,
+  "static_conditional_edges": 344,
+  "symbolic_edge_coverage": "not_inferred_from_input_tests",
+  "synthesis_status": "not_tested",
+  "unobserved_edges": 209,
+  "unresolved_indirect_sites": [
+    "0x1cb0",
+    "0x26b4",
+    "0x3e46",
+    "0x6ea0"
+  ]
+}

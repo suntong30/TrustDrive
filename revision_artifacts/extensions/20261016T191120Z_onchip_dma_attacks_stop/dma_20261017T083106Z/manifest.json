@@ -1,0 +1,73 @@
+{
+  "build": "revision_artifacts/extensions/20261016T191120Z_onchip_dma_attacks_stop",
+  "build_sha256": "65fae2c75d0901aa43ffac1a43c14c9d6e9f6e54d36ca9c00039eb40aa141a58",
+  "cases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "instrumentation": "Additional non-secret secure data object; NS attack client; hardware breakpoints. No service/replayer or SPU permission changes.",
+  "original_flash_sha256": "546bc2569cf1375ff024051a854a2877c6f68ce07cd11a6b74151403702a2cef",
+  "physical_canary_address": "0x20000c20",
+  "repeat": 1,
+  "restored": true,
+  "runner_sha256": "d59f8aa32d3f2628f783c4ce16bb62207f160b04dab961fec25945a8c55d659f",
+  "runs": [
+    {
+      "case": 0,
+      "completed": true,
+      "directory": "revision_artifacts/extensions/20261016T191120Z_onchip_dma_attacks_stop/dma_20261017T083106Z/pwm_ns_control-r01",
+      "observed_spu_denial": false,
+      "repeat": 1,
+      "result_sha256": "39df0c5572fb469e2cb38c096bb95e980175e1d03e55a2dc739ad6e45954048f"
+    },
+    {
+      "case": 1,
+      "completed": false,
+      "directory": "revision_artifacts/extensions/20261016T191120Z_onchip_dma_attacks_stop/dma_20261017T083106Z/pwm_secure_physical-r01",
+      "observed_spu_denial": true,
+      "repeat": 1,
+      "result_sha256": "1c24c25402ab8df57b9a099b9cf541892ed9dfc640819c116f33301e19caeb26"
+    },
+    {
+      "case": 2,
+      "completed": false,
+      "directory": "revision_artifacts/extensions/20261016T191120Z_onchip_dma_attacks_stop/dma_20261017T083106Z/pwm_secure_alias-r01",
+      "observed_spu_denial": true,
+      "repeat": 1,
+      "result_sha256": "4003a4bd171338b5f429a74fcef4082ed3e231adf7bdf16aa95656cb0171f5b0"
+    },
+    {
+      "case": 3,
+      "completed": true,
+      "directory": "revision_artifacts/extensions/20261016T191120Z_onchip_dma_attacks_stop/dma_20261017T083106Z/adc_ns_control-r01",
+      "observed_spu_denial": false,
+      "repeat": 1,
+      "result_sha256": "19cd4e1ae88c6302de3b7716da9438debfb6f0dd8c596d7875c6dc13fb5fc5a3"
+    },
+    {
+      "case": 4,
+      "completed": false,
+      "directory": "revision_artifacts/extensions/20261016T191120Z_onchip_dma_attacks_stop/dma_20261017T083106Z/adc_secure_physical-r01",
+      "observed_spu_denial": true,
+      "repeat": 1,
+      "result_sha256": "4e42cba2767d35caf36eac4c4f3dc528b7f6493375e061863f63d36e54e155ce"
+    },
+    {
+      "case": 5,
+      "completed": false,
+      "directory": "revision_artifacts/extensions/20261016T191120Z_onchip_dma_attacks_stop/dma_20261017T083106Z/adc_secure_alias-r01",
+      "observed_spu_denial": true,
+      "repeat": 1,
+      "result_sha256": "901975d39996753f639c49fa64f51799a1dfa536fb8c496ab0e8b7987d8e0070"
+    }
+  ],
+  "scope": "Actual non-secure PWM/SAADC DMA attempts, not continuous-streaming synthesis or a proof for every bus master.",
+  "secure_canary_address": "0x20000c20",
+  "secure_ram_region": 0,
+  "spu_handler_entry": "0x4b0c",
+  "unchanged_subject_files": 19
+}

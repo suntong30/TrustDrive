@@ -1,0 +1,7 @@
+ M drivers/sensor/tdk/mpu6050/mpu6050.c
+ M samples/basic/blinky/src/main.c
+ M soc/st/stm32/common/soc_config.c
+ M west.yml
+?? samples/auto_iot_driver_generate.zip
+?? samples/auto_iot_driver_generate/
+?? samples/sensor/mpu6050/boards/nrf5340dk_nrf5340_cpuapp.overlay

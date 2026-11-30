@@ -1,0 +1,229 @@
+{
+  "contract_exclusions": [],
+  "edges": [
+    [
+      "0x278c",
+      "0x278e"
+    ],
+    [
+      "0x278c",
+      "0x27cc"
+    ],
+    [
+      "0x2796",
+      "0x278e"
+    ],
+    [
+      "0x2796",
+      "0x2798"
+    ],
+    [
+      "0x27ba",
+      "0x27bc"
+    ],
+    [
+      "0x27ba",
+      "0x27d2"
+    ],
+    [
+      "0x3012",
+      "0x3000"
+    ],
+    [
+      "0x3012",
+      "0x3014"
+    ],
+    [
+      "0x30c8",
+      "0x30b6"
+    ],
+    [
+      "0x30c8",
+      "0x30ca"
+    ],
+    [
+      "0x30ea",
+      "0x30ec"
+    ],
+    [
+      "0x30ea",
+      "0x3102"
+    ],
+    [
+      "0x128c4",
+      "0x128c6"
+    ],
+    [
+      "0x128c4",
+      "0x128d6"
+    ],
+    [
+      "0x128ce",
+      "0x128d0"
+    ],
+    [
+      "0x128ce",
+      "0x128ea"
+    ],
+    [
+      "0x128d4",
+      "0x128d6"
+    ],
+    [
+      "0x128d4",
+      "0x128f6"
+    ],
+    [
+      "0x128e6",
+      "0x128e8"
+    ],
+    [
+      "0x128e6",
+      "0x12902"
+    ]
+  ],
+  "elf": "revision_artifacts/extensions/20261017T115616Z_e1_current_mpu9250/tfm_s.elf",
+  "elf_sha256": "81247fe36ca5bc619715d113e060e500da3f7bd7a01ccb16ba8b85848da66e6f",
+  "entry_address": "0x2780",
+  "included_functions": [
+    {
+      "end": 10204,
+      "names": [
+        "tfm_sensor_read"
+      ],
+      "start": 10112
+    },
+    {
+      "end": 12036,
+      "names": [
+        "replayer_i2c_rtx_template_init"
+      ],
+      "start": 11900
+    },
+    {
+      "end": 12164,
+      "names": [
+        "replayer_i2c_rtx_template_reset"
+      ],
+      "start": 12036
+    },
+    {
+      "end": 12592,
+      "names": [
+        "replayer_i2c_write_read"
+      ],
+      "start": 12164
+    },
+    {
+      "end": 12940,
+      "names": [
+        "mpu9x50_read_gyro"
+      ],
+      "start": 12842
+    },
+    {
+      "end": 12992,
+      "names": [
+        "mpu9x50_is_ready"
+      ],
+      "start": 12940
+    },
+    {
+      "end": 13112,
+      "names": [
+        "mpu9x50_read_accel"
+      ],
+      "start": 12992
+    },
+    {
+      "end": 13372,
+      "names": [
+        "i2c_release"
+      ],
+      "start": 13370
+    },
+    {
+      "end": 13374,
+      "names": [
+        "i2c_acquire"
+      ],
+      "start": 13372
+    },
+    {
+      "end": 13394,
+      "names": [
+        "i2c_read_regs"
+      ],
+      "start": 13374
+    },
+    {
+      "end": 13412,
+      "names": [
+        "i2c_read_reg"
+      ],
+      "start": 13394
+    },
+    {
+      "end": 13448,
+      "names": [
+        "replayer_read32"
+      ],
+      "start": 13440
+    },
+    {
+      "end": 13454,
+      "names": [
+        "replayer_write32"
+      ],
+      "start": 13448
+    },
+    {
+      "end": 26204,
+      "names": [
+        "psa_write"
+      ],
+      "start": 26184
+    },
+    {
+      "end": 76042,
+      "names": [
+        "memcpy"
+      ],
+      "start": 75968
+    }
+  ],
+  "it_blocks": [],
+  "method": "Conservative direct-callee closure plus explicit listed native driver/ISR roots; unresolved dynamic targets retained.",
+  "outcomes": 20,
+  "physically_witnessed_outcomes": null,
+  "possible_root_return_sites": [
+    "0x27ca"
+  ],
+  "recorded_outcomes": null,
+  "scope_limits": [
+    "Conditional edges only; IT blocks separately reported.",
+    "IPC/kernel and dynamic callback continuations are not established by an unresolved transfer.",
+    "Native driver/ISR roots are declared separately; inclusion does not prove every caller-target mapping.",
+    "Static inventory alone proves no state feasibility, physical validation or runtime bound."
+  ],
+  "sites": 10,
+  "spec": {
+    "entry": "tfm_sensor_read",
+    "excluded_functions": {},
+    "functions": [
+      "tfm_sensor_read"
+    ],
+    "indirect_targets": {},
+    "name": "mpu9250_read"
+  },
+  "subject": "mpu9250",
+  "symbolically_validated_outcomes": null,
+  "transaction": "read",
+  "unresolved_transfers": [
+    {
+      "function": "psa_write",
+      "instruction": "bx ip",
+      "pc": "0x6656"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+#define TFM_E1_SENSOR_SIGNAL (1u<<6)

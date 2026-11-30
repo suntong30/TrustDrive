@@ -1,0 +1,333 @@
+{
+  "subject": "mpu9250",
+  "case": {
+    "label": "normal_v1",
+    "kind": "normal",
+    "vector": 1,
+    "stack_fill": 165,
+    "instruction_ns": 1000,
+    "inter_call_idle_us": 0
+  },
+  "elf_sha256": "81247fe36ca5bc619715d113e060e500da3f7bd7a01ccb16ba8b85848da66e6f",
+  "evidence_class": "modeled_peripheral_execution",
+  "mode": "stateful_model",
+  "init_sensor_status": 0,
+  "calls": [
+    {
+      "function": "replayer_i2c_init",
+      "phase": "setup",
+      "returned": true,
+      "return_value": 0,
+      "final_pc": "0x1ff000",
+      "instruction_budget": 60000,
+      "instructions": 100,
+      "pc_trace": "00_replayer_i2c_init.pc.gz",
+      "pc_trace_sha256": "e2a63311deb857b56f9e08f9adfe9b22c93d01288e13998254f9b2b0ff730bfa",
+      "uncompressed_pc_sha256": "3df043113f2321abfd2a2d8de1107d949cb59558b37073d68d30baab6af083bb",
+      "edges": [],
+      "outputs": [],
+      "mmio_begin": 0,
+      "mmio_end": 11,
+      "error": null
+    },
+    {
+      "function": "tfm_sensor_init",
+      "phase": "init",
+      "returned": true,
+      "return_value": 0,
+      "final_pc": "0x1ff000",
+      "instruction_budget": 250000,
+      "instructions": 3200,
+      "pc_trace": "01_tfm_sensor_init.pc.gz",
+      "pc_trace_sha256": "fae0e4cb2d0ed6639a9f94a49aa90ce715539cc1c89e38764718c07a81730002",
+      "uncompressed_pc_sha256": "e8b3133690390815a8ddc3d293b8406591db6fa69e6f3fc0d1d023fe8eb67738",
+      "edges": [
+        {
+          "source": "0x27e8",
+          "destination": "0x27ea",
+          "count": 1
+        },
+        {
+          "source": "0x3012",
+          "destination": "0x3014",
+          "count": 1
+        },
+        {
+          "source": "0x30c8",
+          "destination": "0x30ca",
+          "count": 1
+        },
+        {
+          "source": "0x30ea",
+          "destination": "0x30ec",
+          "count": 1
+        },
+        {
+          "source": "0x3148",
+          "destination": "0x314a",
+          "count": 9
+        },
+        {
+          "source": "0x31b4",
+          "destination": "0x31b6",
+          "count": 9
+        },
+        {
+          "source": "0x31d6",
+          "destination": "0x31d8",
+          "count": 9
+        },
+        {
+          "source": "0x3342",
+          "destination": "0x3344",
+          "count": 1
+        },
+        {
+          "source": "0x3346",
+          "destination": "0x3348",
+          "count": 1
+        },
+        {
+          "source": "0x3380",
+          "destination": "0x3382",
+          "count": 1
+        },
+        {
+          "source": "0x3384",
+          "destination": "0x3386",
+          "count": 1
+        },
+        {
+          "source": "0x33be",
+          "destination": "0x33c0",
+          "count": 1
+        },
+        {
+          "source": "0x33c4",
+          "destination": "0x33c6",
+          "count": 1
+        },
+        {
+          "source": "0x33f8",
+          "destination": "0x3424",
+          "count": 1
+        },
+        {
+          "source": "0x128c4",
+          "destination": "0x128c6",
+          "count": 20
+        },
+        {
+          "source": "0x128c4",
+          "destination": "0x128d6",
+          "count": 20
+        },
+        {
+          "source": "0x128ce",
+          "destination": "0x128ea",
+          "count": 20
+        },
+        {
+          "source": "0x128e6",
+          "destination": "0x128e8",
+          "count": 20
+        }
+      ],
+      "outputs": [
+        {
+          "handle": 7,
+          "index": 0,
+          "pointer": 537374700,
+          "size": 4,
+          "payload_hex": "00000000"
+        }
+      ],
+      "mmio_begin": 11,
+      "mmio_end": 261,
+      "error": null
+    },
+    {
+      "function": "tfm_sensor_read",
+      "phase": "read",
+      "returned": true,
+      "return_value": 0,
+      "final_pc": "0x1ff000",
+      "instruction_budget": 60000,
+      "instructions": 2043,
+      "pc_trace": "02_tfm_sensor_read.pc.gz",
+      "pc_trace_sha256": "ea39f4d80e93e6e112b2b209c78f8f7c8601b82645fd4c442df72788ca912243",
+      "uncompressed_pc_sha256": "edad3fb0f66f13872b3c55806e423a60f2bd3a8ad05e9b59f962d4ce228f7876",
+      "edges": [
+        {
+          "source": "0x278c",
+          "destination": "0x278e",
+          "count": 1
+        },
+        {
+          "source": "0x2796",
+          "destination": "0x2798",
+          "count": 1
+        },
+        {
+          "source": "0x27ba",
+          "destination": "0x27bc",
+          "count": 1
+        },
+        {
+          "source": "0x3012",
+          "destination": "0x3014",
+          "count": 4
+        },
+        {
+          "source": "0x30c8",
+          "destination": "0x30ca",
+          "count": 4
+        },
+        {
+          "source": "0x30ea",
+          "destination": "0x30ec",
+          "count": 4
+        },
+        {
+          "source": "0x128c4",
+          "destination": "0x128c6",
+          "count": 18
+        },
+        {
+          "source": "0x128c4",
+          "destination": "0x128d6",
+          "count": 8
+        },
+        {
+          "source": "0x128ce",
+          "destination": "0x128ea",
+          "count": 18
+        },
+        {
+          "source": "0x128e6",
+          "destination": "0x128e8",
+          "count": 8
+        }
+      ],
+      "outputs": [
+        {
+          "handle": 7,
+          "index": 0,
+          "pointer": 537374696,
+          "size": 4,
+          "payload_hex": "00000000"
+        },
+        {
+          "handle": 7,
+          "index": 1,
+          "pointer": 537374700,
+          "size": 12,
+          "payload_hex": "1bfc0000e803e80300001bfc"
+        }
+      ],
+      "mmio_begin": 261,
+      "mmio_end": 433,
+      "error": null
+    }
+  ],
+  "shim_counts": {
+    "printf": 11,
+    "psa_write": 3
+  },
+  "status_register_reads": 1,
+  "model_dma": [
+    {
+      "phase": "init",
+      "register": 108,
+      "address": 536878243,
+      "requested": 1,
+      "amount": 1,
+      "payload_hex": "00"
+    },
+    {
+      "phase": "read",
+      "register": 58,
+      "address": 536878243,
+      "requested": 1,
+      "amount": 1,
+      "payload_hex": "01"
+    },
+    {
+      "phase": "read",
+      "register": 56,
+      "address": 536878243,
+      "requested": 1,
+      "amount": 1,
+      "payload_hex": "01"
+    },
+    {
+      "phase": "read",
+      "register": 59,
+      "address": 536878243,
+      "requested": 6,
+      "amount": 6,
+      "payload_hex": "c00000004000"
+    },
+    {
+      "phase": "read",
+      "register": 67,
+      "address": 536878243,
+      "requested": 6,
+      "amount": 6,
+      "payload_hex": "40000000c000"
+    }
+  ],
+  "model_dht_frames": [],
+  "wire_samples": {
+    "accel": [
+      -16384,
+      0,
+      16384
+    ],
+    "gyro": [
+      16384,
+      0,
+      -16384
+    ]
+  },
+  "expected_fields": {
+    "accel": [
+      -1000,
+      0,
+      1000
+    ],
+    "gyro": [
+      1000,
+      0,
+      -1000
+    ]
+  },
+  "physical_validations_added": 0,
+  "model_controller_registers": {
+    "0x5000b50c": 34,
+    "0x5000b508": 35,
+    "0x5000b524": 26738688,
+    "0x5000b500": 6,
+    "0x5000b304": 514,
+    "0x5000b588": 104,
+    "0x5000b160": 0,
+    "0x5000b148": 0,
+    "0x5000b124": 0,
+    "0x5000b104": 0,
+    "0x5000b550": 0,
+    "0x5000b540": 0,
+    "0x5000b544": 536878143,
+    "0x5000b548": 1,
+    "0x5000b200": 0,
+    "0x5000b020": 1,
+    "0x5000b008": 1,
+    "0x5000b54c": 1,
+    "0x5000b15c": 0,
+    "0x5000b4c4": 0,
+    "0x5000b534": 536878243,
+    "0x5000b538": 6,
+    "0x5000b000": 1,
+    "0x5000b53c": 6
+  },
+  "mmio_trace_sha256": "76d0bb4ee0879a74bbd3aaa768e7597df30e35ce970ad04175bf23aa293a613c"
+}

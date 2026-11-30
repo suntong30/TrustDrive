@@ -1,0 +1,122 @@
+{
+  "capture_manifest_sha256": "23f4e8522c6594e1f747ca85926d8be7686f9a2eb38228eb9e15dbc5fbb6cb03",
+  "elapsed_s": 40.97681464673951,
+  "exit_code": 0,
+  "native_witnesses_in_recorder": true,
+  "output_unchanged": true,
+  "passed": true,
+  "qemu_log_sha256": "b36b8b8449be226f764a5b298fe3e906f6ffeba6c4fe9997fdd7f16cb2897866",
+  "return_value": -5,
+  "stimulus": {
+    "case": "release_after_nine",
+    "complete": true,
+    "events": [
+      {
+        "actual_gpio_load": 8,
+        "expected_sda": 0,
+        "pad_after_setup": 8,
+        "pad_before": 12,
+        "pc": "0x42b2",
+        "pin_configuration": 1549,
+        "stimulus_address": "0x5084280c",
+        "stimulus_value": 4
+      },
+      {
+        "actual_gpio_load": 8,
+        "expected_sda": 0,
+        "pad_after_setup": 8,
+        "pad_before": 8,
+        "pc": "0x42b2",
+        "pin_configuration": 1549,
+        "stimulus_address": "0x5084280c",
+        "stimulus_value": 4
+      },
+      {
+        "actual_gpio_load": 8,
+        "expected_sda": 0,
+        "pad_after_setup": 8,
+        "pad_before": 8,
+        "pc": "0x42b2",
+        "pin_configuration": 1549,
+        "stimulus_address": "0x5084280c",
+        "stimulus_value": 4
+      },
+      {
+        "actual_gpio_load": 8,
+        "expected_sda": 0,
+        "pad_after_setup": 8,
+        "pad_before": 8,
+        "pc": "0x42b2",
+        "pin_configuration": 1549,
+        "stimulus_address": "0x5084280c",
+        "stimulus_value": 4
+      },
+      {
+        "actual_gpio_load": 8,
+        "expected_sda": 0,
+        "pad_after_setup": 8,
+        "pad_before": 8,
+        "pc": "0x42b2",
+        "pin_configuration": 1549,
+        "stimulus_address": "0x5084280c",
+        "stimulus_value": 4
+      },
+      {
+        "actual_gpio_load": 8,
+        "expected_sda": 0,
+        "pad_after_setup": 8,
+        "pad_before": 8,
+        "pc": "0x42b2",
+        "pin_configuration": 1549,
+        "stimulus_address": "0x5084280c",
+        "stimulus_value": 4
+      },
+      {
+        "actual_gpio_load": 8,
+        "expected_sda": 0,
+        "pad_after_setup": 8,
+        "pad_before": 8,
+        "pc": "0x42b2",
+        "pin_configuration": 1549,
+        "stimulus_address": "0x5084280c",
+        "stimulus_value": 4
+      },
+      {
+        "actual_gpio_load": 8,
+        "expected_sda": 0,
+        "pad_after_setup": 8,
+        "pad_before": 8,
+        "pc": "0x42b2",
+        "pin_configuration": 1549,
+        "stimulus_address": "0x5084280c",
+        "stimulus_value": 4
+      },
+      {
+        "actual_gpio_load": 8,
+        "expected_sda": 0,
+        "pad_after_setup": 8,
+        "pad_before": 8,
+        "pc": "0x42b2",
+        "pin_configuration": 1549,
+        "stimulus_address": "0x5084280c",
+        "stimulus_value": 4
+      },
+      {
+        "actual_gpio_load": 12,
+        "expected_sda": 1,
+        "pad_after_setup": 12,
+        "pad_before": 12,
+        "pc": "0x4310",
+        "pin_configuration": 1549,
+        "stimulus_address": "0x50842808",
+        "stimulus_value": 4
+      }
+    ],
+    "evidence_class": "physical_onchip_gpio_fault_stimulus",
+    "final_reads": 1,
+    "loop_reads": 9,
+    "scope": "Test fixture drives the real SDA pad through its already configured open-drain GPIO output. It does not emulate a faulty external sensor or write CPU MMIO results."
+  },
+  "stimulus_sha256": "c45f8c363c2be40e1171024e6790b158241807f9ac231f4a35815d7de558b4e8",
+  "trace_sha256": "5cf2d4ed7f2a86276e47cba33bada1982b6f9c1db3ce0d6f225d3b38d968dbd0"
+}

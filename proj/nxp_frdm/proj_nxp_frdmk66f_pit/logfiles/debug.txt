@@ -1,3 +1,0 @@
-
-Starting channel No.0 ...
- Channel No.0 interrupt is occured !

@@ -1,0 +1,10 @@
+{
+  "description": "Source service with generated simulation transcript input",
+  "type": "manifest_list", "version_major": 0, "version_minor": 1, "pid": 1000,
+  "manifest_list": [{"description": "Synthetic MMIO protocol fixture",
+    "short_name": "TFM_E1SENSOR",
+    "manifest": "${APPLICATION_SOURCE_DIR}/partition/tfm_e1sensor_partition.yaml",
+    "output_path": "${TFM_BINARY_DIR}/partition", "tfm_partition_ipc": true,
+    "version_major": 0, "version_minor": 1,
+    "linker_pattern": {"library_list": ["*tfm_*partition_e1sensor.*"]}}]
+}

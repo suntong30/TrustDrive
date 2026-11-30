@@ -1,0 +1,17 @@
+{
+  "device": "MCP4725",
+  "variant": 2,
+  "i2c_address": 96,
+  "channel": 0,
+  "gain": 0,
+  "reference": 0,
+  "power_down_mode": 3,
+  "operations": ["set", "get", "poweroff", "poweron"],
+  "bus_boundary": "RIOT i2c_read_bytes/i2c_write_bytes",
+  "completion_poll_budget": 16,
+  "initialization": "valid descriptor and cached value; no EEPROM write in progress",
+  "input_encoding": "16-bit left-aligned DAC value",
+  "read_dont_care_mask": 15,
+  "unsupported": ["EEPROM programming", "analog accuracy", "settling time", "controller MMIO/IRQ synthesis", "other MCP47xx variants"],
+  "manual_input": "Fixed variant, address, operation entry points, cache ownership, output byte binding, error policy, poll bound. Write-byte bindings are inferred from bit probes."
+}

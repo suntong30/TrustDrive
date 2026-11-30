@@ -1,0 +1,513 @@
+2026-10-17 09:14:37,589 | avatar.targets.qemu.DEBUG | QEMU command line: /home/user/avatar2/Laelaps/build/arm-softmmu/qemu-system-arm -machine flex-m33 -singlestep -d unimp,in_asm,exec,nochain -kernel /home/user/avatar2/Laelaps/revision_artifacts/e1_closure_20261017/sda_policy_pilot/20261017T091410Z/release_after_nine-r01/recorder/conf.json -gdb tcp::1246 -S -nographic -qmp tcp:127.0.0.1:33460,server,nowait
+2026-10-17 09:14:37,589 | avatar.targets.qemu.INFO | QEMU process running
+2026-10-17 09:14:37,871 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: thread-group-added
+2026-10-17 09:14:37,892 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: thread-group-started
+2026-10-17 09:14:37,896 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: thread-created
+2026-10-17 09:14:37,904 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: stopped
+2026-10-17 09:14:37,904 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg UpdateStateMessage from qemu
+2026-10-17 09:14:37,905 | avatar.targets.qemu.INFO | State changed to to TargetStates.STOPPED
+2026-10-17 09:14:37,986 | avatar.targets.qemu.INFO | Connected to remote target
+2026-10-17 09:14:37,987 | avatar.targets.qemu.RemoteMemoryProtocol.INFO | Successfully connected rmp
+2026-10-17 09:15:05,959 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: running
+2026-10-17 09:15:05,959 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg UpdateStateMessage from qemu
+2026-10-17 09:15:05,961 | avatar.targets.qemu.INFO | State changed to to TargetStates.RUNNING
+2026-10-17 09:15:05,999 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: breakpoint-modified
+2026-10-17 09:15:06,002 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: stopped
+2026-10-17 09:15:06,002 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg BreakpointHitMessage from qemu
+2026-10-17 09:15:06,003 | avatar.targets.qemu.INFO | State changed to to TargetStates.STOPPED
+2026-10-17 09:15:06,172 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: running
+2026-10-17 09:15:06,172 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg UpdateStateMessage from qemu
+2026-10-17 09:15:06,175 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: breakpoint-modified
+2026-10-17 09:15:06,177 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: stopped
+2026-10-17 09:15:06,177 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg BreakpointHitMessage from qemu
+2026-10-17 09:15:06,182 | avatar.targets.qemu.INFO | State changed to to TargetStates.RUNNING
+2026-10-17 09:15:06,182 | avatar.targets.qemu.INFO | State changed to to TargetStates.STOPPED
+2026-10-17 09:15:06,210 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: running
+2026-10-17 09:15:06,210 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg UpdateStateMessage from qemu
+2026-10-17 09:15:06,212 | avatar.targets.qemu.INFO | State changed to to TargetStates.RUNNING
+2026-10-17 09:15:06,215 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50009308 at 0x3d9e
+2026-10-17 09:15:06,216 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 0, 0 success=True remaining=0
+2026-10-17 09:15:06,216 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 0, 0
+2026-10-17 09:15:06,218 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50009588 at 0x3e02
+2026-10-17 09:15:06,220 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 1, 0 success=True remaining=0
+2026-10-17 09:15:06,220 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50009160 at 0x3e06
+2026-10-17 09:15:06,220 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 1, 0
+2026-10-17 09:15:06,235 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 2, 0 success=True remaining=0
+2026-10-17 09:15:06,236 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 2, 0
+2026-10-17 09:15:06,236 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50009160 at 0x3e0a
+2026-10-17 09:15:06,249 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 3, 0 success=True remaining=0
+2026-10-17 09:15:06,250 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50009148 at 0x3e0e
+2026-10-17 09:15:06,250 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 3, 0
+2026-10-17 09:15:06,254 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 4, 0 success=True remaining=0
+2026-10-17 09:15:06,254 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 4, 0
+2026-10-17 09:15:06,255 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50009148 at 0x3e12
+2026-10-17 09:15:06,262 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 5, 0 success=True remaining=0
+2026-10-17 09:15:06,262 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 5, 0
+2026-10-17 09:15:06,266 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: stopped
+2026-10-17 09:15:06,266 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg UpdateStateMessage from qemu
+2026-10-17 09:15:06,266 | avatar.targets.qemu.INFO | State changed to to TargetStates.STOPPED
+2026-10-17 09:15:06,331 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: running
+2026-10-17 09:15:06,331 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg UpdateStateMessage from qemu
+2026-10-17 09:15:06,332 | avatar.targets.qemu.INFO | State changed to to TargetStates.RUNNING
+2026-10-17 09:15:06,332 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50015304 at 0x2e9e
+2026-10-17 09:15:06,338 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 6, 10002 success=True remaining=0
+2026-10-17 09:15:06,339 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50015104 at 0x2ea6
+2026-10-17 09:15:06,339 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 6, 10002
+2026-10-17 09:15:06,342 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 7, 0 success=True remaining=0
+2026-10-17 09:15:06,342 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 7, 0
+2026-10-17 09:15:06,343 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50015304 at 0x2ec0
+2026-10-17 09:15:06,346 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 8, 10002 success=True remaining=0
+2026-10-17 09:15:06,347 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 8, 10002
+2026-10-17 09:15:06,348 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50015140 at 0x2ede
+2026-10-17 09:15:06,366 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 9, 1 success=True remaining=0
+2026-10-17 09:15:06,366 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 9, 1
+2026-10-17 09:15:06,370 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50015140 at 0x2ee8
+2026-10-17 09:15:06,383 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 10, 0 success=True remaining=0
+2026-10-17 09:15:06,384 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 10, 0
+2026-10-17 09:15:06,391 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: stopped
+2026-10-17 09:15:06,391 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg UpdateStateMessage from qemu
+2026-10-17 09:15:06,391 | avatar.targets.qemu.INFO | State changed to to TargetStates.STOPPED
+2026-10-17 09:15:06,460 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: running
+2026-10-17 09:15:06,461 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50015140 at 0x2eec
+2026-10-17 09:15:06,461 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg UpdateStateMessage from qemu
+2026-10-17 09:15:06,463 | avatar.targets.qemu.INFO | State changed to to TargetStates.RUNNING
+2026-10-17 09:15:06,469 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 11, 0 success=True remaining=0
+2026-10-17 09:15:06,470 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 11, 0
+2026-10-17 09:15:06,471 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50015504 at 0x2cae
+2026-10-17 09:15:06,474 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 12, df7dc success=True remaining=0
+2026-10-17 09:15:06,474 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 12, df7dc
+2026-10-17 09:15:06,475 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50015348 at 0x2f32
+2026-10-17 09:15:06,480 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 13, 0 success=True remaining=0
+2026-10-17 09:15:06,481 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 13, 0
+2026-10-17 09:15:06,481 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50015140 at 0x2f36
+2026-10-17 09:15:06,499 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 14, 0 success=True remaining=0
+2026-10-17 09:15:06,500 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 14, 0
+2026-10-17 09:15:06,500 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50015140 at 0x2f3a
+2026-10-17 09:15:06,507 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 15, 0 success=True remaining=0
+2026-10-17 09:15:06,507 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 15, 0
+2026-10-17 09:15:06,510 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50015504 at 0x2cae
+2026-10-17 09:15:06,517 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 16, dfd3c success=True remaining=0
+2026-10-17 09:15:06,518 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 16, dfd3c
+2026-10-17 09:15:06,521 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50015504 at 0x2cae
+2026-10-17 09:15:06,531 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 17, dfe42 success=True remaining=0
+2026-10-17 09:15:06,531 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 17, dfe42
+2026-10-17 09:15:06,541 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50015308 at 0x2bee
+2026-10-17 09:15:06,547 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 18, 0 success=True remaining=0
+2026-10-17 09:15:06,547 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 18, 0
+2026-10-17 09:15:06,553 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: stopped
+2026-10-17 09:15:06,553 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg UpdateStateMessage from qemu
+2026-10-17 09:15:06,553 | avatar.targets.qemu.INFO | State changed to to TargetStates.STOPPED
+2026-10-17 09:15:06,616 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: running
+2026-10-17 09:15:06,616 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg UpdateStateMessage from qemu
+2026-10-17 09:15:06,617 | avatar.targets.qemu.INFO | State changed to to TargetStates.RUNNING
+2026-10-17 09:15:06,618 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50015504 at 0x2cae
+2026-10-17 09:15:06,632 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 19, e0bd4 success=True remaining=0
+2026-10-17 09:15:06,634 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 19, e0bd4
+2026-10-17 09:15:06,640 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50015348 at 0x2d38
+2026-10-17 09:15:06,647 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 20, 0 success=True remaining=0
+2026-10-17 09:15:06,647 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 20, 0
+2026-10-17 09:15:06,649 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50015140 at 0x6bf6
+2026-10-17 09:15:06,654 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 21, 0 success=True remaining=0
+2026-10-17 09:15:06,654 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 21, 0
+2026-10-17 09:15:06,655 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50015140 at 0x6bf8
+2026-10-17 09:15:06,661 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 22, 0 success=True remaining=0
+2026-10-17 09:15:06,661 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 22, 0
+2026-10-17 09:15:06,662 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50015540 at 0x2d62
+2026-10-17 09:15:06,671 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 23, 0 success=True remaining=0
+2026-10-17 09:15:06,672 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 23, 0
+2026-10-17 09:15:06,672 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50015344 at 0x2d66
+2026-10-17 09:15:06,686 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 24, 0 success=True remaining=0
+2026-10-17 09:15:06,686 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 24, 0
+2026-10-17 09:15:06,687 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50015504 at 0x2d6a
+2026-10-17 09:15:06,693 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 25, e13c3 success=True remaining=0
+2026-10-17 09:15:06,693 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 25, e13c3
+2026-10-17 09:15:06,695 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50015304 at 0x2c74
+2026-10-17 09:15:06,703 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 26, 0 success=True remaining=0
+2026-10-17 09:15:06,703 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 26, 0
+2026-10-17 09:15:06,709 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: stopped
+2026-10-17 09:15:06,709 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg UpdateStateMessage from qemu
+2026-10-17 09:15:06,814 | avatar.targets.qemu.INFO | State changed to to TargetStates.STOPPED
+2026-10-17 09:15:06,858 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: running
+2026-10-17 09:15:06,858 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg UpdateStateMessage from qemu
+2026-10-17 09:15:06,859 | avatar.targets.qemu.INFO | State changed to to TargetStates.RUNNING
+2026-10-17 09:15:06,860 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50009124 at 0x3e16
+2026-10-17 09:15:06,864 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 27, 0 success=True remaining=0
+2026-10-17 09:15:06,865 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 27, 0
+2026-10-17 09:15:06,865 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50009124 at 0x3e1a
+2026-10-17 09:15:06,872 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 28, 0 success=True remaining=0
+2026-10-17 09:15:06,872 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 28, 0
+2026-10-17 09:15:06,872 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50009104 at 0x3e1e
+2026-10-17 09:15:06,876 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 29, 0 success=True remaining=0
+2026-10-17 09:15:06,877 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50009104 at 0x3e22
+2026-10-17 09:15:06,878 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 29, 0
+2026-10-17 09:15:06,889 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 30, 0 success=True remaining=0
+2026-10-17 09:15:06,890 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 30, 0
+2026-10-17 09:15:06,891 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50009550 at 0x3e2e
+2026-10-17 09:15:06,897 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 31, 0 success=True remaining=0
+2026-10-17 09:15:06,898 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50009540 at 0x3e3a
+2026-10-17 09:15:06,898 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 31, 0
+2026-10-17 09:15:06,900 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 32, 0 success=True remaining=0
+2026-10-17 09:15:06,902 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 32, 0
+2026-10-17 09:15:06,903 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50009544 at 0x3f44
+2026-10-17 09:15:06,905 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 33, 0 success=True remaining=0
+2026-10-17 09:15:06,905 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 33, 0
+2026-10-17 09:15:06,907 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50009548 at 0x3f52
+2026-10-17 09:15:07,000 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 34, 0 success=True remaining=0
+2026-10-17 09:15:07,000 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 34, 0
+2026-10-17 09:15:07,017 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: stopped
+2026-10-17 09:15:07,017 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg UpdateStateMessage from qemu
+2026-10-17 09:15:07,018 | avatar.targets.qemu.INFO | State changed to to TargetStates.STOPPED
+2026-10-17 09:15:07,071 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: running
+2026-10-17 09:15:07,071 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg UpdateStateMessage from qemu
+2026-10-17 09:15:07,071 | avatar.targets.qemu.INFO | State changed to to TargetStates.RUNNING
+2026-10-17 09:15:07,072 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50009200 at 0x3f5c
+2026-10-17 09:15:07,074 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 35, 0 success=True remaining=0
+2026-10-17 09:15:07,074 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 35, 0
+2026-10-17 09:15:07,075 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50009020 at 0x3f78
+2026-10-17 09:15:07,113 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 36, 0 success=True remaining=0
+2026-10-17 09:15:07,113 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 36, 0
+2026-10-17 09:15:07,115 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50009008 at 0x3fbc
+2026-10-17 09:15:07,121 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 37, 0 success=True remaining=0
+2026-10-17 09:15:07,121 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 37, 0
+2026-10-17 09:15:07,122 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50009304 at 0x3f08
+2026-10-17 09:15:07,125 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 38, 0 success=True remaining=0
+2026-10-17 09:15:07,125 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 38, 0
+2026-10-17 09:15:07,129 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: breakpoint-modified
+2026-10-17 09:15:07,132 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: stopped
+2026-10-17 09:15:07,132 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg BreakpointHitMessage from qemu
+2026-10-17 09:15:07,132 | avatar.targets.qemu.INFO | State changed to to TargetStates.STOPPED
+2026-10-17 09:15:07,158 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: running
+2026-10-17 09:15:07,159 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg UpdateStateMessage from qemu
+2026-10-17 09:15:07,159 | avatar.targets.qemu.INFO | State changed to to TargetStates.RUNNING
+2026-10-17 09:15:07,165 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50015504 at 0x2cae
+2026-10-17 09:15:07,185 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 39, e51b7 success=True remaining=0
+2026-10-17 09:15:07,185 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 39, e51b7
+2026-10-17 09:15:07,187 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50015504 at 0x2cae
+2026-10-17 09:15:07,195 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 40, e5405 success=True remaining=0
+2026-10-17 09:15:07,195 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 40, e5405
+2026-10-17 09:15:07,197 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50015504 at 0x2cae
+2026-10-17 09:15:07,202 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 41, e54eb success=True remaining=0
+2026-10-17 09:15:07,202 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 41, e54eb
+2026-10-17 09:15:07,203 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50015308 at 0x2bee
+2026-10-17 09:15:07,209 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 42, 0 success=True remaining=0
+2026-10-17 09:15:07,209 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 42, 0
+2026-10-17 09:15:07,213 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: stopped
+2026-10-17 09:15:07,213 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg UpdateStateMessage from qemu
+2026-10-17 09:15:07,218 | avatar.targets.qemu.INFO | State changed to to TargetStates.STOPPED
+2026-10-17 09:15:07,279 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: running
+2026-10-17 09:15:07,279 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg UpdateStateMessage from qemu
+2026-10-17 09:15:07,279 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50015504 at 0x2cae
+2026-10-17 09:15:07,284 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 43, e5f6a success=True remaining=0
+2026-10-17 09:15:07,284 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 43, e5f6a
+2026-10-17 09:15:07,285 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50015348 at 0x2d38
+2026-10-17 09:15:07,292 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 44, 0 success=True remaining=0
+2026-10-17 09:15:07,293 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 44, 0
+2026-10-17 09:15:07,293 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50015140 at 0x6bf6
+2026-10-17 09:15:07,297 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 45, 0 success=True remaining=0
+2026-10-17 09:15:07,297 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 45, 0
+2026-10-17 09:15:07,298 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50015140 at 0x6bf8
+2026-10-17 09:15:07,311 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 46, 0 success=True remaining=0
+2026-10-17 09:15:07,311 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 46, 0
+2026-10-17 09:15:07,313 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50015540 at 0x2d62
+2026-10-17 09:15:07,321 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 47, 0 success=True remaining=0
+2026-10-17 09:15:07,322 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50015344 at 0x2d66
+2026-10-17 09:15:07,323 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 47, 0
+2026-10-17 09:15:07,326 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 48, 0 success=True remaining=0
+2026-10-17 09:15:07,326 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 48, 0
+2026-10-17 09:15:07,327 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50015504 at 0x2d6a
+2026-10-17 09:15:07,333 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 49, e65af success=True remaining=0
+2026-10-17 09:15:07,333 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 49, e65af
+2026-10-17 09:15:07,336 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50015304 at 0x2c74
+2026-10-17 09:15:07,342 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 50, 0 success=True remaining=0
+2026-10-17 09:15:07,342 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 50, 0
+2026-10-17 09:15:07,347 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50015504 at 0x2cae
+2026-10-17 09:15:07,353 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 51, e685f success=True remaining=0
+2026-10-17 09:15:07,354 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 51, e685f
+2026-10-17 09:15:07,354 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50005114 at 0x1c66
+2026-10-17 09:15:07,359 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 52, 1 success=True remaining=0
+2026-10-17 09:15:07,360 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50005114 at 0x1c6e
+2026-10-17 09:15:07,361 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 52, 1
+2026-10-17 09:15:07,372 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 53, 0 success=True remaining=0
+2026-10-17 09:15:07,372 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 53, 0
+2026-10-17 09:15:07,374 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50005114 at 0x1c72
+2026-10-17 09:15:07,383 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 54, 0 success=True remaining=0
+2026-10-17 09:15:07,383 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 54, 0
+2026-10-17 09:15:07,383 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50015504 at 0x2cae
+2026-10-17 09:15:07,390 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 55, e6cfb success=True remaining=0
+2026-10-17 09:15:07,391 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 55, e6cfb
+2026-10-17 09:15:07,471 | avatar.targets.qemu.INFO | State changed to to TargetStates.RUNNING
+2026-10-17 09:15:07,509 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: stopped
+2026-10-17 09:15:07,510 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg UpdateStateMessage from qemu
+2026-10-17 09:15:07,510 | avatar.targets.qemu.INFO | State changed to to TargetStates.STOPPED
+2026-10-17 09:15:07,552 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: running
+2026-10-17 09:15:07,553 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg UpdateStateMessage from qemu
+2026-10-17 09:15:07,553 | avatar.targets.qemu.INFO | State changed to to TargetStates.RUNNING
+2026-10-17 09:15:07,585 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: stopped
+2026-10-17 09:15:07,585 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg UpdateStateMessage from qemu
+2026-10-17 09:15:07,586 | avatar.targets.qemu.INFO | State changed to to TargetStates.STOPPED
+2026-10-17 09:15:07,652 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: running
+2026-10-17 09:15:07,652 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg UpdateStateMessage from qemu
+2026-10-17 09:15:07,652 | avatar.targets.qemu.INFO | State changed to to TargetStates.RUNNING
+2026-10-17 09:15:07,690 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: stopped
+2026-10-17 09:15:07,691 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg UpdateStateMessage from qemu
+2026-10-17 09:15:07,691 | avatar.targets.qemu.INFO | State changed to to TargetStates.STOPPED
+2026-10-17 09:15:07,751 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: running
+2026-10-17 09:15:07,751 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg UpdateStateMessage from qemu
+2026-10-17 09:15:07,752 | avatar.targets.qemu.INFO | State changed to to TargetStates.RUNNING
+2026-10-17 09:15:07,753 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50015304 at 0x2e9e
+2026-10-17 09:15:07,764 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 56, 10002 success=True remaining=0
+2026-10-17 09:15:07,764 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 56, 10002
+2026-10-17 09:15:07,769 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50015104 at 0x2ea6
+2026-10-17 09:15:07,778 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 57, 0 success=True remaining=0
+2026-10-17 09:15:07,778 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 57, 0
+2026-10-17 09:15:07,779 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50015304 at 0x2ec0
+2026-10-17 09:15:07,785 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 58, 10002 success=True remaining=0
+2026-10-17 09:15:07,786 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 58, 10002
+2026-10-17 09:15:07,786 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50015140 at 0x2ede
+2026-10-17 09:15:07,793 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 59, 1 success=True remaining=0
+2026-10-17 09:15:07,793 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 59, 1
+2026-10-17 09:15:07,794 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50015140 at 0x2ee8
+2026-10-17 09:15:07,798 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 60, 0 success=True remaining=0
+2026-10-17 09:15:07,798 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 60, 0
+2026-10-17 09:15:07,799 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50015140 at 0x2eec
+2026-10-17 09:15:07,823 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 61, 0 success=True remaining=0
+2026-10-17 09:15:07,823 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 61, 0
+2026-10-17 09:15:07,824 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50015504 at 0x2cae
+2026-10-17 09:15:07,830 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 62, ea54d success=True remaining=0
+2026-10-17 09:15:07,830 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 62, ea54d
+2026-10-17 09:15:07,831 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50015348 at 0x2f32
+2026-10-17 09:15:07,836 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 63, 0 success=True remaining=0
+2026-10-17 09:15:07,836 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50015140 at 0x2f36
+2026-10-17 09:15:07,837 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 63, 0
+2026-10-17 09:15:07,844 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 64, 0 success=True remaining=0
+2026-10-17 09:15:07,844 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 64, 0
+2026-10-17 09:15:07,852 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50015140 at 0x2f3a
+2026-10-17 09:15:07,863 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 65, 0 success=True remaining=0
+2026-10-17 09:15:07,863 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 65, 0
+2026-10-17 09:15:07,873 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50015504 at 0x2cae
+2026-10-17 09:15:07,879 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 66, eab94 success=True remaining=0
+2026-10-17 09:15:07,879 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 66, eab94
+2026-10-17 09:15:07,880 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50015504 at 0x2cae
+2026-10-17 09:15:07,886 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 67, eac9a success=True remaining=0
+2026-10-17 09:15:07,887 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 67, eac9a
+2026-10-17 09:15:07,889 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50015308 at 0x2bee
+2026-10-17 09:15:07,892 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 68, 0 success=True remaining=0
+2026-10-17 09:15:07,892 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 68, 0
+2026-10-17 09:15:07,893 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50015504 at 0x2cae
+2026-10-17 09:15:07,959 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 69, eaee7 success=True remaining=0
+2026-10-17 09:15:07,960 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 69, eaee7
+2026-10-17 09:15:07,978 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50015348 at 0x2d38
+2026-10-17 09:15:07,997 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 70, 0 success=True remaining=0
+2026-10-17 09:15:07,997 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 70, 0
+2026-10-17 09:15:08,001 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50015140 at 0x6bf6
+2026-10-17 09:15:08,010 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 71, 0 success=True remaining=0
+2026-10-17 09:15:08,013 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50015140 at 0x6bf8
+2026-10-17 09:15:08,014 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 71, 0
+2026-10-17 09:15:08,019 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 72, 0 success=True remaining=0
+2026-10-17 09:15:08,020 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 72, 0
+2026-10-17 09:15:08,021 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50015540 at 0x2d62
+2026-10-17 09:15:08,025 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 73, 0 success=True remaining=0
+2026-10-17 09:15:08,025 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 73, 0
+2026-10-17 09:15:08,026 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50015344 at 0x2d66
+2026-10-17 09:15:08,029 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 74, 0 success=True remaining=0
+2026-10-17 09:15:08,029 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 74, 0
+2026-10-17 09:15:08,030 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50015504 at 0x2d6a
+2026-10-17 09:15:08,036 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 75, ebfcc success=True remaining=0
+2026-10-17 09:15:08,037 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 75, ebfcc
+2026-10-17 09:15:08,038 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50015304 at 0x2c74
+2026-10-17 09:15:08,043 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 76, 0 success=True remaining=0
+2026-10-17 09:15:08,043 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 76, 0
+2026-10-17 09:15:08,050 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: breakpoint-modified
+2026-10-17 09:15:08,053 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: stopped
+2026-10-17 09:15:08,053 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg BreakpointHitMessage from qemu
+2026-10-17 09:15:08,053 | avatar.targets.qemu.INFO | State changed to to TargetStates.STOPPED
+2026-10-17 09:15:08,119 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: running
+2026-10-17 09:15:08,119 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg UpdateStateMessage from qemu
+2026-10-17 09:15:08,119 | avatar.targets.qemu.INFO | State changed to to TargetStates.RUNNING
+2026-10-17 09:15:08,120 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50009508 at 0x2560
+2026-10-17 09:15:08,125 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 77, 23 success=True remaining=0
+2026-10-17 09:15:08,126 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 77, 23
+2026-10-17 09:15:08,126 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x5000950c at 0x2564
+2026-10-17 09:15:08,133 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 78, 22 success=True remaining=0
+2026-10-17 09:15:08,136 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 78, 22
+2026-10-17 09:15:08,141 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50009308 at 0x3d2e
+2026-10-17 09:15:08,145 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 79, 0 success=True remaining=0
+2026-10-17 09:15:08,145 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 79, 0
+2026-10-17 09:15:08,157 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: stopped
+2026-10-17 09:15:08,157 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg UpdateStateMessage from qemu
+2026-10-17 09:15:08,158 | avatar.targets.qemu.INFO | State changed to to TargetStates.STOPPED
+2026-10-17 09:15:08,220 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: running
+2026-10-17 09:15:08,221 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg UpdateStateMessage from qemu
+2026-10-17 09:15:08,222 | avatar.targets.qemu.INFO | State changed to to TargetStates.RUNNING
+2026-10-17 09:15:08,223 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50009200 at 0x3d32
+2026-10-17 09:15:08,248 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 80, 100 success=True remaining=0
+2026-10-17 09:15:08,248 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 80, 100
+2026-10-17 09:15:08,250 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50009200 at 0x3d3a
+2026-10-17 09:15:08,253 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 81, 0 success=True remaining=0
+2026-10-17 09:15:08,253 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 81, 0
+2026-10-17 09:15:08,254 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50009500 at 0x3d3e
+2026-10-17 09:15:08,272 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 82, 0 success=True remaining=0
+2026-10-17 09:15:08,274 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 82, 0
+2026-10-17 09:15:08,277 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50842808 at 0x6fd2
+2026-10-17 09:15:08,298 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 0, 0 success=True remaining=0
+2026-10-17 09:15:08,299 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 0, 0
+2026-10-17 09:15:08,308 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: stopped
+2026-10-17 09:15:08,308 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg UpdateStateMessage from qemu
+2026-10-17 09:15:08,309 | avatar.targets.qemu.INFO | State changed to to TargetStates.STOPPED
+2026-10-17 09:15:08,410 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: running
+2026-10-17 09:15:08,410 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg UpdateStateMessage from qemu
+2026-10-17 09:15:08,411 | avatar.targets.qemu.INFO | State changed to to TargetStates.RUNNING
+2026-10-17 09:15:08,412 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50842808 at 0x6fd2
+2026-10-17 09:15:08,420 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 1, 0 success=True remaining=0
+2026-10-17 09:15:08,421 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 1, 0
+2026-10-17 09:15:08,422 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50842a0c at 0x4278
+2026-10-17 09:15:08,437 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 2, 600 success=True remaining=0
+2026-10-17 09:15:08,444 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50842a0c at 0x4282
+2026-10-17 09:15:08,454 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 2, 600
+2026-10-17 09:15:08,464 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 3, 0 success=True remaining=0
+2026-10-17 09:15:08,464 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 3, 0
+2026-10-17 09:15:08,466 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50842a08 at 0x4294
+2026-10-17 09:15:08,706 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 4, 600 success=True remaining=0
+2026-10-17 09:15:08,706 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 4, 600
+2026-10-17 09:15:08,707 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50842a08 at 0x429c
+2026-10-17 09:15:08,713 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 5, 0 success=True remaining=0
+2026-10-17 09:15:08,714 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 5, 0
+2026-10-17 09:15:08,721 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: stopped
+2026-10-17 09:15:08,721 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg UpdateStateMessage from qemu
+2026-10-17 09:15:08,721 | avatar.targets.qemu.INFO | State changed to to TargetStates.STOPPED
+2026-10-17 09:15:08,765 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: running
+2026-10-17 09:15:08,765 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg UpdateStateMessage from qemu
+2026-10-17 09:15:08,766 | avatar.targets.qemu.INFO | State changed to to TargetStates.RUNNING
+2026-10-17 09:15:08,768 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50842810 at 0x42b2
+2026-10-17 09:15:08,822 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 6, 8 success=True remaining=0
+2026-10-17 09:15:08,822 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 6, 8
+2026-10-17 09:15:08,824 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x5084280c at 0x42ca
+2026-10-17 09:15:08,829 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 7, 0 success=True remaining=0
+2026-10-17 09:15:08,830 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 7, 0
+2026-10-17 09:15:08,832 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50842808 at 0x6fd2
+2026-10-17 09:15:08,838 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 8, 0 success=True remaining=0
+2026-10-17 09:15:08,838 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 8, 0
+2026-10-17 09:15:08,839 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50842810 at 0x42b2
+2026-10-17 09:15:08,882 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 9, 8 success=True remaining=0
+2026-10-17 09:15:08,883 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 9, 8
+2026-10-17 09:15:08,892 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x5084280c at 0x42ca
+2026-10-17 09:15:08,907 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 10, 0 success=True remaining=0
+2026-10-17 09:15:08,908 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 10, 0
+2026-10-17 09:15:08,909 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50842808 at 0x6fd2
+2026-10-17 09:15:08,914 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 11, 0 success=True remaining=0
+2026-10-17 09:15:08,915 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 11, 0
+2026-10-17 09:15:08,915 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50842810 at 0x42b2
+2026-10-17 09:15:08,965 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 12, 8 success=True remaining=0
+2026-10-17 09:15:08,965 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 12, 8
+2026-10-17 09:15:08,965 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x5084280c at 0x42ca
+2026-10-17 09:15:08,972 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 13, 0 success=True remaining=0
+2026-10-17 09:15:08,972 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 13, 0
+2026-10-17 09:15:08,973 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50842808 at 0x6fd2
+2026-10-17 09:15:08,995 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 14, 0 success=True remaining=0
+2026-10-17 09:15:08,995 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 14, 0
+2026-10-17 09:15:08,996 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50842810 at 0x42b2
+2026-10-17 09:15:09,051 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 15, 8 success=True remaining=0
+2026-10-17 09:15:09,052 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 15, 8
+2026-10-17 09:15:09,057 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x5084280c at 0x42ca
+2026-10-17 09:15:09,066 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 16, 0 success=True remaining=0
+2026-10-17 09:15:09,066 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 16, 0
+2026-10-17 09:15:09,068 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50842808 at 0x6fd2
+2026-10-17 09:15:09,075 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 17, 0 success=True remaining=0
+2026-10-17 09:15:09,075 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 17, 0
+2026-10-17 09:15:09,077 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50842810 at 0x42b2
+2026-10-17 09:15:09,127 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 18, 8 success=True remaining=0
+2026-10-17 09:15:09,127 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 18, 8
+2026-10-17 09:15:09,127 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x5084280c at 0x42ca
+2026-10-17 09:15:09,134 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 19, 0 success=True remaining=0
+2026-10-17 09:15:09,134 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 19, 0
+2026-10-17 09:15:09,135 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50842808 at 0x6fd2
+2026-10-17 09:15:09,141 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 20, 0 success=True remaining=0
+2026-10-17 09:15:09,141 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 20, 0
+2026-10-17 09:15:09,142 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50842810 at 0x42b2
+2026-10-17 09:15:09,281 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 21, 8 success=True remaining=0
+2026-10-17 09:15:09,281 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 21, 8
+2026-10-17 09:15:09,287 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x5084280c at 0x42ca
+2026-10-17 09:15:09,302 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 22, 0 success=True remaining=0
+2026-10-17 09:15:09,302 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 22, 0
+2026-10-17 09:15:09,303 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50842808 at 0x6fd2
+2026-10-17 09:15:09,311 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 23, 0 success=True remaining=0
+2026-10-17 09:15:09,311 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 23, 0
+2026-10-17 09:15:09,312 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50842810 at 0x42b2
+2026-10-17 09:15:09,363 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 24, 8 success=True remaining=0
+2026-10-17 09:15:09,364 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x5084280c at 0x42ca
+2026-10-17 09:15:09,364 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 24, 8
+2026-10-17 09:15:09,388 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 25, 0 success=True remaining=0
+2026-10-17 09:15:09,388 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 25, 0
+2026-10-17 09:15:09,390 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50842808 at 0x6fd2
+2026-10-17 09:15:09,397 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 26, 0 success=True remaining=0
+2026-10-17 09:15:09,397 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 26, 0
+2026-10-17 09:15:09,399 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50842810 at 0x42b2
+2026-10-17 09:15:09,455 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 27, 8 success=True remaining=0
+2026-10-17 09:15:09,455 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 27, 8
+2026-10-17 09:15:09,455 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x5084280c at 0x42ca
+2026-10-17 09:15:09,468 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 28, 0 success=True remaining=0
+2026-10-17 09:15:09,469 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 28, 0
+2026-10-17 09:15:09,479 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: stopped
+2026-10-17 09:15:09,479 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg UpdateStateMessage from qemu
+2026-10-17 09:15:09,479 | avatar.targets.qemu.INFO | State changed to to TargetStates.STOPPED
+2026-10-17 09:15:09,538 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: running
+2026-10-17 09:15:09,538 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg UpdateStateMessage from qemu
+2026-10-17 09:15:09,538 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50842808 at 0x6fd2
+2026-10-17 09:15:09,541 | avatar.targets.qemu.INFO | State changed to to TargetStates.RUNNING
+2026-10-17 09:15:09,545 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 29, 0 success=True remaining=0
+2026-10-17 09:15:09,546 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 29, 0
+2026-10-17 09:15:09,547 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50842810 at 0x42b2
+2026-10-17 09:15:09,594 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 30, 8 success=True remaining=0
+2026-10-17 09:15:09,595 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 30, 8
+2026-10-17 09:15:09,595 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x5084280c at 0x42ca
+2026-10-17 09:15:09,600 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 31, 0 success=True remaining=0
+2026-10-17 09:15:09,600 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 31, 0
+2026-10-17 09:15:09,601 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50842808 at 0x6fd2
+2026-10-17 09:15:09,607 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 32, 0 success=True remaining=0
+2026-10-17 09:15:09,608 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 32, 0
+2026-10-17 09:15:09,609 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x5084280c at 0x42f2
+2026-10-17 09:15:09,630 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 33, 0 success=True remaining=0
+2026-10-17 09:15:09,631 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 33, 0
+2026-10-17 09:15:09,632 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50842808 at 0x6fd2
+2026-10-17 09:15:09,637 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 34, 0 success=True remaining=0
+2026-10-17 09:15:09,637 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 34, 0
+2026-10-17 09:15:09,645 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: stopped
+2026-10-17 09:15:09,646 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg UpdateStateMessage from qemu
+2026-10-17 09:15:09,646 | avatar.targets.qemu.INFO | State changed to to TargetStates.STOPPED
+2026-10-17 09:15:09,699 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: running
+2026-10-17 09:15:09,699 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg UpdateStateMessage from qemu
+2026-10-17 09:15:09,700 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50842810 at 0x4310
+2026-10-17 09:15:09,707 | avatar.targets.qemu.INFO | State changed to to TargetStates.RUNNING
+2026-10-17 09:15:09,928 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 35, c success=True remaining=0
+2026-10-17 09:15:09,928 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 35, c
+2026-10-17 09:15:09,931 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x5000950c at 0x2786
+2026-10-17 09:15:09,933 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 83, 0 success=True remaining=0
+2026-10-17 09:15:09,933 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 83, 0
+2026-10-17 09:15:09,934 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50842a08 at 0x2764
+2026-10-17 09:15:09,935 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 36, 60d success=True remaining=0
+2026-10-17 09:15:09,936 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 36, 60d
+2026-10-17 09:15:09,937 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50842a08 at 0x2780
+2026-10-17 09:15:09,941 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 37, 0 success=True remaining=0
+2026-10-17 09:15:09,942 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 37, 0
+2026-10-17 09:15:09,942 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50009508 at 0x272c
+2026-10-17 09:15:09,943 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 84, 0 success=True remaining=0
+2026-10-17 09:15:09,943 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 84, 0
+2026-10-17 09:15:09,945 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Read from 0x50842a0c at 0x2764
+2026-10-17 09:15:09,946 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 38, 60d success=True remaining=0
+2026-10-17 09:15:09,947 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 38, 60d
+2026-10-17 09:15:09,947 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50842a0c at 0x2780
+2026-10-17 09:15:09,964 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 39, 0 success=True remaining=0
+2026-10-17 09:15:09,969 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 39, 0
+2026-10-17 09:15:09,971 | avatar.targets.qemu.RemoteMemoryRequestListener.DEBUG | Received RemoteMemoryRequest.Write to 0x50009500 at 0x3d02
+2026-10-17 09:15:09,986 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sending RemoteMemoryResponse with id 85, 0 success=True remaining=0
+2026-10-17 09:15:09,986 | avatar.targets.qemu.RemoteMemoryProtocol.DEBUG | Sent RemoteMemoryResponse with id 85, 0
+2026-10-17 09:15:09,992 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: stopped
+2026-10-17 09:15:09,992 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg UpdateStateMessage from qemu
+2026-10-17 09:15:09,993 | avatar.targets.qemu.INFO | State changed to to TargetStates.STOPPED
+2026-10-17 09:15:10,047 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: running
+2026-10-17 09:15:10,047 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg UpdateStateMessage from qemu
+2026-10-17 09:15:10,047 | avatar.targets.qemu.INFO | State changed to to TargetStates.RUNNING
+2026-10-17 09:15:10,056 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: breakpoint-modified
+2026-10-17 09:15:10,064 | avatar.targets.qemu.GDBResponseListener.DEBUG | Received Message: stopped
+2026-10-17 09:15:10,064 | avatar.targets.qemu.GDBResponseListener.DEBUG | Parsed an avatar_msg BreakpointHitMessage from qemu
+2026-10-17 09:15:10,066 | avatar.targets.qemu.INFO | State changed to to TargetStates.STOPPED

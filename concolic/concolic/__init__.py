@@ -1,12 +1,9 @@
 import logging
 import sys
 import os
-import shutil
 
 LOGDIR = 'logfiles'
-if os.path.exists(LOGDIR):
-	shutil.rmtree(LOGDIR)
-os.makedirs(LOGDIR)
+os.makedirs(LOGDIR, exist_ok=True)
 
 
 logger = logging.getLogger(__name__)

@@ -1,0 +1,25 @@
+{
+  "case": 0,
+  "completed": false,
+  "entry_breakpoint": {
+    "address": 328020,
+    "flags": 1,
+    "handle": 1,
+    "type": 4294967042
+  },
+  "error": "Unspecified error.",
+  "error_traceback": "Traceback (most recent call last):\n  File \"tools/run_onchip_dma.py\", line 162, in main\n    before=diagnostics();row['before_dma']=before\n  File \"tools/run_onchip_dma.py\", line 130, in diagnostics\n    try:values[name]=probe.memory_read32(location,1)[0]\n  File \"/home/user/.local/lib/python3.6/site-packages/pylink/jlink.py\", line 173, in wrapper\n    return func(self, *args, **kwargs)\n  File \"/home/user/.local/lib/python3.6/site-packages/pylink/jlink.py\", line 3020, in memory_read32\n    return self.memory_read(addr, num_words, zone=zone, nbits=32)\n  File \"/home/user/.local/lib/python3.6/site-packages/pylink/jlink.py\", line 173, in wrapper\n    return func(self, *args, **kwargs)\n  File \"/home/user/.local/lib/python3.6/site-packages/pylink/jlink.py\", line 2964, in memory_read\n    raise errors.JLinkReadException(units_read)\npylink.errors.JLinkReadException: Unspecified error.\n",
+  "fresh_ready": true,
+  "incomplete_diagnostics": {
+    "address": "0x50021520",
+    "failed_field": "pwm_sequence_pointer",
+    "values": {
+      "adc_permission": 2147483658,
+      "pwm_permission": 2147483658,
+      "ram_permission": 279,
+      "spu_periph_error": 0,
+      "spu_ram_error": 0
+    }
+  },
+  "repeat": 1
+}

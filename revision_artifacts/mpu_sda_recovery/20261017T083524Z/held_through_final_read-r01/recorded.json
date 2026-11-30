@@ -1,0 +1,8 @@
+{
+  "elapsed_s": 40.96691250661388,
+  "error": "Physical stimulus failed: Actual SDA pad did not reach required level",
+  "exit_code": -15,
+  "passed": false,
+  "scope": "Failed stimulus is not a paired recording or a coverage witness.",
+  "stimulus_sha256": "28426a8ad51625ec20469a8c469358bf59cd562530b547a09caa4807f0905bc7"
+}

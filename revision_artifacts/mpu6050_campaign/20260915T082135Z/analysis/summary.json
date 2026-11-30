@@ -1,0 +1,257 @@
+{
+  "additional_error_case_edges": 74,
+  "all_pairs_passed": true,
+  "analysis_script_sha256": "028f6ee03ce18047c3f1c1724fffd8b83d7d66826ca8f7d3444f502df5798f36",
+  "by_case": {
+    "address_nack": {
+      "identical_recorder_edge_sets": true,
+      "instrumented_recorder_seconds": {
+        "max": 12.202902790973894,
+        "mean": 12.077888594358228,
+        "mean_ci95": [
+          11.736410248710861,
+          12.419366940005595
+        ],
+        "median": 12.100085751037113,
+        "min": 11.930677241063677,
+        "n": 3,
+        "sample_sd": 0.13746353272577538,
+        "sample_variance": 0.018896222829450318
+      },
+      "n": 3,
+      "native_and_recorder_oracle_passes": 3,
+      "observed_edge_count": {
+        "max": 48,
+        "mean": 48,
+        "mean_ci95": [
+          48.0,
+          48.0
+        ],
+        "median": 48,
+        "min": 48,
+        "n": 3,
+        "sample_sd": 0.0,
+        "sample_variance": 0.0
+      },
+      "warning": "Instrumented offline recording, not service performance."
+    },
+    "coalesced_nack": {
+      "identical_recorder_edge_sets": true,
+      "instrumented_recorder_seconds": {
+        "max": 12.545778478030115,
+        "mean": 12.195080784033053,
+        "mean_ci95": [
+          11.360875359328665,
+          13.02928620873744
+        ],
+        "median": 12.163010100019164,
+        "min": 11.876453774049878,
+        "n": 3,
+        "sample_sd": 0.33581287411205224,
+        "sample_variance": 0.11277028641939704
+      },
+      "n": 3,
+      "native_and_recorder_oracle_passes": 3,
+      "observed_edge_count": {
+        "max": 46,
+        "mean": 46,
+        "mean_ci95": [
+          46.0,
+          46.0
+        ],
+        "median": 46,
+        "min": 46,
+        "n": 3,
+        "sample_sd": 0.0,
+        "sample_variance": 0.0
+      },
+      "warning": "Instrumented offline recording, not service performance."
+    },
+    "held_busy": {
+      "identical_recorder_edge_sets": true,
+      "instrumented_recorder_seconds": {
+        "max": 12.843176711001433,
+        "mean": 12.669790102013698,
+        "mean_ci95": [
+          12.04661542307908,
+          13.292964780948315
+        ],
+        "median": 12.784055347088724,
+        "min": 12.382138247950934,
+        "n": 3,
+        "sample_sd": 0.2508615669588184,
+        "sample_variance": 0.06293152577703373
+      },
+      "n": 3,
+      "native_and_recorder_oracle_passes": 3,
+      "observed_edge_count": {
+        "max": 21,
+        "mean": 21,
+        "mean_ci95": [
+          21.0,
+          21.0
+        ],
+        "median": 21,
+        "min": 21,
+        "n": 3,
+        "sample_sd": 0.0,
+        "sample_variance": 0.0
+      },
+      "warning": "Instrumented offline recording, not service performance."
+    },
+    "irq_timeout": {
+      "identical_recorder_edge_sets": true,
+      "instrumented_recorder_seconds": {
+        "max": 13.215779087971896,
+        "mean": 12.96337741764728,
+        "mean_ci95": [
+          12.360619616085291,
+          13.566135219209269
+        ],
+        "median": 12.942511818022467,
+        "min": 12.731841346947476,
+        "n": 3,
+        "sample_sd": 0.24264266779099633,
+        "sample_variance": 0.05887546423273181
+      },
+      "n": 3,
+      "native_and_recorder_oracle_passes": 3,
+      "observed_edge_count": {
+        "max": 89,
+        "mean": 89,
+        "mean_ci95": [
+          89.0,
+          89.0
+        ],
+        "median": 89,
+        "min": 89,
+        "n": 3,
+        "sample_sd": 0.0,
+        "sample_variance": 0.0
+      },
+      "warning": "Instrumented offline recording, not service performance."
+    },
+    "normal": {
+      "identical_recorder_edge_sets": true,
+      "instrumented_recorder_seconds": {
+        "max": 13.187195540987886,
+        "mean": 12.875047086000754,
+        "mean_ci95": [
+          11.99342795735574,
+          13.756666214645767
+        ],
+        "median": 12.94892096600961,
+        "min": 12.489024751004763,
+        "n": 3,
+        "sample_sd": 0.3548994584485681,
+        "sample_variance": 0.1259536256070869
+      },
+      "n": 3,
+      "native_and_recorder_oracle_passes": 3,
+      "observed_edge_count": {
+        "max": 61,
+        "mean": 61,
+        "mean_ci95": [
+          61.0,
+          61.0
+        ],
+        "median": 61,
+        "min": 61,
+        "n": 3,
+        "sample_sd": 0.0,
+        "sample_variance": 0.0
+      },
+      "warning": "Instrumented offline recording, not service performance."
+    },
+    "receive_nack": {
+      "identical_recorder_edge_sets": true,
+      "instrumented_recorder_seconds": {
+        "max": 13.078291060985066,
+        "mean": 12.5776887286144,
+        "mean_ci95": [
+          11.494367213088363,
+          13.661010244140435
+        ],
+        "median": 12.374582342919894,
+        "min": 12.28019278193824,
+        "n": 3,
+        "sample_sd": 0.43609559581219176,
+        "sample_variance": 0.19017936868679053
+      },
+      "n": 3,
+      "native_and_recorder_oracle_passes": 3,
+      "observed_edge_count": {
+        "max": 62,
+        "mean": 62,
+        "mean_ci95": [
+          62.0,
+          62.0
+        ],
+        "median": 62,
+        "min": 62,
+        "n": 3,
+        "sample_sd": 0.0,
+        "sample_variance": 0.0
+      },
+      "warning": "Instrumented offline recording, not service performance."
+    },
+    "short_rx": {
+      "identical_recorder_edge_sets": true,
+      "instrumented_recorder_seconds": {
+        "max": 12.394553182995878,
+        "mean": 12.219997851294465,
+        "mean_ci95": [
+          11.770659418641978,
+          12.669336283946953
+        ],
+        "median": 12.232050486956723,
+        "min": 12.033389883930795,
+        "n": 3,
+        "sample_sd": 0.1808830607538999,
+        "sample_variance": 0.03271868166769904
+      },
+      "n": 3,
+      "native_and_recorder_oracle_passes": 3,
+      "observed_edge_count": {
+        "max": 60,
+        "mean": 60,
+        "mean_ci95": [
+          60.0,
+          60.0
+        ],
+        "median": 60,
+        "min": 60,
+        "n": 3,
+        "sample_sd": 0.0,
+        "sample_variance": 0.0
+      },
+      "warning": "Instrumented offline recording, not service performance."
+    }
+  },
+  "conditional_edges": 344,
+  "contract_exclusions": 0,
+  "coverage_script_sha256": "324bbb7e2459a210a89e1b243cd7081e85b70c25b97f6c028618ea39631373a2",
+  "generated_service_tested": false,
+  "native_coverage_scope": "Selected critical branches only; not a whole-transaction native trace.",
+  "native_edges_measured": false,
+  "normal_edges": 61,
+  "observed_edges": 135,
+  "oracle_version": "physical-fault-completion-native-edge-witness-v3",
+  "pairs": 21,
+  "plan_sha256": "373200af5ee17524bc6e8af1e23f8b248639bbb47d78b34b1384b517666b29bf",
+  "raw_coverage_pct": 39.24418604651163,
+  "results_sha256": "8bb77df15bf86230736e70970a51b98dae4259695e5ad902e85cb700279e0e7b",
+  "sample_fetch_function_only": {
+    "function": "mpu6050_sample_fetch",
+    "normal_observed": 1,
+    "observed_edges": 2,
+    "start": "0x69b8",
+    "total_edges": 2
+  },
+  "selected_native_branch_observations": 51,
+  "selected_native_branch_witnesses_required": true,
+  "selected_native_unique_edges": 14,
+  "symbolic_branch_validation_measured": false,
+  "unobserved_edges": 209,
+  "unresolved_indirect_sites": 4
+}

@@ -27,6 +27,7 @@
 #include "qapi/qapi-commands-misc.h"
 #include "qapi/qmp/qerror.h"
 #include "exec/gdbstub.h"
+#include "sysemu/sysemu.h"
 
 /* IRQ number counting:
  *
@@ -2398,6 +2399,38 @@ static ActiveIRQs * __qmp_active_irqs()
 ActiveIRQs * qmp_active_irqs(Error **errp)
 {
    return  __qmp_active_irqs();
+}
+
+MProfileSCSValue *qmp_m_profile_scs(uint32_t offset, bool has_value,
+                                   uint32_t value, Error **errp)
+{
+    ARMCPU *cpu = ARM_CPU(qemu_get_cpu(0));
+    MemTxAttrs attrs = {};
+    uint64_t data;
+    MProfileSCSValue *result;
+
+    if (runstate_is_running() || !arm_feature(&cpu->env, ARM_FEATURE_M)) {
+        error_setg(errp, "System-register access requires a stopped Cortex-M CPU");
+        return NULL;
+    }
+    if ((offset & 3) || offset < 0x100 || offset > 0xf00) {
+        error_setg(errp, "Invalid aligned NVIC system-register offset");
+        return NULL;
+    }
+    attrs.secure = cpu->env.v7m.secure;
+    if (has_value && nvic_sysreg_write(cpu->env.nvic, offset, value, 4,
+                                       attrs) != MEMTX_OK) {
+        error_setg(errp, "NVIC system-register write failed");
+        return NULL;
+    }
+    if (nvic_sysreg_read(cpu->env.nvic, offset, &data, 4, attrs) != MEMTX_OK) {
+        error_setg(errp, "NVIC system-register read failed");
+        return NULL;
+    }
+    result = g_malloc0(sizeof(*result));
+    result->value = data;
+    result->secure = attrs.secure;
+    return result;
 }
 
 void qmp_inject_interruption(int64_t irq, Error **errp)
